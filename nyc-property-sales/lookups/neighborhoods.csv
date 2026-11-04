@@ -1,0 +1,265 @@
+borough,neighborhood,neighborhood_name
+1,ALPHABET CITY,Alphabet City
+1,CHELSEA,Chelsea
+1,CHINATOWN,Chinatown
+1,CIVIC CENTER,Civic Center
+1,CLINTON,Clinton
+1,EAST VILLAGE,East Village
+1,FASHION,Fashion
+1,FINANCIAL,Financial
+1,FLATIRON,Flatiron
+1,GRAMERCY,Gramercy
+1,GREENWICH VILLAGE-CENTRAL,Greenwich Village-Central
+1,GREENWICH VILLAGE-WEST,Greenwich Village-West
+1,HARLEM-CENTRAL,Harlem-Central
+1,HARLEM-EAST,Harlem-East
+1,HARLEM-UPPER,Harlem-Upper
+1,HARLEM-WEST,Harlem-West
+1,INWOOD,Inwood
+1,JAVITS CENTER,Javits Center
+1,KIPS BAY,Kips Bay
+1,LITTLE ITALY,Little Italy
+1,LOWER EAST SIDE,Lower East Side
+1,MANHATTAN VALLEY,Manhattan Valley
+1,MANHATTAN-UNKNOWN,Manhattan-Unknown
+1,MIDTOWN CBD,Midtown Cbd
+1,MIDTOWN EAST,Midtown East
+1,MIDTOWN WEST,Midtown West
+1,MORNINGSIDE HEIGHTS,Morningside Heights
+1,MURRAY HILL,Murray Hill
+1,ROOSEVELT ISLAND,Roosevelt Island
+1,SOHO,Soho
+1,SOUTHBRIDGE,Southbridge
+1,TRIBECA,Tribeca
+1,UPPER EAST SIDE (59-79),Upper East Side (59-79)
+1,UPPER EAST SIDE (79-96),Upper East Side (79-96)
+1,UPPER EAST SIDE (96-110),Upper East Side (96-110)
+1,UPPER WEST SIDE (59-79),Upper West Side (59-79)
+1,UPPER WEST SIDE (79-96),Upper West Side (79-96)
+1,UPPER WEST SIDE (96-116),Upper West Side (96-116)
+1,WASHINGTON HEIGHTS LOWER,Washington Heights Lower
+1,WASHINGTON HEIGHTS UPPER,Washington Heights Upper
+2,BATHGATE,Bathgate
+2,BAYCHESTER,Baychester
+2,BEDFORD PARK/NORWOOD,Bedford Park/Norwood
+2,BELMONT,Belmont
+2,BRONX PARK,Bronx Park
+2,BRONX-UNKNOWN,Bronx-Unknown
+2,BRONXDALE,Bronxdale
+2,CASTLE HILL/UNIONPORT,Castle Hill/Unionport
+2,CITY ISLAND,City Island
+2,CITY ISLAND-PELHAM STRIP,City Island-Pelham Strip
+2,CO-OP CITY,Co-Op City
+2,COUNTRY CLUB,Country Club
+2,CROTONA PARK,Crotona Park
+2,EAST RIVER,East River
+2,EAST TREMONT,East Tremont
+2,FIELDSTON,Fieldston
+2,FORDHAM,Fordham
+2,HIGHBRIDGE/MORRIS HEIGHTS,Highbridge/Morris Heights
+2,HUNTS POINT,Hunts Point
+2,KINGSBRIDGE HTS/UNIV HTS,Kingsbridge Hts/Univ Hts
+2,KINGSBRIDGE/JEROME PARK,Kingsbridge/Jerome Park
+2,MELROSE/CONCOURSE,Melrose/Concourse
+2,MORRIS PARK/VAN NEST,Morris Park/Van Nest
+2,MORRISANIA/LONGWOOD,Morrisania/Longwood
+2,MOTT HAVEN/PORT MORRIS,Mott Haven/Port Morris
+2,MOUNT HOPE/MOUNT EDEN,Mount Hope/Mount Eden
+2,PARKCHESTER,Parkchester
+2,PELHAM BAY,Pelham Bay
+2,PELHAM GARDENS,Pelham Gardens
+2,PELHAM PARKWAY NORTH,Pelham Parkway North
+2,PELHAM PARKWAY SOUTH,Pelham Parkway South
+2,RIVERDALE,Riverdale
+2,SCHUYLERVILLE/PELHAM BAY,Schuylerville/Pelham Bay
+2,SOUNDVIEW,Soundview
+2,THROGS NECK,Throgs Neck
+2,VAN CORTLANDT PARK,Van Cortlandt Park
+2,WAKEFIELD,Wakefield
+2,WESTCHESTER,Westchester
+2,WILLIAMSBRIDGE,Williamsbridge
+2,WOODLAWN,Woodlawn
+3,BATH BEACH,Bath Beach
+3,BAY RIDGE,Bay Ridge
+3,BEDFORD STUYVESANT,Bedford Stuyvesant
+3,BENSONHURST,Bensonhurst
+3,BERGEN BEACH,Bergen Beach
+3,BOERUM HILL,Boerum Hill
+3,BOROUGH PARK,Borough Park
+3,BRIGHTON BEACH,Brighton Beach
+3,BROOKLYN HEIGHTS,Brooklyn Heights
+3,BROOKLYN-UNKNOWN,Brooklyn-Unknown
+3,BROWNSVILLE,Brownsville
+3,BUSH TERMINAL,Bush Terminal
+3,BUSHWICK,Bushwick
+3,CANARSIE,Canarsie
+3,CARROLL GARDENS,Carroll Gardens
+3,CLINTON HILL,Clinton Hill
+3,COBBLE HILL,Cobble Hill
+3,COBBLE HILL-WEST,Cobble Hill-West
+3,CONEY ISLAND,Coney Island
+3,CROWN HEIGHTS,Crown Heights
+3,CYPRESS HILLS,Cypress Hills
+3,DOWNTOWN-FULTON FERRY,Downtown-Fulton Ferry
+3,DOWNTOWN-FULTON MALL,Downtown-Fulton Mall
+3,DOWNTOWN-METROTECH,Downtown-Metrotech
+3,DYKER HEIGHTS,Dyker Heights
+3,EAST NEW YORK,East New York
+3,FLATBUSH-CENTRAL,Flatbush-Central
+3,FLATBUSH-EAST,Flatbush-East
+3,FLATBUSH-LEFFERTS GARDEN,Flatbush-Lefferts Garden
+3,FLATBUSH-NORTH,Flatbush-North
+3,FLATLANDS,Flatlands
+3,FORT GREENE,Fort Greene
+3,GERRITSEN BEACH,Gerritsen Beach
+3,GOWANUS,Gowanus
+3,GRAVESEND,Gravesend
+3,GREENPOINT,Greenpoint
+3,JAMAICA BAY,Jamaica Bay (Brooklyn)
+3,KENSINGTON,Kensington
+3,MADISON,Madison
+3,MANHATTAN BEACH,Manhattan Beach
+3,MARINE PARK,Marine Park
+3,MIDWOOD,Midwood
+3,MILL BASIN,Mill Basin
+3,NAVY YARD,Navy Yard
+3,OCEAN HILL,Ocean Hill
+3,OCEAN PARKWAY-NORTH,Ocean Parkway-North
+3,OCEAN PARKWAY-SOUTH,Ocean Parkway-South
+3,OLD MILL BASIN,Old Mill Basin
+3,PARK SLOPE,Park Slope
+3,PARK SLOPE SOUTH,Park Slope South
+3,PROSPECT HEIGHTS,Prospect Heights
+3,RED HOOK,Red Hook
+3,SEAGATE,Seagate
+3,SHEEPSHEAD BAY,Sheepshead Bay
+3,SPRING CREEK,Spring Creek
+3,SUNSET PARK,Sunset Park
+3,WILLIAMSBURG-CENTRAL,Williamsburg-Central
+3,WILLIAMSBURG-EAST,Williamsburg-East
+3,WILLIAMSBURG-NORTH,Williamsburg-North
+3,WILLIAMSBURG-SOUTH,Williamsburg-South
+3,WINDSOR TERRACE,Windsor Terrace
+3,WYCKOFF HEIGHTS,Wyckoff Heights
+4,AIRPORT JFK,Airport Jfk
+4,AIRPORT LA GUARDIA,Airport La Guardia
+4,ARVERNE,Arverne
+4,ASTORIA,Astoria
+4,BAYSIDE,Bayside
+4,BEECHHURST,Beechhurst
+4,BELLE HARBOR,Belle Harbor
+4,BELLEROSE,Bellerose
+4,BREEZY POINT,Breezy Point
+4,BRIARWOOD,Briarwood
+4,BROAD CHANNEL,Broad Channel
+4,CAMBRIA HEIGHTS,Cambria Heights
+4,COLLEGE POINT,College Point
+4,CORONA,Corona
+4,DOUGLASTON,Douglaston
+4,EAST ELMHURST,East Elmhurst
+4,ELMHURST,Elmhurst
+4,FAR ROCKAWAY,Far Rockaway
+4,FLORAL PARK,Floral Park
+4,FLUSHING MEADOW PARK,Flushing Meadow Park
+4,FLUSHING-NORTH,Flushing-North
+4,FLUSHING-SOUTH,Flushing-South
+4,FOREST HILLS,Forest Hills
+4,FRESH MEADOWS,Fresh Meadows
+4,GLEN OAKS,Glen Oaks
+4,GLENDALE,Glendale
+4,HAMMELS,Hammels
+4,HILLCREST,Hillcrest
+4,HOLLIS,Hollis
+4,HOLLIS HILLS,Hollis Hills
+4,HOLLISWOOD,Holliswood
+4,HOWARD BEACH,Howard Beach
+4,JACKSON HEIGHTS,Jackson Heights
+4,JAMAICA,Jamaica
+4,JAMAICA BAY,Jamaica Bay (Queens)
+4,JAMAICA ESTATES,Jamaica Estates
+4,JAMAICA HILLS,Jamaica Hills
+4,KEW GARDENS,Kew Gardens
+4,LAURELTON,Laurelton
+4,LITTLE NECK,Little Neck
+4,LONG ISLAND CITY,Long Island City
+4,MASPETH,Maspeth
+4,MIDDLE VILLAGE,Middle Village
+4,NEPONSIT,Neponsit
+4,OAKLAND GARDENS,Oakland Gardens
+4,OZONE PARK,Ozone Park
+4,QUEENS VILLAGE,Queens Village
+4,QUEENS-UNKNOWN,Queens-Unknown
+4,REGO PARK,Rego Park
+4,RICHMOND HILL,Richmond Hill
+4,RIDGEWOOD,Ridgewood
+4,ROCKAWAY PARK,Rockaway Park
+4,ROSEDALE,Rosedale
+4,SO. JAMAICA-BAISLEY PARK,So. Jamaica-Baisley Park
+4,SOUTH JAMAICA,South Jamaica
+4,SOUTH OZONE PARK,South Ozone Park
+4,SPRINGFIELD GARDENS,Springfield Gardens
+4,ST. ALBANS,St. Albans
+4,SUNNYSIDE,Sunnyside (Queens)
+4,WHITESTONE,Whitestone
+4,WOODHAVEN,Woodhaven
+4,WOODSIDE,Woodside
+5,ANNADALE,Annadale
+5,ARDEN HEIGHTS,Arden Heights
+5,ARROCHAR,Arrochar
+5,ARROCHAR-SHORE ACRES,Arrochar-Shore Acres
+5,BLOOMFIELD,Bloomfield
+5,BULLS HEAD,Bulls Head
+5,CASTLETON CORNERS,Castleton Corners
+5,CLOVE LAKES,Clove Lakes
+5,CONCORD,Concord
+5,CONCORD-FOX HILLS,Concord-Fox Hills
+5,DONGAN HILLS,Dongan Hills
+5,DONGAN HILLS-COLONY,Dongan Hills-Colony
+5,DONGAN HILLS-OLD TOWN,Dongan Hills-Old Town
+5,ELTINGVILLE,Eltingville
+5,EMERSON HILL,Emerson Hill
+5,FRESH KILLS,Fresh Kills
+5,GRANT CITY,Grant City
+5,GRASMERE,Grasmere
+5,GREAT KILLS,Great Kills
+5,GREAT KILLS-BAY TERRACE,Great Kills-Bay Terrace
+5,GRYMES HILL,Grymes Hill
+5,HUGUENOT,Huguenot
+5,LA TOURETTE PARK,La Tourette Park
+5,LIVINGSTON,Livingston
+5,MANOR HEIGHTS,Manor Heights
+5,MARINERS HARBOR,Mariners Harbor
+5,MIDLAND BEACH,Midland Beach
+5,NEW BRIGHTON,New Brighton
+5,NEW BRIGHTON-ST. GEORGE,New Brighton-St. George
+5,NEW DORP,New Dorp
+5,NEW DORP-BEACH,New Dorp-Beach
+5,NEW DORP-HEIGHTS,New Dorp-Heights
+5,NEW SPRINGVILLE,New Springville
+5,OAKWOOD,Oakwood
+5,OAKWOOD-BEACH,Oakwood-Beach
+5,PLEASANT PLAINS,Pleasant Plains
+5,PORT IVORY,Port Ivory
+5,PORT RICHMOND,Port Richmond
+5,PRINCES BAY,Princes Bay
+5,RICHMONDTOWN,Richmondtown
+5,RICHMONDTOWN-LIGHTHS HILL,Richmondtown-Lighths Hill
+5,ROSEBANK,Rosebank
+5,ROSSVILLE,Rossville
+5,ROSSVILLE-CHARLESTON,Rossville-Charleston
+5,ROSSVILLE-PORT MOBIL,Rossville-Port Mobil
+5,ROSSVILLE-RICHMOND VALLEY,Rossville-Richmond Valley
+5,SILVER LAKE,Silver Lake
+5,SOUTH BEACH,South Beach
+5,STAPLETON,Stapleton
+5,STAPLETON-CLIFTON,Stapleton-Clifton
+5,STATEN ISLAND-UNKNOWN,Staten Island-Unknown
+5,SUNNYSIDE,Sunnyside (Staten Island)
+5,TODT HILL,Todt Hill
+5,TOMPKINSVILLE,Tompkinsville
+5,TOTTENVILLE,Tottenville
+5,TRAVIS,Travis
+5,WEST NEW BRIGHTON,West New Brighton
+5,WESTERLEIGH,Westerleigh
+5,WILLOWBROOK,Willowbrook
+5,WOODROW,Woodrow

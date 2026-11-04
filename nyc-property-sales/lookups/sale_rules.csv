@@ -1,0 +1,7 @@
+description,execution_order,source_cols,pattern,replacement,target_col,overwrite_if_populated
+Sale day,1,sale_date,^(.{10}).*$,${1},day,true
+Sale month,2,sale_date,^(.{7}).*$,${1},month,true
+Sale year,3,sale_date,^(.{4}).*$,${1},year,true
+Gross square feet without thousands commas,4,gross_square_feet,"^(\d*),?(\d*),?(\d*)$",${1}${2}${3},gross_sqft,true
+Land square feet without thousands commas,5,land_square_feet,"^(\d*),?(\d*),?(\d*)$",${1}${2}${3},land_sqft,true
+Block name,6,"borough_name,block",^(\D+)(\d+)$,${1} block ${2},block_name,true

@@ -1,0 +1,68 @@
+# NYC property sales, 2016-2025
+
+## Source
+
+NYC Department of Finance [Citywide Annualized Calendar Sales Update](https://data.cityofnewyork.us/City-Government/NYC-Citywide-Annualized-Calendar-Sales-Update/w2pb-icbu) (NYC Open Data dataset `w2pb-icbu`), every recorded sale from 2016-01-01 to 2025-12-31, downloaded 2026-11-04 as CSV from `https://data.cityofnewyork.us/resource/w2pb-icbu.csv?$limit=1000000&$order=:id`. Published as open data by the City of New York; see the [NYC Open Data terms of use](https://www.nyc.gov/home/terms-of-use.page).
+
+## Sales
+
+The source CSV (208 MB, 845,607 rows) split by sale year into four files, each under GitHub's 100 MB file limit:
+
+| File | Years | Rows | Size |
+|---|---|---|---|
+| `sales/nyc_property_sales_2016-2017.csv` | 2016-2017 | 178,466 | 44 MB |
+| `sales/nyc_property_sales_2018-2020.csv` | 2018-2020 | 235,277 | 58 MB |
+| `sales/nyc_property_sales_2021-2022.csv` | 2021-2022 | 192,517 | 47 MB |
+| `sales/nyc_property_sales_2023-2025.csv` | 2023-2025 | 239,347 | 59 MB |
+
+What we changed: nothing but the split. Every file repeats the source header, and every data line is byte-for-byte the source line (all values quoted, UTF-8, LF), in source order. The raw text quirks stay in; the lookups and rules below clean them up (double spaces in `building_class_category`, thousands commas in the square-feet columns). Appending the four files gives back the full dataset.
+
+Types below are as inferred from the CSV.
+
+About 32% of rows have a `sale_price` of $0 to $100: deed transfers between related parties, not market sales.
+
+| Column | Type |
+|---|---|
+| borough | int64 |
+| neighborhood | string |
+| building_class_category | string |
+| tax_class_as_of_final_roll | string |
+| block | int64 |
+| lot | int64 |
+| ease_ment | string |
+| building_class_as_of_final | string |
+| address | string |
+| apartment_number | string |
+| zip_code | int64 |
+| residential_units | int64 |
+| commercial_units | int64 |
+| total_units | int64 |
+| land_square_feet | string |
+| gross_square_feet | string |
+| year_built | int64 |
+| tax_class_at_time_of_sale | int64 |
+| building_class_at_time_of | string |
+| sale_price | int64 |
+| sale_date | string |
+| latitude | double |
+| longitude | double |
+| community_board | int64 |
+| council_district | int64 |
+| bin | int64 |
+| bbl | int64 |
+| census_tract_2020 | int64 |
+| nta | string |
+
+`sale_date` is text such as `2019-06-21T00:00:00.000`. `bbl` (borough, block, lot) identifies a property; it is empty on 26,479 rows, so `borough`, `block` and `lot` together are the safer key.
+
+## Lookups
+
+All CSV, UTF-8, with a header row.
+
+- `lookups/boroughs.csv`: borough codes. Columns `borough, borough_name`; 5 rows. Joins to `borough`.
+- `lookups/neighborhoods.csv`: a unique, readable name per neighborhood. Columns `borough, neighborhood, neighborhood_name`; 264 rows. Joins to `borough` + `neighborhood`. JAMAICA BAY and SUNNYSIDE exist in two boroughs, so their names carry the borough.
+- `lookups/building_classes.csv`: every raw spelling of the building class category (91) mapped to a clean category (47) and a group (9). Columns `building_class_category, building_class, class_group`. Joins to `building_class_category`.
+- `lookups/tax_classes.csv`: tax class codes. Columns `tax_class_at_time_of_sale, tax_class`; 4 rows. Joins to `tax_class_at_time_of_sale`.
+- `lookups/sale_rules.csv`: regex rules that cut `sale_date` into `day` (YYYY-MM-DD), `month` (YYYY-MM) and `year`; strip the thousands commas from `gross_square_feet` and `land_square_feet` into `gross_sqft` and `land_sqft`; and name a block from `borough_name` + `block` (e.g. `Brooklyn block 931`).
+
+Rule tables share the columns `description, execution_order, source_cols, pattern, replacement, target_col, overwrite_if_populated`. Rules run in `execution_order`; `source_cols` lists the input columns (comma-separated, concatenated before matching); `replacement` uses `${n}` for capture groups.

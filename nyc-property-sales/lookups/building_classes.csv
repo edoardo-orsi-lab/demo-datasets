@@ -1,0 +1,92 @@
+building_class_category,building_class,class_group
+01  ONE FAMILY DWELLINGS,01 One family dwellings,1-3 family homes
+01 ONE FAMILY DWELLINGS,01 One family dwellings,1-3 family homes
+02  TWO FAMILY DWELLINGS,02 Two family dwellings,1-3 family homes
+02 TWO FAMILY DWELLINGS,02 Two family dwellings,1-3 family homes
+03  THREE FAMILY DWELLINGS,03 Three family dwellings,1-3 family homes
+03 THREE FAMILY DWELLINGS,03 Three family dwellings,1-3 family homes
+04  TAX CLASS 1 CONDOS,04 Tax class 1 condos,Other tax class 1
+04 TAX CLASS 1 CONDOS,04 Tax class 1 condos,Other tax class 1
+05  TAX CLASS 1 VACANT LAND,05 Tax class 1 vacant land,Other tax class 1
+05 TAX CLASS 1 VACANT LAND,05 Tax class 1 vacant land,Other tax class 1
+06  TAX CLASS 1 - OTHER,06 Tax class 1 - other,Other tax class 1
+06 TAX CLASS 1 - OTHER,06 Tax class 1 - other,Other tax class 1
+07  RENTALS - WALKUP APARTMENTS,07 Rentals - walkup apartments,Rentals
+07 RENTALS - WALKUP APARTMENTS,07 Rentals - walkup apartments,Rentals
+08  RENTALS - ELEVATOR APARTMENTS,08 Rentals - elevator apartments,Rentals
+08 RENTALS - ELEVATOR APARTMENTS,08 Rentals - elevator apartments,Rentals
+09  COOPS - WALKUP APARTMENTS,09 Coops - walkup apartments,Co-ops
+09 COOPS - WALKUP APARTMENTS,09 Coops - walkup apartments,Co-ops
+10  COOPS - ELEVATOR APARTMENTS,10 Coops - elevator apartments,Co-ops
+10 COOPS - ELEVATOR APARTMENTS,10 Coops - elevator apartments,Co-ops
+11  SPECIAL CONDO BILLING LOTS,11 Special condo billing lots,Residential condos
+11 SPECIAL CONDO BILLING LOTS,11 Special condo billing lots,Residential condos
+11A CONDO-RENTALS,11A Condo-rentals,Rentals
+12  CONDOS - WALKUP APARTMENTS,12 Condos - walkup apartments,Residential condos
+12 CONDOS - WALKUP APARTMENTS,12 Condos - walkup apartments,Residential condos
+13  CONDOS - ELEVATOR APARTMENTS,13 Condos - elevator apartments,Residential condos
+13 CONDOS - ELEVATOR APARTMENTS,13 Condos - elevator apartments,Residential condos
+14  RENTALS - 4-10 UNIT,14 Rentals - 4-10 unit,Rentals
+14 RENTALS - 4-10 UNIT,14 Rentals - 4-10 unit,Rentals
+15  CONDOS - 2-10 UNIT RESIDENTIAL,15 Condos - 2-10 unit residential,Residential condos
+15 CONDOS - 2-10 UNIT RESIDENTIAL,15 Condos - 2-10 unit residential,Residential condos
+16  CONDOS - 2-10 UNIT WITH COMMERCIAL UNIT,16 Condos - 2-10 unit with commercial unit,Residential condos
+16 CONDOS - 2-10 UNIT WITH COMMERCIAL UNIT,16 Condos - 2-10 unit with commercial unit,Residential condos
+17  CONDO COOPS,17 Condo coops,Co-ops
+17 CONDO COOPS,17 Condo coops,Co-ops
+18  TAX CLASS 3 - UNTILITY PROPERTIES,18 Tax class 3 - untility properties,Other
+21  OFFICE BUILDINGS,21 Office buildings,Commercial
+21 OFFICE BUILDINGS,21 Office buildings,Commercial
+22  STORE BUILDINGS,22 Store buildings,Commercial
+22 STORE BUILDINGS,22 Store buildings,Commercial
+23  LOFT BUILDINGS,23 Loft buildings,Commercial
+23 LOFT BUILDINGS,23 Loft buildings,Commercial
+25  LUXURY HOTELS,25 Luxury hotels,Commercial
+25 LUXURY HOTELS,25 Luxury hotels,Commercial
+26  OTHER HOTELS,26 Other hotels,Commercial
+26 OTHER HOTELS,26 Other hotels,Commercial
+27  FACTORIES,27 Factories,Commercial
+27 FACTORIES,27 Factories,Commercial
+28  COMMERCIAL CONDOS,28 Commercial condos,Commercial condos
+28 COMMERCIAL CONDOS,28 Commercial condos,Commercial condos
+29  COMMERCIAL GARAGES,29 Commercial garages,Commercial
+29 COMMERCIAL GARAGES,29 Commercial garages,Commercial
+30  WAREHOUSES,30 Warehouses,Commercial
+30 WAREHOUSES,30 Warehouses,Commercial
+31  COMMERCIAL VACANT LAND,31 Commercial vacant land,Commercial
+31 COMMERCIAL VACANT LAND,31 Commercial vacant land,Commercial
+32  HOSPITAL AND HEALTH FACILITIES,32 Hospital and health facilities,Facilities
+32 HOSPITAL AND HEALTH FACILITIES,32 Hospital and health facilities,Facilities
+33  EDUCATIONAL FACILITIES,33 Educational facilities,Facilities
+33 EDUCATIONAL FACILITIES,33 Educational facilities,Facilities
+34  THEATRES,34 Theatres,Facilities
+34 THEATRES,34 Theatres,Facilities
+35  INDOOR PUBLIC AND CULTURAL FACILITIES,35 Indoor public and cultural facilities,Facilities
+35 INDOOR PUBLIC AND CULTURAL FACILITIES,35 Indoor public and cultural facilities,Facilities
+36  OUTDOOR RECREATIONAL FACILITIES,36 Outdoor recreational facilities,Facilities
+36 OUTDOOR RECREATIONAL FACILITIES,36 Outdoor recreational facilities,Facilities
+37  RELIGIOUS FACILITIES,37 Religious facilities,Facilities
+37 RELIGIOUS FACILITIES,37 Religious facilities,Facilities
+38  ASYLUMS AND HOMES,38 Asylums and homes,Facilities
+38 ASYLUMS AND HOMES,38 Asylums and homes,Facilities
+39  TRANSPORTATION FACILITIES,39 Transportation facilities,Facilities
+39 TRANSPORTATION FACILITIES,39 Transportation facilities,Facilities
+40 SELECTED GOVERNMENTAL FACILITIES,40 Selected governmental facilities,Facilities
+41  TAX CLASS 4 - OTHER,41 Tax class 4 - other,Other
+41 TAX CLASS 4 - OTHER,41 Tax class 4 - other,Other
+42  CONDO CULTURAL/MEDICAL/EDUCATIONAL/ETC,42 Condo cultural/medical/educational/etc,Commercial condos
+42 CONDO CULTURAL/MEDICAL/EDUCATIONAL/ETC,42 Condo cultural/medical/educational/etc,Commercial condos
+43  CONDO OFFICE BUILDINGS,43 Condo office buildings,Commercial condos
+43 CONDO OFFICE BUILDINGS,43 Condo office buildings,Commercial condos
+44  CONDO PARKING,44 Condo parking,Commercial condos
+44 CONDO PARKING,44 Condo parking,Commercial condos
+45  CONDO HOTELS,45 Condo hotels,Commercial condos
+45 CONDO HOTELS,45 Condo hotels,Commercial condos
+46  CONDO STORE BUILDINGS,46 Condo store buildings,Commercial condos
+46 CONDO STORE BUILDINGS,46 Condo store buildings,Commercial condos
+47  CONDO NON-BUSINESS STORAGE,47 Condo non-business storage,Commercial condos
+47 CONDO NON-BUSINESS STORAGE,47 Condo non-business storage,Commercial condos
+48  CONDO TERRACES/GARDENS/CABANAS,48 Condo terraces/gardens/cabanas,Commercial condos
+48 CONDO TERRACES/GARDENS/CABANAS,48 Condo terraces/gardens/cabanas,Commercial condos
+49  CONDO WAREHOUSES/FACTORY/INDUS,49 Condo warehouses/factory/indus,Commercial condos
+49 CONDO WAREHOUSES/FACTORY/INDUS,49 Condo warehouses/factory/indus,Commercial condos
