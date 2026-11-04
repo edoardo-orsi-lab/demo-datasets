@@ -39,14 +39,9 @@ Every recorded property sale in New York City from 2016 to 2025, plus lookup and
 | `nyc-property-sales/lookups/tax_classes.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/lookups/tax_classes.csv |
 | `nyc-property-sales/lookups/sale_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/lookups/sale_rules.csv |
 | `nyc-property-sales/dimensions/property_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/property_members.csv |
-| `nyc-property-sales/dimensions/property_hierarchy.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/property_hierarchy.csv |
 | `nyc-property-sales/dimensions/building_class_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/building_class_members.csv |
-| `nyc-property-sales/dimensions/building_class_hierarchy.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/building_class_hierarchy.csv |
 | `nyc-property-sales/dimensions/time_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/time_members.csv |
-| `nyc-property-sales/dimensions/time_hierarchy.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/time_hierarchy.csv |
+| `nyc-property-sales/dimensions/sale_year_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/sale_year_members.csv |
 | `nyc-property-sales/dimensions/sale_type_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/sale_type_members.csv |
-| `nyc-property-sales/dimensions/sale_type_hierarchy.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/sale_type_hierarchy.csv |
 | `nyc-property-sales/dimensions/tax_class_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/tax_class_members.csv |
-| `nyc-property-sales/dimensions/tax_class_hierarchy.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/tax_class_hierarchy.csv |
 | `nyc-property-sales/dimensions/measures_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/measures_members.csv |
-| `nyc-property-sales/dimensions/measures_hierarchy.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/dimensions/measures_hierarchy.csv |

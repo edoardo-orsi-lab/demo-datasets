@@ -1,7 +1,7 @@
-member_id,member_name,description,DataType
-1,Sales,Number of sales (1 per row),Integer
-2,Sale price,"Sale price in US dollars, from sale_price",Decimal
-3,Gross square feet,"Gross floor area, from gross_square_feet",Decimal
-4,Land square feet,"Lot area, from land_square_feet",Decimal
-5,Residential units,From residential_units,Integer
-6,Commercial units,From commercial_units,Integer
+member_id,parent_id,member_name,description,DataType
+1,0,Sales,Number of sales (1 per row),Integer
+2,0,Sale price,"Sale price in US dollars, from sale_price",Decimal
+3,0,Gross square feet,"Gross floor area, from gross_square_feet",Decimal
+4,0,Land square feet,"Lot area, from land_square_feet",Decimal
+5,0,Residential units,From residential_units,Integer
+6,0,Commercial units,From commercial_units,Integer

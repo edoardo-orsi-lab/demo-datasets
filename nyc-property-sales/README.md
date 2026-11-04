@@ -67,19 +67,19 @@ All CSV, UTF-8, with a header row.
 
 ## Dimensions
 
-Ready-to-load dimension tables in `dimensions/`, two CSVs per dimension (UTF-8, header row):
-
-- `<dimension>_members.csv`: `member_id, member_name, description`, then any member properties. Ids are unique within the dimension and start at 1.
-- `<dimension>_hierarchy.csv`: `parent_id, child_id`. Top-level members have parent `0`, the implicit root.
+Ready-to-load dimension tables in `dimensions/`, one CSV per dimension, `<dimension>_members.csv` (UTF-8, header row): `member_id, parent_id, member_name, description`, then any member properties. Ids are unique within the dimension and start at 1. `parent_id` is the member's parent; top-level members have parent `0`, the implicit root. Parents always come before their children.
 
 | Dimension | Levels | Members | Extra member columns |
 |---|---|---|---|
 | `property` | Borough → Neighborhood → Block → Property | 390,931 (5 + 260 + 26,099 + 364,567) | `zip_code, year_built, building_class, latitude, longitude` (properties only) |
 | `building_class` | Group → Category | 56 (9 + 47) | |
 | `time` | Year → Month → Day, 2016-01-01 to 2025-12-31 | 3,783 (10 + 120 + 3,653) | |
+| `sale_year` | flat | 10: 2016 to 2025 | |
 | `sale_type` | flat | 2: Market sale (price above $100), Transfer ($0 to $100) | |
 | `tax_class` | flat | 4 | `tax_class_at_time_of_sale` (the source code) |
 | `measures` | flat | 6: Sales, Sale price, Gross square feet, Land square feet, Residential units, Commercial units | `DataType` (Integer or Decimal) |
+
+`sale_year` is a flat year dimension meant for partitioning a cube; `time` is for drilling from year to day. Facts carry both the `year` and the `day` of each sale.
 
 Property details:
 
