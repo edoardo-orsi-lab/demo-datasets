@@ -29,10 +29,16 @@ Every recorded property sale in New York City from 2016 to 2025, plus lookup and
 
 | File | Raw URL |
 |---|---|
-| `nyc-property-sales/sales/nyc_property_sales_2016-2017.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2016-2017.csv |
-| `nyc-property-sales/sales/nyc_property_sales_2018-2020.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2018-2020.csv |
-| `nyc-property-sales/sales/nyc_property_sales_2021-2022.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2021-2022.csv |
-| `nyc-property-sales/sales/nyc_property_sales_2023-2025.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2023-2025.csv |
+| `nyc-property-sales/sales/nyc_property_sales_2016.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2016.csv |
+| `nyc-property-sales/sales/nyc_property_sales_2017.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2017.csv |
+| `nyc-property-sales/sales/nyc_property_sales_2018.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2018.csv |
+| `nyc-property-sales/sales/nyc_property_sales_2019.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2019.csv |
+| `nyc-property-sales/sales/nyc_property_sales_2020.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2020.csv |
+| `nyc-property-sales/sales/nyc_property_sales_2021.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2021.csv |
+| `nyc-property-sales/sales/nyc_property_sales_2022.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2022.csv |
+| `nyc-property-sales/sales/nyc_property_sales_2023.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2023.csv |
+| `nyc-property-sales/sales/nyc_property_sales_2024.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2024.csv |
+| `nyc-property-sales/sales/nyc_property_sales_2025.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/sales/nyc_property_sales_2025.csv |
 | `nyc-property-sales/lookups/boroughs.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/lookups/boroughs.csv |
 | `nyc-property-sales/lookups/neighborhoods.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/lookups/neighborhoods.csv |
 | `nyc-property-sales/lookups/building_classes.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-property-sales/lookups/building_classes.csv |

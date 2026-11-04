@@ -6,16 +6,22 @@ NYC Department of Finance [Citywide Annualized Calendar Sales Update](https://da
 
 ## Sales
 
-The source CSV (208 MB, 845,607 rows) split by sale year into four files, each under GitHub's 100 MB file limit:
+The source CSV (208 MB, 845,607 rows) split into one file per sale year:
 
-| File | Years | Rows | Size |
-|---|---|---|---|
-| `sales/nyc_property_sales_2016-2017.csv` | 2016-2017 | 178,466 | 44 MB |
-| `sales/nyc_property_sales_2018-2020.csv` | 2018-2020 | 235,277 | 58 MB |
-| `sales/nyc_property_sales_2021-2022.csv` | 2021-2022 | 192,517 | 47 MB |
-| `sales/nyc_property_sales_2023-2025.csv` | 2023-2025 | 239,347 | 59 MB |
+| File | Rows | Size |
+|---|---|---|
+| `sales/nyc_property_sales_2016.csv` | 89,806 | 22 MB |
+| `sales/nyc_property_sales_2017.csv` | 88,660 | 22 MB |
+| `sales/nyc_property_sales_2018.csv` | 83,782 | 21 MB |
+| `sales/nyc_property_sales_2019.csv` | 82,811 | 20 MB |
+| `sales/nyc_property_sales_2020.csv` | 68,684 | 17 MB |
+| `sales/nyc_property_sales_2021.csv` | 99,090 | 23 MB |
+| `sales/nyc_property_sales_2022.csv` | 93,427 | 22 MB |
+| `sales/nyc_property_sales_2023.csv` | 76,411 | 18 MB |
+| `sales/nyc_property_sales_2024.csv` | 78,243 | 19 MB |
+| `sales/nyc_property_sales_2025.csv` | 84,693 | 20 MB |
 
-What we changed: nothing but the split. Every file repeats the source header, and every data line is byte-for-byte the source line (all values quoted, UTF-8, LF), in source order. The raw text quirks stay in; the lookups and rules below clean them up (double spaces in `building_class_category`, thousands commas in the square-feet columns). Appending the four files gives back the full dataset.
+What we changed: nothing but the split. Every file repeats the source header, and every data line is byte-for-byte the source line (all values quoted, UTF-8, LF), in source order. The raw text quirks stay in; the lookups and rules below clean them up (double spaces in `building_class_category`, thousands commas in the square-feet columns). Appending the ten files gives back the full dataset.
 
 Types below are as inferred from the CSV.
 
@@ -73,13 +79,13 @@ Ready-to-load dimension tables in `dimensions/`, one CSV per dimension, `<dimens
 |---|---|---|---|
 | `property` | Borough → Neighborhood → Block → Property | 390,931 (5 + 260 + 26,099 + 364,567) | `zip_code, year_built, building_class, latitude, longitude` (properties only) |
 | `building_class` | Group → Category | 56 (9 + 47) | |
-| `time` | Year → Month → Day, 2016-01-01 to 2025-12-31 | 3,783 (10 + 120 + 3,653) | |
+| `time` | Month → Day, 2016-01-01 to 2025-12-31 | 3,773 (120 + 3,653) | |
 | `sale_year` | flat | 10: 2016 to 2025 | |
 | `sale_type` | flat | 2: Market sale (price above $100), Transfer ($0 to $100) | |
 | `tax_class` | flat | 4 | `tax_class_at_time_of_sale` (the source code) |
 | `measures` | flat | 6: Sales, Sale price, Gross square feet, Land square feet, Residential units, Commercial units | `DataType` (Integer or Decimal) |
 
-`sale_year` is a flat year dimension meant for partitioning a cube; `time` is for drilling from year to day. Facts carry both the `year` and the `day` of each sale.
+`sale_year` is a flat year dimension meant for partitioning a cube; `time` holds months and days only, so the year lives in one dimension. Facts carry both the `year` and the `day` of each sale.
 
 Property details:
 
