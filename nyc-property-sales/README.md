@@ -65,4 +65,27 @@ All CSV, UTF-8, with a header row.
 - `lookups/tax_classes.csv`: tax class codes. Columns `tax_class_at_time_of_sale, tax_class`; 4 rows. Joins to `tax_class_at_time_of_sale`.
 - `lookups/sale_rules.csv`: regex rules that cut `sale_date` into `day` (YYYY-MM-DD), `month` (YYYY-MM) and `year`; strip the thousands commas from `gross_square_feet` and `land_square_feet` into `gross_sqft` and `land_sqft`; and name a block from `borough_name` + `block` (e.g. `Brooklyn block 931`).
 
+## Dimensions
+
+Ready-to-load dimension tables in `dimensions/`, two CSVs per dimension (UTF-8, header row):
+
+- `<dimension>_members.csv`: `member_id, member_name, description`, then any member properties. Ids are unique within the dimension and start at 1.
+- `<dimension>_hierarchy.csv`: `parent_id, child_id`. Top-level members have parent `0`, the implicit root.
+
+| Dimension | Levels | Members | Extra member columns |
+|---|---|---|---|
+| `property` | Borough → Neighborhood → Block → Property | 390,931 (5 + 260 + 26,099 + 364,567) | `zip_code, year_built, building_class, latitude, longitude` (properties only) |
+| `building_class` | Group → Category | 56 (9 + 47) | |
+| `time` | Year → Month → Day, 2016-01-01 to 2025-12-31 | 3,783 (10 + 120 + 3,653) | |
+| `sale_type` | flat | 2: Market sale (price above $100), Transfer ($0 to $100) | |
+| `tax_class` | flat | 4 | `tax_class_at_time_of_sale` (the source code) |
+| `measures` | flat | 6: Sales, Sale price, Gross square feet, Land square feet, Residential units, Commercial units | `DataType` (Integer or Decimal) |
+
+Property details:
+
+- A property's member name is its key: `bbl`, or `borough × 1,000,000,000 + block × 10,000 + lot` when `bbl` is empty (26,479 rows) or disagrees with the row's borough or block (2,005 rows, mostly `bbl` = 0). In SQL: `CASE WHEN bbl IS NOT NULL AND bbl / 1000000000 = borough AND (bbl / 10000) % 100000 = block THEN bbl ELSE borough * 1000000000 + block * 10000 + lot END`.
+- The description and properties come from the property's most recent sale; the description is the address without the apartment part, in title case.
+- Blocks are named `<Borough> block <n>`, neighborhoods use `neighborhood_name` from the lookup. A block sits under the neighborhood most of its sales name; 156 blocks are labelled with more than one neighborhood in the source, and 4 small neighborhoods own no block this way, so 260 of 264 appear.
+- Facts join on the property key only; borough, neighborhood and block follow from the hierarchy.
+
 Rule tables share the columns `description, execution_order, source_cols, pattern, replacement, target_col, overwrite_if_populated`. Rules run in `execution_order`; `source_cols` lists the input columns (comma-separated, concatenated before matching); `replacement` uses `${n}` for capture groups.

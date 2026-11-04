@@ -1,0 +1,57 @@
+member_id,member_name,description
+1,1-3 family homes,1-3 family homes
+2,Other tax class 1,Other tax class 1
+3,Rentals,Rentals
+4,Co-ops,Co-ops
+5,Residential condos,Residential condos
+6,Commercial,Commercial
+7,Commercial condos,Commercial condos
+8,Facilities,Facilities
+9,Other,Other
+10,01 One family dwellings,01 One family dwellings
+11,02 Two family dwellings,02 Two family dwellings
+12,03 Three family dwellings,03 Three family dwellings
+13,04 Tax class 1 condos,04 Tax class 1 condos
+14,05 Tax class 1 vacant land,05 Tax class 1 vacant land
+15,06 Tax class 1 - other,06 Tax class 1 - other
+16,07 Rentals - walkup apartments,07 Rentals - walkup apartments
+17,08 Rentals - elevator apartments,08 Rentals - elevator apartments
+18,11A Condo-rentals,11A Condo-rentals
+19,14 Rentals - 4-10 unit,14 Rentals - 4-10 unit
+20,09 Coops - walkup apartments,09 Coops - walkup apartments
+21,10 Coops - elevator apartments,10 Coops - elevator apartments
+22,17 Condo coops,17 Condo coops
+23,11 Special condo billing lots,11 Special condo billing lots
+24,12 Condos - walkup apartments,12 Condos - walkup apartments
+25,13 Condos - elevator apartments,13 Condos - elevator apartments
+26,15 Condos - 2-10 unit residential,15 Condos - 2-10 unit residential
+27,16 Condos - 2-10 unit with commercial unit,16 Condos - 2-10 unit with commercial unit
+28,21 Office buildings,21 Office buildings
+29,22 Store buildings,22 Store buildings
+30,23 Loft buildings,23 Loft buildings
+31,25 Luxury hotels,25 Luxury hotels
+32,26 Other hotels,26 Other hotels
+33,27 Factories,27 Factories
+34,29 Commercial garages,29 Commercial garages
+35,30 Warehouses,30 Warehouses
+36,31 Commercial vacant land,31 Commercial vacant land
+37,28 Commercial condos,28 Commercial condos
+38,42 Condo cultural/medical/educational/etc,42 Condo cultural/medical/educational/etc
+39,43 Condo office buildings,43 Condo office buildings
+40,44 Condo parking,44 Condo parking
+41,45 Condo hotels,45 Condo hotels
+42,46 Condo store buildings,46 Condo store buildings
+43,47 Condo non-business storage,47 Condo non-business storage
+44,48 Condo terraces/gardens/cabanas,48 Condo terraces/gardens/cabanas
+45,49 Condo warehouses/factory/indus,49 Condo warehouses/factory/indus
+46,32 Hospital and health facilities,32 Hospital and health facilities
+47,33 Educational facilities,33 Educational facilities
+48,34 Theatres,34 Theatres
+49,35 Indoor public and cultural facilities,35 Indoor public and cultural facilities
+50,36 Outdoor recreational facilities,36 Outdoor recreational facilities
+51,37 Religious facilities,37 Religious facilities
+52,38 Asylums and homes,38 Asylums and homes
+53,39 Transportation facilities,39 Transportation facilities
+54,40 Selected governmental facilities,40 Selected governmental facilities
+55,18 Tax class 3 - untility properties,18 Tax class 3 - untility properties
+56,41 Tax class 4 - other,41 Tax class 4 - other

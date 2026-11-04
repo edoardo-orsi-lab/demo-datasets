@@ -1,0 +1,5 @@
+member_id,member_name,description,tax_class_at_time_of_sale
+1,1 Small residential,1 Small residential,1
+2,2 Other residential,2 Other residential,2
+3,3 Utility,3 Utility,3
+4,4 Commercial,4 Commercial,4
