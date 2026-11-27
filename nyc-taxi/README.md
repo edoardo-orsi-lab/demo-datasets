@@ -116,12 +116,12 @@ Member names are lowercase snake_case: only `a-z`, `0-9` and `_`. They come from
 | `tip_band` | flat | 6 | |
 | `airport` | flat | 4: JFK, LaGuardia, Newark, None | |
 | `congestion_zone` | flat | 3: Yes, No, Not recorded | |
-| `account` | Contribution margin → Gross margin (Revenue, Driver pay), Fuel, Card fee, Vehicle cost; Total → Fare, Extra, MTA tax, Tip, Tolls, Improvement surcharge, Congestion surcharge, Airport fee; Trips, Passenger count, Distance, Duration minutes at top level | 20 (3 + 17) | `source_column`: the trips or extras column the amount comes from, `calculated` for Trips and the P&L lines computed in Vortex, empty for the rollups |
+| `account` | Contribution margin → Gross margin (Revenue, Driver pay), Fuel, Card fee, Vehicle cost; Fare, Extra, MTA tax, Tip, Tolls, Improvement surcharge, Congestion surcharge, Airport fee, Trips, Passenger count, Distance, Duration minutes at top level | 19 (2 + 17) | `source_column`: the trips or extras column the amount comes from, `calculated` for Trips and the P&L lines computed in Vortex, empty for the rollups |
 | `measures` | flat | 1: value (the amount for the account member) | `data_type` (Decimal) |
 
 Rides are not a dimension: each fact row is one ride, counted by the Trips account.
 
-The account dimension holds both the P&L (Revenue, Driver pay, Fuel, Card fee and Vehicle cost are calculated in Vortex; costs are stored as negative amounts, so each rollup is a plain sum) and the passenger charges. Total is a rollup of its eight charges, so the raw `total_amount` column is not loaded as an account.
+The account dimension holds both the P&L (Revenue, Driver pay, Fuel, Card fee and Vehicle cost are calculated in Vortex; costs are stored as negative amounts, so each rollup is a plain sum) and the eight passenger charges as top-level accounts. The raw `total_amount` column is not loaded as an account: the source's itemised charges don't add up to it on about a quarter of rows.
 
 How facts join to each dimension (trips file joined to the extras file on `ride_id`):
 
@@ -135,4 +135,4 @@ How facts join to each dimension (trips file joined to the extras file on `ride_
 
 ## Rebuilding
 
-`scripts/build_extras.py` writes `lookups/rate_codes.csv`, `lookups/drivers.csv`, `lookups/calendar.csv`, the five code-column `lookups/*_rules.csv` files (not `payment_rules.csv`, `time_rules.csv` or `zone_rules.csv`), the extras file, the two sample files and every `dimensions/*_members.csv` from the trips file and the lookups, then checks that every value the facts carry has a dimension member and that every member name is unique snake_case; the `account` dimension must have exactly 20 members, and every loaded `source_column` must be a column of the trips or extras file. The readable vendor and payment names (the descriptions) live in the script, which checks that their snake_case forms match `lookups/vendors.csv` and `lookups/payments.csv`. It needs Python 3 with pyarrow, numpy and pandas; run `python -I nyc-taxi/scripts/build_extras.py` from the repository root. The seed is fixed (42), so every run gives byte-identical files.
+`scripts/build_extras.py` writes `lookups/rate_codes.csv`, `lookups/drivers.csv`, `lookups/calendar.csv`, the five code-column `lookups/*_rules.csv` files (not `payment_rules.csv`, `time_rules.csv` or `zone_rules.csv`), the extras file, the two sample files and every `dimensions/*_members.csv` from the trips file and the lookups, then checks that every value the facts carry has a dimension member and that every member name is unique snake_case; the `account` dimension must have exactly 19 members and no `total` member, and every loaded `source_column` must be a column of the trips or extras file. The readable vendor and payment names (the descriptions) live in the script, which checks that their snake_case forms match `lookups/vendors.csv` and `lookups/payments.csv`. It needs Python 3 with pyarrow, numpy and pandas; run `python -I nyc-taxi/scripts/build_extras.py` from the repository root. The seed is fixed (42), so every run gives byte-identical files.
