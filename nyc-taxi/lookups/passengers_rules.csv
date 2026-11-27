@@ -9,4 +9,3 @@ Passenger count 6 to 6_passengers,7,passenger_count,^6$,6_passengers,passengers,
 Passenger count 7 to 7_passengers,8,passenger_count,^7$,7_passengers,passengers,false
 Passenger count 8 to 8_passengers,9,passenger_count,^8$,8_passengers,passengers,false
 Passenger count 9 to 9_passengers,10,passenger_count,^9$,9_passengers,passengers,false
-Empty passenger count to not_recorded,11,passenger_count,^$,not_recorded,passengers,false

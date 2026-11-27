@@ -244,18 +244,14 @@ CODE_RULES = [  # (dimension, rules file, fact code column as landed, member pro
 
 
 def write_code_rules(dimension: str, members: Members, column: str, prop: str, label: str, file: str) -> int:
-    """One anchored rule per code (the member's property), then ^$ for the member with an empty code.
+    """One anchored rule per code (the member's property). The regex leaves "" for a missing code (it never
+    matches a null); a formula action after the mapping fills the not_recorded member.
     `column` is the fact column the rule reads; `prop` is the member property that holds its code."""
     i = 4 + members.props.index(prop)
-    rows, null_member = [], None
+    rows = []
     for r in members.rows:
-        if r[i] is None:
-            if not any(x[1] == r[0] for x in members.rows):  # a leaf, not a group member like a daypart
-                null_member = r[2]
-        else:
+        if r[i] is not None:
             rows.append([f"{label} {r[i]} to {r[2]}", len(rows) + 1, column, f"^{re.escape(str(r[i]))}$", r[2], dimension, "false"])
-    if null_member is not None:
-        rows.append([f"Empty {label[0].lower() + label[1:]} to {null_member}", len(rows) + 1, column, "^$", null_member, dimension, "false"])
     write_csv(LOOKUPS / file, RULES_HEADER, rows)
     return len(rows)
 

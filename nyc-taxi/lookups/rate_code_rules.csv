@@ -6,4 +6,3 @@ Rate code 4 to nassau_or_westchester,4,RatecodeID,^4$,nassau_or_westchester,rate
 Rate code 5 to negotiated_fare,5,RatecodeID,^5$,negotiated_fare,rate_code,false
 Rate code 6 to group_ride,6,RatecodeID,^6$,group_ride,rate_code,false
 Rate code 99 to unknown_rate_code,7,RatecodeID,^99$,unknown_rate_code,rate_code,false
-Empty rate code to not_recorded,8,RatecodeID,^$,not_recorded,rate_code,false
