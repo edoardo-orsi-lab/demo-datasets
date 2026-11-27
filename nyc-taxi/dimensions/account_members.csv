@@ -7,17 +7,17 @@ member_id,parent_id,member_name,description,source_column
 6,2,driver_commission,"Driver commission in US dollars, 50% of net revenue, stored as a negative amount, calculated in Vortex",calculated
 7,1,operating_costs,"Operating costs in US dollars: fuel, maintenance and card fee (rollup)",
 8,7,fuel,"Fuel cost in US dollars, stored as a negative amount, calculated in Vortex",calculated
-9,7,maintenance,"Maintenance cost in US dollars, 0.25 per mile of trip_distance, stored as a negative amount, calculated in Vortex",calculated
+9,7,maintenance,"Maintenance cost in US dollars, 0.25 per mile of distance, stored as a negative amount, calculated in Vortex",calculated
 10,7,card_fee,"Card processing fee in US dollars, 3% of the amount charged to the card on credit-card rides (fare revenue, extra, MTA tax, improvement, congestion and airport charges, tolls and tip), stored as a negative amount, calculated in Vortex",calculated
 11,0,collected_for_others,"Money collected for the city, toll authorities and drivers in US dollars, not part of the margin (memo rollup)",
 12,11,city_taxes_and_surcharges,"City taxes and surcharges in US dollars: MTA tax, improvement surcharge, congestion surcharge and airport fee (rollup)",
 13,12,mta_tax,"MTA tax in US dollars, from mta_tax",mta_tax
 14,12,improvement_surcharge,"Improvement surcharge in US dollars, from improvement_surcharge",improvement_surcharge
 15,12,congestion_surcharge,"Congestion surcharge in US dollars, from congestion_surcharge",congestion_surcharge
-16,12,airport_fee,"LaGuardia and JFK pickup fee in US dollars, from Airport_fee",Airport_fee
-17,11,tolls,"Tolls in US dollars, from tolls_amount",tolls_amount
-18,11,driver_tips,"Tips in US dollars, passed on to the driver (card tips only), from tip_amount",tip_amount
+16,12,airport_fee,"LaGuardia and JFK pickup fee in US dollars, from airport_fee",airport_fee
+17,11,tolls,"Tolls in US dollars, from tolls",tolls
+18,11,driver_tips,"Tips in US dollars, passed on to the driver (card tips only), from driver_tips",driver_tips
 19,0,trips,"Number of trips, 1 per row (no source column; set at load)",calculated
 20,0,passenger_count,"Passengers, from passenger_count",passenger_count
-21,0,distance,"Trip distance in miles, from trip_distance",trip_distance
-22,0,duration_minutes,"Trip duration in minutes, from duration_min (extras file)",duration_min
+21,0,distance,"Trip distance in miles, from distance",distance
+22,0,duration_minutes,"Trip duration in minutes, from duration_minutes (extras file)",duration_minutes

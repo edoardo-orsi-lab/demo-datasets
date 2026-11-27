@@ -154,7 +154,7 @@ ACCOUNTS = [  # (member name, parent name or None, description, source_column: a
     ("driver_commission", "gross_margin", "Driver commission in US dollars, 50% of net revenue, stored as a negative amount, calculated in Vortex", CALCULATED),
     ("operating_costs", "contribution_margin", "Operating costs in US dollars: fuel, maintenance and card fee (rollup)", None),
     ("fuel", "operating_costs", "Fuel cost in US dollars, stored as a negative amount, calculated in Vortex", CALCULATED),
-    ("maintenance", "operating_costs", "Maintenance cost in US dollars, 0.25 per mile of trip_distance, stored as a negative amount, calculated in Vortex", CALCULATED),
+    ("maintenance", "operating_costs", "Maintenance cost in US dollars, 0.25 per mile of distance, stored as a negative amount, calculated in Vortex", CALCULATED),
     ("card_fee", "operating_costs", "Card processing fee in US dollars, 3% of the amount charged to the card on credit-card rides "
      "(fare revenue, extra, MTA tax, improvement, congestion and airport charges, tolls and tip), stored as a negative amount, calculated in Vortex", CALCULATED),
     ("collected_for_others", None, "Money collected for the city, toll authorities and drivers in US dollars, not part of the margin (memo rollup)", None),
@@ -162,13 +162,13 @@ ACCOUNTS = [  # (member name, parent name or None, description, source_column: a
     ("mta_tax", "city_taxes_and_surcharges", "MTA tax in US dollars, from mta_tax", "mta_tax"),
     ("improvement_surcharge", "city_taxes_and_surcharges", "Improvement surcharge in US dollars, from improvement_surcharge", "improvement_surcharge"),
     ("congestion_surcharge", "city_taxes_and_surcharges", "Congestion surcharge in US dollars, from congestion_surcharge", "congestion_surcharge"),
-    ("airport_fee", "city_taxes_and_surcharges", "LaGuardia and JFK pickup fee in US dollars, from Airport_fee", "Airport_fee"),
-    ("tolls", "collected_for_others", "Tolls in US dollars, from tolls_amount", "tolls_amount"),
-    ("driver_tips", "collected_for_others", "Tips in US dollars, passed on to the driver (card tips only), from tip_amount", "tip_amount"),
+    ("airport_fee", "city_taxes_and_surcharges", "LaGuardia and JFK pickup fee in US dollars, from airport_fee", "airport_fee"),
+    ("tolls", "collected_for_others", "Tolls in US dollars, from tolls", "tolls"),
+    ("driver_tips", "collected_for_others", "Tips in US dollars, passed on to the driver (card tips only), from driver_tips", "driver_tips"),
     ("trips", None, "Number of trips, 1 per row (no source column; set at load)", CALCULATED),
     ("passenger_count", None, "Passengers, from passenger_count", "passenger_count"),
-    ("distance", None, "Trip distance in miles, from trip_distance", "trip_distance"),
-    ("duration_minutes", None, "Trip duration in minutes, from duration_min (extras file)", "duration_min"),
+    ("distance", None, "Trip distance in miles, from distance", "distance"),
+    ("duration_minutes", None, "Trip duration in minutes, from duration_minutes (extras file)", "duration_minutes"),
 ]
 N_ACCOUNTS = 22
 ACCOUNT_TREE = {  # rollup -> its children, in order; every other member is a top-level leaf
@@ -235,8 +235,8 @@ class Members:
 
 RULES_HEADER = ["description", "execution_order", "source_cols", "pattern", "replacement", "target_col", "overwrite_if_populated"]
 CODE_RULES = [  # (dimension, rules file, fact code column as landed, member property holding the code, label in the rule description)
-    ("vendor", "vendor_rules.csv", "VendorID", "vendor_id", "Vendor code"),
-    ("rate_code", "rate_code_rules.csv", "RatecodeID", "rate_code_id", "Rate code"),
+    ("vendor", "vendor_rules.csv", "vendor_id", "vendor_id", "Vendor code"),
+    ("rate_code", "rate_code_rules.csv", "rate_code_id", "rate_code_id", "Rate code"),
     ("passengers", "passengers_rules.csv", "passenger_count", "passenger_count", "Passenger count"),
     ("store_and_fwd", "store_and_fwd_rules.csv", "store_and_fwd_flag", "store_and_fwd_flag", "Store and forward flag"),
     ("rating", "rating_rules.csv", "rating", "rating", "Rating"),
@@ -269,13 +269,13 @@ def python_replacement(replacement: str) -> str:
 
 
 def apply_time_rules(pickup: pa.ChunkedArray) -> dict[str, set[str]]:
-    """Distinct values lookups/time_rules.csv writes from tpep_pickup_datetime, per target column.
+    """Distinct values lookups/time_rules.csv writes from pickup_datetime, per target column.
     The rules read only the date and hour, so the distinct pickup hours give the same values as every row."""
     rules = pd.read_csv(LOOKUPS / "time_rules.csv", dtype=str, keep_default_na=False)
     hours = pd.Series(pd.unique(pd.Series(pickup.to_numpy()).dt.floor("h"))).dt.strftime("%Y-%m-%d %H:%M:%S")
     out: dict[str, set[str]] = {}
     for _, r in rules.sort_values("execution_order", key=lambda s: s.astype(int)).iterrows():
-        assert r["source_cols"].strip() == "tpep_pickup_datetime", f"time_rules.csv: unexpected source {r['source_cols']!r}"
+        assert r["source_cols"].strip() == "pickup_datetime", f"time_rules.csv: unexpected source {r['source_cols']!r}"
         pattern = re.compile(r["pattern"])
         repl = python_replacement(r["replacement"])
         out.setdefault(r["target_col"], set()).update(pattern.sub(repl, s) if pattern.search(s) else "" for s in hours)
@@ -349,19 +349,19 @@ def main() -> int:
     n = trips.num_rows
     col = lambda c: trips.column(c).to_numpy(zero_copy_only=False)  # noqa: E731
     ride_id = col("ride_id")
-    pickup = trips.column("tpep_pickup_datetime").to_numpy().astype("datetime64[ns]")
-    dropoff = trips.column("tpep_dropoff_datetime").to_numpy().astype("datetime64[ns]")
-    distance = trips.column("trip_distance").to_pandas().to_numpy(dtype=float, na_value=np.nan)
+    pickup = trips.column("pickup_datetime").to_numpy().astype("datetime64[ns]")
+    dropoff = trips.column("dropoff_datetime").to_numpy().astype("datetime64[ns]")
+    distance = trips.column("distance").to_pandas().to_numpy(dtype=float, na_value=np.nan)
     fare = trips.column("fare_amount").to_pandas().to_numpy(dtype=float, na_value=np.nan)
-    tip = trips.column("tip_amount").to_pandas().to_numpy(dtype=float, na_value=np.nan)
+    tip = trips.column("driver_tips").to_pandas().to_numpy(dtype=float, na_value=np.nan)
     congestion = trips.column("congestion_surcharge").to_pandas().to_numpy(dtype=float, na_value=np.nan)
-    airport_fee = trips.column("Airport_fee").to_pandas().to_numpy(dtype=float, na_value=np.nan)
+    airport_fee = trips.column("airport_fee").to_pandas().to_numpy(dtype=float, na_value=np.nan)
     payment = trips.column("payment_type").to_pandas().to_numpy(dtype=float, na_value=np.nan)
-    ratecode = trips.column("RatecodeID").to_pandas().to_numpy(dtype=float, na_value=np.nan)
-    pu = col("PULocationID").astype(np.int32)
-    do = col("DOLocationID").astype(np.int32)
+    ratecode = trips.column("rate_code_id").to_pandas().to_numpy(dtype=float, na_value=np.nan)
+    pu = col("pickup_location_id").astype(np.int32)
+    do = col("dropoff_location_id").astype(np.int32)
 
-    zones = pd.read_csv(LOOKUPS / "zones.csv", dtype={"LocationID": int}, keep_default_na=False)
+    zones = pd.read_csv(LOOKUPS / "zones.csv", dtype={"location_id": int}, keep_default_na=False)
     zones = apply_zone_rules(zones)
     vendors = pd.read_csv(LOOKUPS / "vendors.csv")
     payments = pd.read_csv(LOOKUPS / "payments.csv")
@@ -492,8 +492,8 @@ def main() -> int:
     lga_by_fee = has_fee & (airport_code == AIRPORTS.index("None")) & (pu == EAST_ELMHURST)
     airport_code[lga_by_fee] = AIRPORTS.index("LaGuardia")
     fee_no_zone = has_fee & (airport_code == AIRPORTS.index("None"))
-    report.append(f"Airport_fee charged on an East Elmhurst pickup (set to LaGuardia): {int(lga_by_fee.sum())}")
-    report.append(f"Airport_fee charged with no airport zone or rate code (left as None): {int(fee_no_zone.sum())}")
+    report.append(f"airport_fee charged on an East Elmhurst pickup (set to LaGuardia): {int(lga_by_fee.sum())}")
+    report.append(f"airport_fee charged with no airport zone or rate code (left as None): {int(fee_no_zone.sum())}")
 
     # --- congestion zone (DERIVED): a surcharge was charged or reversed
     cong_code = np.where(np.isnan(congestion), 2, np.where(congestion != 0, 0, 1)).astype(np.int8)
@@ -506,7 +506,7 @@ def main() -> int:
         "rating": rating,
         "pickup_day": pa.DictionaryArray.from_arrays(pa.array(day_code.astype(np.int16)), pa.array([snake(d) for d in day_strings])),
         "pickup_hour": pa.array(pickup_hour, pa.int8()),
-        "duration_min": pa.array(duration_min, pa.float32()),
+        "duration_minutes": pa.array(duration_min, pa.float32()),
         "distance_band": dict_array(dist_code, DISTANCE_BANDS),
         "duration_band": dict_array(dur_code, DURATION_BANDS),
         "tip_band": dict_array(tip_code, TIP_BANDS),
@@ -516,7 +516,7 @@ def main() -> int:
     pq.write_table(extras, EXTRAS, compression="zstd", compression_level=9, use_dictionary=True, write_statistics=True)
 
     # --- dirty-row counts (reported, never fixed)
-    report.append(f"trip_distance null {int(np.isnan(distance).sum())}, zero {int((distance == 0).sum())}, negative {int((distance < 0).sum())}, over {MAX_DISTANCE:.0f} miles {int((distance > MAX_DISTANCE).sum())}")
+    report.append(f"distance null {int(np.isnan(distance).sum())}, zero {int((distance == 0).sum())}, negative {int((distance < 0).sum())}, over {MAX_DISTANCE:.0f} miles {int((distance > MAX_DISTANCE).sum())}")
     report.append(f"duration negative (dropoff before pickup) {int((duration < 0).sum())}, zero {int((duration == 0).sum())}, over {MAX_DURATION:.0f} min {int((duration > MAX_DURATION).sum())}")
     report.append(f"tip band Invalid (negative tip, or tip with fare <= 0) {int((tip_code == TIP_BANDS.index('Invalid')).sum())}; fare_amount <= 0 {int((fare <= 0).sum())}")
     report.append(f"rated {int(rated.sum())} ({rated.mean():.1%}), not rated {int((~rated).sum())}")
@@ -544,10 +544,10 @@ def main() -> int:
     for dim in ("pickup_zone", "dropoff_zone"):
         m = Members(["location_id", "service_zone"])
         boroughs = {}
-        for b in zones["Borough"].drop_duplicates():
+        for b in zones["borough"].drop_duplicates():
             boroughs[b] = m.add(b, b)
         for _, z in zones.iterrows():
-            m.add(z["zone"], f"{z['zone']}, {z['Borough']}", boroughs[z["Borough"]], location_id=int(z["LocationID"]), service_zone=z["service_zone"])
+            m.add(z["zone"], f"{z['zone']}, {z['borough']}", boroughs[z["borough"]], location_id=int(z["location_id"]), service_zone=z["service_zone"])
         dims[dim] = m
 
     assert dict(zip(vendors["vendor_id"], vendors["vendor"])) == {c: snake(v) for c, v in VENDORS}, "VENDORS must match lookups/vendors.csv"
@@ -654,13 +654,13 @@ def main() -> int:
                                    if pa.types.is_dictionary(e.schema.field(c).type) else e.column(c).combine_chunks()).to_pylist()
         check("time", ecol("pickup_day"))
         check("hour", ecol("pickup_hour"), "pickup_hour")
-        by_rules = apply_time_rules(t.column("tpep_pickup_datetime"))  # the hour and day columns time_rules.csv fills
+        by_rules = apply_time_rules(t.column("pickup_datetime"))  # the hour and day columns time_rules.csv fills
         check("hour", list(by_rules["hour"]))  # an unmatched row gives "", which is no member
         check("time", list(by_rules["day"]))
-        check("pickup_zone", tcol("PULocationID"), "location_id")
-        check("dropoff_zone", tcol("DOLocationID"), "location_id")
-        check("vendor", tcol("VendorID"), "vendor_id")
-        check("rate_code", tcol("RatecodeID"), "rate_code_id")
+        check("pickup_zone", tcol("pickup_location_id"), "location_id")
+        check("dropoff_zone", tcol("dropoff_location_id"), "location_id")
+        check("vendor", tcol("vendor_id"), "vendor_id")
+        check("rate_code", tcol("rate_code_id"), "rate_code_id")
         check("payment", tcol("payment_type"), "payment_type")
         check("passengers", tcol("passenger_count"), "passenger_count")
         check("store_and_fwd", tcol("store_and_fwd_flag"), "store_and_fwd_flag")
