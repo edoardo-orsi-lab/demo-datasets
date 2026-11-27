@@ -1,7 +1,7 @@
 """Build the simulated and derived extras for the NYC taxi dataset.
 
 Reads  data/full/yellow_tripdata_2024_01_ride_id.parquet and lookups/{zones,vendors,payments,zone_rules}.csv.
-Writes lookups/{ratecodes,drivers,calendar}.csv,
+Writes lookups/{rate_codes,drivers,calendar}.csv,
        lookups/<dimension>_rules.csv (regex rules from a fact code column to the member name, see CODE_RULES),
        data/full/yellow_tripdata_2024_01_ride_extras.parquet,
        data/sample/yellow_tripdata_2024_01_ride_id_sample.parquet and yellow_tripdata_2024_01_ride_extras_sample.parquet (every 300th ride),
@@ -329,8 +329,8 @@ def main() -> int:
 
     report: list[str] = []
 
-    # --- ratecodes.csv
-    write_csv(LOOKUPS / "ratecodes.csv", ["rate_code_id", "ratecode"], [[c, snake(l)] for c, l in RATECODES] + [[None, snake(RATECODE_NULL)]])
+    # --- rate_codes.csv
+    write_csv(LOOKUPS / "rate_codes.csv", ["rate_code_id", "rate_code"], [[c, snake(l)] for c, l in RATECODES] + [[None, snake(RATECODE_NULL)]])
 
     # --- drivers.csv (SIMULATED)
     d_depot = RNG_DRIVERS.choice(len(DEPOTS), N_DRIVERS, p=DEPOT_WEIGHTS)
