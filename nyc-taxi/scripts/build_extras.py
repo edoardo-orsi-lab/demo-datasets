@@ -1,8 +1,9 @@
 """Build the simulated and derived extras for the NYC taxi dataset.
 
-Reads  data/full/yellow_tripdata_2024_01_ride_id.parquet and lookups/{zones,vendors,payments,zone_rules}.csv.
+Reads  data/full/yellow_tripdata_2024_01_ride_id.parquet and lookups/{zones,vendors,payments}.csv.
 Writes lookups/{rate_codes,drivers,calendar}.csv,
        lookups/<dimension>_rules.csv (regex rules from a fact code column to the member name, see CODE_RULES),
+       lookups/{pickup,dropoff}_zone_map.csv (location id to the zone member name),
        data/full/yellow_tripdata_2024_01_ride_extras.parquet,
        data/sample/yellow_tripdata_2024_01_ride_id_sample.parquet and yellow_tripdata_2024_01_ride_extras_sample.parquet (every 300th ride),
        dimensions/<dimension>_members.csv,
@@ -282,24 +283,17 @@ def apply_time_rules(pickup: pa.ChunkedArray) -> dict[str, set[str]]:
     return out
 
 
-def apply_zone_rules(zones: pd.DataFrame) -> pd.DataFrame:
-    """Apply lookups/zone_rules.csv exactly as the README defines rule tables."""
-    rules = pd.read_csv(LOOKUPS / "zone_rules.csv", dtype=str, keep_default_na=False)
-    rules["execution_order"] = rules["execution_order"].astype(int)
+ZONE_SHARED_NAME_IDS = {56, 57, 103, 104, 105}  # the two Corona zones and the three island zones share a name in the source
+
+
+def unique_zone_names(zones: pd.DataFrame) -> pd.DataFrame:
+    """Readable, unique zone and borough names: the zones that share a name get their id appended
+    ("Corona (56)"), the N/A zone is "Unknown zone" and the N/A borough "Outside NYC"."""
     out = zones.copy()
-    for _, r in rules.sort_values("execution_order").iterrows():
-        cols = [c.strip() for c in r["source_cols"].split(",")]
-        pattern = re.compile(r["pattern"])
-        repl = python_replacement(r["replacement"])
-        values = []
-        for _, z in out.iterrows():
-            src = "".join(str(z[c]) for c in cols)
-            cur = z[r["target_col"]] if r["target_col"] in out.columns else None
-            if pattern.search(src) and (r["overwrite_if_populated"] == "true" or cur in (None, "")):
-                values.append(pattern.sub(repl, src))
-            else:
-                values.append(cur)
-        out[r["target_col"]] = values
+    out["borough"] = out["borough"].replace("N/A", "Outside NYC")
+    out["zone"] = [f"{z} ({i})" if i in ZONE_SHARED_NAME_IDS else ("Unknown zone" if z == "N/A" else z)
+                   for i, z in zip(out["location_id"], out["zone"])]
+    assert out["zone"].is_unique, "zone names must be unique"
     return out
 
 
@@ -362,7 +356,7 @@ def main() -> int:
     do = col("dropoff_location_id").astype(np.int32)
 
     zones = pd.read_csv(LOOKUPS / "zones.csv", dtype={"location_id": int}, keep_default_na=False)
-    zones = apply_zone_rules(zones)
+    zones = unique_zone_names(zones)
     vendors = pd.read_csv(LOOKUPS / "vendors.csv")
     payments = pd.read_csv(LOOKUPS / "payments.csv")
 
@@ -549,6 +543,9 @@ def main() -> int:
         for _, z in zones.iterrows():
             m.add(z["zone"], f"{z['zone']}, {z['borough']}", boroughs[z["borough"]], location_id=int(z["location_id"]), service_zone=z["service_zone"])
         dims[dim] = m
+        # the zone map: one row per location id, the leaf member that carries it
+        write_csv(LOOKUPS / f"{dim}_map.csv", [f"{dim.split('_')[0]}_location_id", dim],
+                  [[r[4], r[2]] for r in m.rows if r[4] is not None])
 
     assert dict(zip(vendors["vendor_id"], vendors["vendor"])) == {c: snake(v) for c, v in VENDORS}, "VENDORS must match lookups/vendors.csv"
     dims["vendor"] = flat([v for _, v in VENDORS], vendor_id=[c for c, _ in VENDORS])
@@ -659,6 +656,12 @@ def main() -> int:
         check("time", list(by_rules["day"]))
         check("pickup_zone", tcol("pickup_location_id"), "location_id")
         check("dropoff_zone", tcol("dropoff_location_id"), "location_id")
+        for dim in ("pickup_zone", "dropoff_zone"):  # every location id the trips carry has a map row naming a member
+            zmap = pd.read_csv(LOOKUPS / f"{dim}_map.csv", keep_default_na=False)
+            id_col = f"{dim.split('_')[0]}_location_id"
+            unmapped = sorted(set(tcol(id_col).tolist()) - set(zmap[id_col]))
+            if unmapped or not set(zmap[dim]) <= dims[dim].names() or not zmap[id_col].is_unique:
+                problems.append(f"{dim}_map.csv: unmapped ids {unmapped[:10]}, or a value that is no member, or a repeated id")
         check("vendor", tcol("vendor_id"), "vendor_id")
         check("rate_code", tcol("rate_code_id"), "rate_code_id")
         check("payment", tcol("payment_type"), "payment_type")
