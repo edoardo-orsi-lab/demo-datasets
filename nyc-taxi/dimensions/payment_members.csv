@@ -1,10 +1,10 @@
 member_id,parent_id,member_name,description,payment_type
-1,0,Collected,Fare collected from the rider,
-2,1,Credit card,Credit card,1
-3,1,Cash,Cash,2
-4,1,Flex fare,Flex fare,0
-5,0,Not collected,No fare collected from the rider,
-6,5,No charge,No charge,3
-7,5,Dispute,Dispute,4
-8,5,Unknown payment,Unknown payment,5
-9,5,Voided trip,Voided trip,6
+1,0,collected,Fare collected from the rider,
+2,1,credit_card,Credit card,1
+3,1,cash,Cash,2
+4,1,flex_fare,Flex fare,0
+5,0,not_collected,No fare collected from the rider,
+6,5,no_charge,No charge,3
+7,5,dispute,Dispute,4
+8,5,unknown_payment,Unknown payment,5
+9,5,voided_trip,Voided trip,6

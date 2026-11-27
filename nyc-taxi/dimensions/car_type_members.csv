@@ -1,11 +1,11 @@
 member_id,parent_id,member_name,description
-1,0,Standard,Standard
-2,1,Sedan,Sedan
-3,0,Low emission,Low emission
-4,3,Hybrid sedan,Hybrid sedan
-5,3,Electric sedan,Electric sedan
-6,0,Large,Large
-7,6,SUV,SUV
-8,6,Minivan,Minivan
-9,0,Accessible,Accessible
-10,9,Wheelchair accessible,Wheelchair accessible
+1,0,standard,Standard
+2,1,sedan,Sedan
+3,0,low_emission,Low emission
+4,3,hybrid_sedan,Hybrid sedan
+5,3,electric_sedan,Electric sedan
+6,0,large,Large
+7,6,suv,SUV
+8,6,minivan,Minivan
+9,0,accessible,Accessible
+10,9,wheelchair_accessible,Wheelchair accessible

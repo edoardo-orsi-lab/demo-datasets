@@ -1,274 +1,274 @@
 member_id,parent_id,member_name,description,location_id,service_zone
-1,0,EWR,EWR,,
-2,0,Queens,Queens,,
-3,0,Bronx,Bronx,,
-4,0,Manhattan,Manhattan,,
-5,0,Staten Island,Staten Island,,
-6,0,Brooklyn,Brooklyn,,
-7,0,Unknown,Unknown,,
-8,0,Outside NYC,Outside NYC,,
-9,1,Newark Airport,"Newark Airport, EWR",1,EWR
-10,2,Jamaica Bay,"Jamaica Bay, Queens",2,Boro Zone
-11,3,Allerton/Pelham Gardens,"Allerton/Pelham Gardens, Bronx",3,Boro Zone
-12,4,Alphabet City,"Alphabet City, Manhattan",4,Yellow Zone
-13,5,Arden Heights,"Arden Heights, Staten Island",5,Boro Zone
-14,5,Arrochar/Fort Wadsworth,"Arrochar/Fort Wadsworth, Staten Island",6,Boro Zone
-15,2,Astoria,"Astoria, Queens",7,Boro Zone
-16,2,Astoria Park,"Astoria Park, Queens",8,Boro Zone
-17,2,Auburndale,"Auburndale, Queens",9,Boro Zone
-18,2,Baisley Park,"Baisley Park, Queens",10,Boro Zone
-19,6,Bath Beach,"Bath Beach, Brooklyn",11,Boro Zone
-20,4,Battery Park,"Battery Park, Manhattan",12,Yellow Zone
-21,4,Battery Park City,"Battery Park City, Manhattan",13,Yellow Zone
-22,6,Bay Ridge,"Bay Ridge, Brooklyn",14,Boro Zone
-23,2,Bay Terrace/Fort Totten,"Bay Terrace/Fort Totten, Queens",15,Boro Zone
-24,2,Bayside,"Bayside, Queens",16,Boro Zone
-25,6,Bedford,"Bedford, Brooklyn",17,Boro Zone
-26,3,Bedford Park,"Bedford Park, Bronx",18,Boro Zone
-27,2,Bellerose,"Bellerose, Queens",19,Boro Zone
-28,3,Belmont,"Belmont, Bronx",20,Boro Zone
-29,6,Bensonhurst East,"Bensonhurst East, Brooklyn",21,Boro Zone
-30,6,Bensonhurst West,"Bensonhurst West, Brooklyn",22,Boro Zone
-31,5,Bloomfield/Emerson Hill,"Bloomfield/Emerson Hill, Staten Island",23,Boro Zone
-32,4,Bloomingdale,"Bloomingdale, Manhattan",24,Yellow Zone
-33,6,Boerum Hill,"Boerum Hill, Brooklyn",25,Boro Zone
-34,6,Borough Park,"Borough Park, Brooklyn",26,Boro Zone
-35,2,Breezy Point/Fort Tilden/Riis Beach,"Breezy Point/Fort Tilden/Riis Beach, Queens",27,Boro Zone
-36,2,Briarwood/Jamaica Hills,"Briarwood/Jamaica Hills, Queens",28,Boro Zone
-37,6,Brighton Beach,"Brighton Beach, Brooklyn",29,Boro Zone
-38,2,Broad Channel,"Broad Channel, Queens",30,Boro Zone
-39,3,Bronx Park,"Bronx Park, Bronx",31,Boro Zone
-40,3,Bronxdale,"Bronxdale, Bronx",32,Boro Zone
-41,6,Brooklyn Heights,"Brooklyn Heights, Brooklyn",33,Boro Zone
-42,6,Brooklyn Navy Yard,"Brooklyn Navy Yard, Brooklyn",34,Boro Zone
-43,6,Brownsville,"Brownsville, Brooklyn",35,Boro Zone
-44,6,Bushwick North,"Bushwick North, Brooklyn",36,Boro Zone
-45,6,Bushwick South,"Bushwick South, Brooklyn",37,Boro Zone
-46,2,Cambria Heights,"Cambria Heights, Queens",38,Boro Zone
-47,6,Canarsie,"Canarsie, Brooklyn",39,Boro Zone
-48,6,Carroll Gardens,"Carroll Gardens, Brooklyn",40,Boro Zone
-49,4,Central Harlem,"Central Harlem, Manhattan",41,Boro Zone
-50,4,Central Harlem North,"Central Harlem North, Manhattan",42,Boro Zone
-51,4,Central Park,"Central Park, Manhattan",43,Yellow Zone
-52,5,Charleston/Tottenville,"Charleston/Tottenville, Staten Island",44,Boro Zone
-53,4,Chinatown,"Chinatown, Manhattan",45,Yellow Zone
-54,3,City Island,"City Island, Bronx",46,Boro Zone
-55,3,Claremont/Bathgate,"Claremont/Bathgate, Bronx",47,Boro Zone
-56,4,Clinton East,"Clinton East, Manhattan",48,Yellow Zone
-57,6,Clinton Hill,"Clinton Hill, Brooklyn",49,Boro Zone
-58,4,Clinton West,"Clinton West, Manhattan",50,Yellow Zone
-59,3,Co-Op City,"Co-Op City, Bronx",51,Boro Zone
-60,6,Cobble Hill,"Cobble Hill, Brooklyn",52,Boro Zone
-61,2,College Point,"College Point, Queens",53,Boro Zone
-62,6,Columbia Street,"Columbia Street, Brooklyn",54,Boro Zone
-63,6,Coney Island,"Coney Island, Brooklyn",55,Boro Zone
-64,2,Corona (56),"Corona (56), Queens",56,Boro Zone
-65,2,Corona (57),"Corona (57), Queens",57,Boro Zone
-66,3,Country Club,"Country Club, Bronx",58,Boro Zone
-67,3,Crotona Park,"Crotona Park, Bronx",59,Boro Zone
-68,3,Crotona Park East,"Crotona Park East, Bronx",60,Boro Zone
-69,6,Crown Heights North,"Crown Heights North, Brooklyn",61,Boro Zone
-70,6,Crown Heights South,"Crown Heights South, Brooklyn",62,Boro Zone
-71,6,Cypress Hills,"Cypress Hills, Brooklyn",63,Boro Zone
-72,2,Douglaston,"Douglaston, Queens",64,Boro Zone
-73,6,Downtown Brooklyn/MetroTech,"Downtown Brooklyn/MetroTech, Brooklyn",65,Boro Zone
-74,6,DUMBO/Vinegar Hill,"DUMBO/Vinegar Hill, Brooklyn",66,Boro Zone
-75,6,Dyker Heights,"Dyker Heights, Brooklyn",67,Boro Zone
-76,4,East Chelsea,"East Chelsea, Manhattan",68,Yellow Zone
-77,3,East Concourse/Concourse Village,"East Concourse/Concourse Village, Bronx",69,Boro Zone
-78,2,East Elmhurst,"East Elmhurst, Queens",70,Boro Zone
-79,6,East Flatbush/Farragut,"East Flatbush/Farragut, Brooklyn",71,Boro Zone
-80,6,East Flatbush/Remsen Village,"East Flatbush/Remsen Village, Brooklyn",72,Boro Zone
-81,2,East Flushing,"East Flushing, Queens",73,Boro Zone
-82,4,East Harlem North,"East Harlem North, Manhattan",74,Boro Zone
-83,4,East Harlem South,"East Harlem South, Manhattan",75,Boro Zone
-84,6,East New York,"East New York, Brooklyn",76,Boro Zone
-85,6,East New York/Pennsylvania Avenue,"East New York/Pennsylvania Avenue, Brooklyn",77,Boro Zone
-86,3,East Tremont,"East Tremont, Bronx",78,Boro Zone
-87,4,East Village,"East Village, Manhattan",79,Yellow Zone
-88,6,East Williamsburg,"East Williamsburg, Brooklyn",80,Boro Zone
-89,3,Eastchester,"Eastchester, Bronx",81,Boro Zone
-90,2,Elmhurst,"Elmhurst, Queens",82,Boro Zone
-91,2,Elmhurst/Maspeth,"Elmhurst/Maspeth, Queens",83,Boro Zone
-92,5,Eltingville/Annadale/Prince's Bay,"Eltingville/Annadale/Prince's Bay, Staten Island",84,Boro Zone
-93,6,Erasmus,"Erasmus, Brooklyn",85,Boro Zone
-94,2,Far Rockaway,"Far Rockaway, Queens",86,Boro Zone
-95,4,Financial District North,"Financial District North, Manhattan",87,Yellow Zone
-96,4,Financial District South,"Financial District South, Manhattan",88,Yellow Zone
-97,6,Flatbush/Ditmas Park,"Flatbush/Ditmas Park, Brooklyn",89,Boro Zone
-98,4,Flatiron,"Flatiron, Manhattan",90,Yellow Zone
-99,6,Flatlands,"Flatlands, Brooklyn",91,Boro Zone
-100,2,Flushing,"Flushing, Queens",92,Boro Zone
-101,2,Flushing Meadows-Corona Park,"Flushing Meadows-Corona Park, Queens",93,Boro Zone
-102,3,Fordham South,"Fordham South, Bronx",94,Boro Zone
-103,2,Forest Hills,"Forest Hills, Queens",95,Boro Zone
-104,2,Forest Park/Highland Park,"Forest Park/Highland Park, Queens",96,Boro Zone
-105,6,Fort Greene,"Fort Greene, Brooklyn",97,Boro Zone
-106,2,Fresh Meadows,"Fresh Meadows, Queens",98,Boro Zone
-107,5,Freshkills Park,"Freshkills Park, Staten Island",99,Boro Zone
-108,4,Garment District,"Garment District, Manhattan",100,Yellow Zone
-109,2,Glen Oaks,"Glen Oaks, Queens",101,Boro Zone
-110,2,Glendale,"Glendale, Queens",102,Boro Zone
-111,4,Governor's Island/Ellis Island/Liberty Island (103),"Governor's Island/Ellis Island/Liberty Island (103), Manhattan",103,Yellow Zone
-112,4,Governor's Island/Ellis Island/Liberty Island (104),"Governor's Island/Ellis Island/Liberty Island (104), Manhattan",104,Yellow Zone
-113,4,Governor's Island/Ellis Island/Liberty Island (105),"Governor's Island/Ellis Island/Liberty Island (105), Manhattan",105,Yellow Zone
-114,6,Gowanus,"Gowanus, Brooklyn",106,Boro Zone
-115,4,Gramercy,"Gramercy, Manhattan",107,Yellow Zone
-116,6,Gravesend,"Gravesend, Brooklyn",108,Boro Zone
-117,5,Great Kills,"Great Kills, Staten Island",109,Boro Zone
-118,5,Great Kills Park,"Great Kills Park, Staten Island",110,Boro Zone
-119,6,Green-Wood Cemetery,"Green-Wood Cemetery, Brooklyn",111,Boro Zone
-120,6,Greenpoint,"Greenpoint, Brooklyn",112,Boro Zone
-121,4,Greenwich Village North,"Greenwich Village North, Manhattan",113,Yellow Zone
-122,4,Greenwich Village South,"Greenwich Village South, Manhattan",114,Yellow Zone
-123,5,Grymes Hill/Clifton,"Grymes Hill/Clifton, Staten Island",115,Boro Zone
-124,4,Hamilton Heights,"Hamilton Heights, Manhattan",116,Boro Zone
-125,2,Hammels/Arverne,"Hammels/Arverne, Queens",117,Boro Zone
-126,5,Heartland Village/Todt Hill,"Heartland Village/Todt Hill, Staten Island",118,Boro Zone
-127,3,Highbridge,"Highbridge, Bronx",119,Boro Zone
-128,4,Highbridge Park,"Highbridge Park, Manhattan",120,Boro Zone
-129,2,Hillcrest/Pomonok,"Hillcrest/Pomonok, Queens",121,Boro Zone
-130,2,Hollis,"Hollis, Queens",122,Boro Zone
-131,6,Homecrest,"Homecrest, Brooklyn",123,Boro Zone
-132,2,Howard Beach,"Howard Beach, Queens",124,Boro Zone
-133,4,Hudson Sq,"Hudson Sq, Manhattan",125,Yellow Zone
-134,3,Hunts Point,"Hunts Point, Bronx",126,Boro Zone
-135,4,Inwood,"Inwood, Manhattan",127,Boro Zone
-136,4,Inwood Hill Park,"Inwood Hill Park, Manhattan",128,Boro Zone
-137,2,Jackson Heights,"Jackson Heights, Queens",129,Boro Zone
-138,2,Jamaica,"Jamaica, Queens",130,Boro Zone
-139,2,Jamaica Estates,"Jamaica Estates, Queens",131,Boro Zone
-140,2,JFK Airport,"JFK Airport, Queens",132,Airports
-141,6,Kensington,"Kensington, Brooklyn",133,Boro Zone
-142,2,Kew Gardens,"Kew Gardens, Queens",134,Boro Zone
-143,2,Kew Gardens Hills,"Kew Gardens Hills, Queens",135,Boro Zone
-144,3,Kingsbridge Heights,"Kingsbridge Heights, Bronx",136,Boro Zone
-145,4,Kips Bay,"Kips Bay, Manhattan",137,Yellow Zone
-146,2,LaGuardia Airport,"LaGuardia Airport, Queens",138,Airports
-147,2,Laurelton,"Laurelton, Queens",139,Boro Zone
-148,4,Lenox Hill East,"Lenox Hill East, Manhattan",140,Yellow Zone
-149,4,Lenox Hill West,"Lenox Hill West, Manhattan",141,Yellow Zone
-150,4,Lincoln Square East,"Lincoln Square East, Manhattan",142,Yellow Zone
-151,4,Lincoln Square West,"Lincoln Square West, Manhattan",143,Yellow Zone
-152,4,Little Italy/NoLiTa,"Little Italy/NoLiTa, Manhattan",144,Yellow Zone
-153,2,Long Island City/Hunters Point,"Long Island City/Hunters Point, Queens",145,Boro Zone
-154,2,Long Island City/Queens Plaza,"Long Island City/Queens Plaza, Queens",146,Boro Zone
-155,3,Longwood,"Longwood, Bronx",147,Boro Zone
-156,4,Lower East Side,"Lower East Side, Manhattan",148,Yellow Zone
-157,6,Madison,"Madison, Brooklyn",149,Boro Zone
-158,6,Manhattan Beach,"Manhattan Beach, Brooklyn",150,Boro Zone
-159,4,Manhattan Valley,"Manhattan Valley, Manhattan",151,Yellow Zone
-160,4,Manhattanville,"Manhattanville, Manhattan",152,Boro Zone
-161,4,Marble Hill,"Marble Hill, Manhattan",153,Boro Zone
-162,6,Marine Park/Floyd Bennett Field,"Marine Park/Floyd Bennett Field, Brooklyn",154,Boro Zone
-163,6,Marine Park/Mill Basin,"Marine Park/Mill Basin, Brooklyn",155,Boro Zone
-164,5,Mariners Harbor,"Mariners Harbor, Staten Island",156,Boro Zone
-165,2,Maspeth,"Maspeth, Queens",157,Boro Zone
-166,4,Meatpacking/West Village West,"Meatpacking/West Village West, Manhattan",158,Yellow Zone
-167,3,Melrose South,"Melrose South, Bronx",159,Boro Zone
-168,2,Middle Village,"Middle Village, Queens",160,Boro Zone
-169,4,Midtown Center,"Midtown Center, Manhattan",161,Yellow Zone
-170,4,Midtown East,"Midtown East, Manhattan",162,Yellow Zone
-171,4,Midtown North,"Midtown North, Manhattan",163,Yellow Zone
-172,4,Midtown South,"Midtown South, Manhattan",164,Yellow Zone
-173,6,Midwood,"Midwood, Brooklyn",165,Boro Zone
-174,4,Morningside Heights,"Morningside Heights, Manhattan",166,Boro Zone
-175,3,Morrisania/Melrose,"Morrisania/Melrose, Bronx",167,Boro Zone
-176,3,Mott Haven/Port Morris,"Mott Haven/Port Morris, Bronx",168,Boro Zone
-177,3,Mount Hope,"Mount Hope, Bronx",169,Boro Zone
-178,4,Murray Hill,"Murray Hill, Manhattan",170,Yellow Zone
-179,2,Murray Hill-Queens,"Murray Hill-Queens, Queens",171,Boro Zone
-180,5,New Dorp/Midland Beach,"New Dorp/Midland Beach, Staten Island",172,Boro Zone
-181,2,North Corona,"North Corona, Queens",173,Boro Zone
-182,3,Norwood,"Norwood, Bronx",174,Boro Zone
-183,2,Oakland Gardens,"Oakland Gardens, Queens",175,Boro Zone
-184,5,Oakwood,"Oakwood, Staten Island",176,Boro Zone
-185,6,Ocean Hill,"Ocean Hill, Brooklyn",177,Boro Zone
-186,6,Ocean Parkway South,"Ocean Parkway South, Brooklyn",178,Boro Zone
-187,2,Old Astoria,"Old Astoria, Queens",179,Boro Zone
-188,2,Ozone Park,"Ozone Park, Queens",180,Boro Zone
-189,6,Park Slope,"Park Slope, Brooklyn",181,Boro Zone
-190,3,Parkchester,"Parkchester, Bronx",182,Boro Zone
-191,3,Pelham Bay,"Pelham Bay, Bronx",183,Boro Zone
-192,3,Pelham Bay Park,"Pelham Bay Park, Bronx",184,Boro Zone
-193,3,Pelham Parkway,"Pelham Parkway, Bronx",185,Boro Zone
-194,4,Penn Station/Madison Sq West,"Penn Station/Madison Sq West, Manhattan",186,Yellow Zone
-195,5,Port Richmond,"Port Richmond, Staten Island",187,Boro Zone
-196,6,Prospect-Lefferts Gardens,"Prospect-Lefferts Gardens, Brooklyn",188,Boro Zone
-197,6,Prospect Heights,"Prospect Heights, Brooklyn",189,Boro Zone
-198,6,Prospect Park,"Prospect Park, Brooklyn",190,Boro Zone
-199,2,Queens Village,"Queens Village, Queens",191,Boro Zone
-200,2,Queensboro Hill,"Queensboro Hill, Queens",192,Boro Zone
-201,2,Queensbridge/Ravenswood,"Queensbridge/Ravenswood, Queens",193,Boro Zone
-202,4,Randalls Island,"Randalls Island, Manhattan",194,Yellow Zone
-203,6,Red Hook,"Red Hook, Brooklyn",195,Boro Zone
-204,2,Rego Park,"Rego Park, Queens",196,Boro Zone
-205,2,Richmond Hill,"Richmond Hill, Queens",197,Boro Zone
-206,2,Ridgewood,"Ridgewood, Queens",198,Boro Zone
-207,3,Rikers Island,"Rikers Island, Bronx",199,Boro Zone
-208,3,Riverdale/North Riverdale/Fieldston,"Riverdale/North Riverdale/Fieldston, Bronx",200,Boro Zone
-209,2,Rockaway Park,"Rockaway Park, Queens",201,Boro Zone
-210,4,Roosevelt Island,"Roosevelt Island, Manhattan",202,Boro Zone
-211,2,Rosedale,"Rosedale, Queens",203,Boro Zone
-212,5,Rossville/Woodrow,"Rossville/Woodrow, Staten Island",204,Boro Zone
-213,2,Saint Albans,"Saint Albans, Queens",205,Boro Zone
-214,5,Saint George/New Brighton,"Saint George/New Brighton, Staten Island",206,Boro Zone
-215,2,Saint Michaels Cemetery/Woodside,"Saint Michaels Cemetery/Woodside, Queens",207,Boro Zone
-216,3,Schuylerville/Edgewater Park,"Schuylerville/Edgewater Park, Bronx",208,Boro Zone
-217,4,Seaport,"Seaport, Manhattan",209,Yellow Zone
-218,6,Sheepshead Bay,"Sheepshead Bay, Brooklyn",210,Boro Zone
-219,4,SoHo,"SoHo, Manhattan",211,Yellow Zone
-220,3,Soundview/Bruckner,"Soundview/Bruckner, Bronx",212,Boro Zone
-221,3,Soundview/Castle Hill,"Soundview/Castle Hill, Bronx",213,Boro Zone
-222,5,South Beach/Dongan Hills,"South Beach/Dongan Hills, Staten Island",214,Boro Zone
-223,2,South Jamaica,"South Jamaica, Queens",215,Boro Zone
-224,2,South Ozone Park,"South Ozone Park, Queens",216,Boro Zone
-225,6,South Williamsburg,"South Williamsburg, Brooklyn",217,Boro Zone
-226,2,Springfield Gardens North,"Springfield Gardens North, Queens",218,Boro Zone
-227,2,Springfield Gardens South,"Springfield Gardens South, Queens",219,Boro Zone
-228,3,Spuyten Duyvil/Kingsbridge,"Spuyten Duyvil/Kingsbridge, Bronx",220,Boro Zone
-229,5,Stapleton,"Stapleton, Staten Island",221,Boro Zone
-230,6,Starrett City,"Starrett City, Brooklyn",222,Boro Zone
-231,2,Steinway,"Steinway, Queens",223,Boro Zone
-232,4,Stuy Town/Peter Cooper Village,"Stuy Town/Peter Cooper Village, Manhattan",224,Yellow Zone
-233,6,Stuyvesant Heights,"Stuyvesant Heights, Brooklyn",225,Boro Zone
-234,2,Sunnyside,"Sunnyside, Queens",226,Boro Zone
-235,6,Sunset Park East,"Sunset Park East, Brooklyn",227,Boro Zone
-236,6,Sunset Park West,"Sunset Park West, Brooklyn",228,Boro Zone
-237,4,Sutton Place/Turtle Bay North,"Sutton Place/Turtle Bay North, Manhattan",229,Yellow Zone
-238,4,Times Sq/Theatre District,"Times Sq/Theatre District, Manhattan",230,Yellow Zone
-239,4,TriBeCa/Civic Center,"TriBeCa/Civic Center, Manhattan",231,Yellow Zone
-240,4,Two Bridges/Seward Park,"Two Bridges/Seward Park, Manhattan",232,Yellow Zone
-241,4,UN/Turtle Bay South,"UN/Turtle Bay South, Manhattan",233,Yellow Zone
-242,4,Union Sq,"Union Sq, Manhattan",234,Yellow Zone
-243,3,University Heights/Morris Heights,"University Heights/Morris Heights, Bronx",235,Boro Zone
-244,4,Upper East Side North,"Upper East Side North, Manhattan",236,Yellow Zone
-245,4,Upper East Side South,"Upper East Side South, Manhattan",237,Yellow Zone
-246,4,Upper West Side North,"Upper West Side North, Manhattan",238,Yellow Zone
-247,4,Upper West Side South,"Upper West Side South, Manhattan",239,Yellow Zone
-248,3,Van Cortlandt Park,"Van Cortlandt Park, Bronx",240,Boro Zone
-249,3,Van Cortlandt Village,"Van Cortlandt Village, Bronx",241,Boro Zone
-250,3,Van Nest/Morris Park,"Van Nest/Morris Park, Bronx",242,Boro Zone
-251,4,Washington Heights North,"Washington Heights North, Manhattan",243,Boro Zone
-252,4,Washington Heights South,"Washington Heights South, Manhattan",244,Boro Zone
-253,5,West Brighton,"West Brighton, Staten Island",245,Boro Zone
-254,4,West Chelsea/Hudson Yards,"West Chelsea/Hudson Yards, Manhattan",246,Yellow Zone
-255,3,West Concourse,"West Concourse, Bronx",247,Boro Zone
-256,3,West Farms/Bronx River,"West Farms/Bronx River, Bronx",248,Boro Zone
-257,4,West Village,"West Village, Manhattan",249,Yellow Zone
-258,3,Westchester Village/Unionport,"Westchester Village/Unionport, Bronx",250,Boro Zone
-259,5,Westerleigh,"Westerleigh, Staten Island",251,Boro Zone
-260,2,Whitestone,"Whitestone, Queens",252,Boro Zone
-261,2,Willets Point,"Willets Point, Queens",253,Boro Zone
-262,3,Williamsbridge/Olinville,"Williamsbridge/Olinville, Bronx",254,Boro Zone
-263,6,Williamsburg (North Side),"Williamsburg (North Side), Brooklyn",255,Boro Zone
-264,6,Williamsburg (South Side),"Williamsburg (South Side), Brooklyn",256,Boro Zone
-265,6,Windsor Terrace,"Windsor Terrace, Brooklyn",257,Boro Zone
-266,2,Woodhaven,"Woodhaven, Queens",258,Boro Zone
-267,3,Woodlawn/Wakefield,"Woodlawn/Wakefield, Bronx",259,Boro Zone
-268,2,Woodside,"Woodside, Queens",260,Boro Zone
-269,4,World Trade Center,"World Trade Center, Manhattan",261,Yellow Zone
-270,4,Yorkville East,"Yorkville East, Manhattan",262,Yellow Zone
-271,4,Yorkville West,"Yorkville West, Manhattan",263,Yellow Zone
-272,7,Unknown zone,"Unknown zone, Unknown",264,N/A
-273,8,Outside of NYC,"Outside of NYC, Outside NYC",265,N/A
+1,0,ewr,EWR,,
+2,0,queens,Queens,,
+3,0,bronx,Bronx,,
+4,0,manhattan,Manhattan,,
+5,0,staten_island,Staten Island,,
+6,0,brooklyn,Brooklyn,,
+7,0,unknown,Unknown,,
+8,0,outside_nyc,Outside NYC,,
+9,1,newark_airport,"Newark Airport, EWR",1,EWR
+10,2,jamaica_bay,"Jamaica Bay, Queens",2,Boro Zone
+11,3,allerton_pelham_gardens,"Allerton/Pelham Gardens, Bronx",3,Boro Zone
+12,4,alphabet_city,"Alphabet City, Manhattan",4,Yellow Zone
+13,5,arden_heights,"Arden Heights, Staten Island",5,Boro Zone
+14,5,arrochar_fort_wadsworth,"Arrochar/Fort Wadsworth, Staten Island",6,Boro Zone
+15,2,astoria,"Astoria, Queens",7,Boro Zone
+16,2,astoria_park,"Astoria Park, Queens",8,Boro Zone
+17,2,auburndale,"Auburndale, Queens",9,Boro Zone
+18,2,baisley_park,"Baisley Park, Queens",10,Boro Zone
+19,6,bath_beach,"Bath Beach, Brooklyn",11,Boro Zone
+20,4,battery_park,"Battery Park, Manhattan",12,Yellow Zone
+21,4,battery_park_city,"Battery Park City, Manhattan",13,Yellow Zone
+22,6,bay_ridge,"Bay Ridge, Brooklyn",14,Boro Zone
+23,2,bay_terrace_fort_totten,"Bay Terrace/Fort Totten, Queens",15,Boro Zone
+24,2,bayside,"Bayside, Queens",16,Boro Zone
+25,6,bedford,"Bedford, Brooklyn",17,Boro Zone
+26,3,bedford_park,"Bedford Park, Bronx",18,Boro Zone
+27,2,bellerose,"Bellerose, Queens",19,Boro Zone
+28,3,belmont,"Belmont, Bronx",20,Boro Zone
+29,6,bensonhurst_east,"Bensonhurst East, Brooklyn",21,Boro Zone
+30,6,bensonhurst_west,"Bensonhurst West, Brooklyn",22,Boro Zone
+31,5,bloomfield_emerson_hill,"Bloomfield/Emerson Hill, Staten Island",23,Boro Zone
+32,4,bloomingdale,"Bloomingdale, Manhattan",24,Yellow Zone
+33,6,boerum_hill,"Boerum Hill, Brooklyn",25,Boro Zone
+34,6,borough_park,"Borough Park, Brooklyn",26,Boro Zone
+35,2,breezy_point_fort_tilden_riis_beach,"Breezy Point/Fort Tilden/Riis Beach, Queens",27,Boro Zone
+36,2,briarwood_jamaica_hills,"Briarwood/Jamaica Hills, Queens",28,Boro Zone
+37,6,brighton_beach,"Brighton Beach, Brooklyn",29,Boro Zone
+38,2,broad_channel,"Broad Channel, Queens",30,Boro Zone
+39,3,bronx_park,"Bronx Park, Bronx",31,Boro Zone
+40,3,bronxdale,"Bronxdale, Bronx",32,Boro Zone
+41,6,brooklyn_heights,"Brooklyn Heights, Brooklyn",33,Boro Zone
+42,6,brooklyn_navy_yard,"Brooklyn Navy Yard, Brooklyn",34,Boro Zone
+43,6,brownsville,"Brownsville, Brooklyn",35,Boro Zone
+44,6,bushwick_north,"Bushwick North, Brooklyn",36,Boro Zone
+45,6,bushwick_south,"Bushwick South, Brooklyn",37,Boro Zone
+46,2,cambria_heights,"Cambria Heights, Queens",38,Boro Zone
+47,6,canarsie,"Canarsie, Brooklyn",39,Boro Zone
+48,6,carroll_gardens,"Carroll Gardens, Brooklyn",40,Boro Zone
+49,4,central_harlem,"Central Harlem, Manhattan",41,Boro Zone
+50,4,central_harlem_north,"Central Harlem North, Manhattan",42,Boro Zone
+51,4,central_park,"Central Park, Manhattan",43,Yellow Zone
+52,5,charleston_tottenville,"Charleston/Tottenville, Staten Island",44,Boro Zone
+53,4,chinatown,"Chinatown, Manhattan",45,Yellow Zone
+54,3,city_island,"City Island, Bronx",46,Boro Zone
+55,3,claremont_bathgate,"Claremont/Bathgate, Bronx",47,Boro Zone
+56,4,clinton_east,"Clinton East, Manhattan",48,Yellow Zone
+57,6,clinton_hill,"Clinton Hill, Brooklyn",49,Boro Zone
+58,4,clinton_west,"Clinton West, Manhattan",50,Yellow Zone
+59,3,co_op_city,"Co-Op City, Bronx",51,Boro Zone
+60,6,cobble_hill,"Cobble Hill, Brooklyn",52,Boro Zone
+61,2,college_point,"College Point, Queens",53,Boro Zone
+62,6,columbia_street,"Columbia Street, Brooklyn",54,Boro Zone
+63,6,coney_island,"Coney Island, Brooklyn",55,Boro Zone
+64,2,corona_56,"Corona (56), Queens",56,Boro Zone
+65,2,corona_57,"Corona (57), Queens",57,Boro Zone
+66,3,country_club,"Country Club, Bronx",58,Boro Zone
+67,3,crotona_park,"Crotona Park, Bronx",59,Boro Zone
+68,3,crotona_park_east,"Crotona Park East, Bronx",60,Boro Zone
+69,6,crown_heights_north,"Crown Heights North, Brooklyn",61,Boro Zone
+70,6,crown_heights_south,"Crown Heights South, Brooklyn",62,Boro Zone
+71,6,cypress_hills,"Cypress Hills, Brooklyn",63,Boro Zone
+72,2,douglaston,"Douglaston, Queens",64,Boro Zone
+73,6,downtown_brooklyn_metrotech,"Downtown Brooklyn/MetroTech, Brooklyn",65,Boro Zone
+74,6,dumbo_vinegar_hill,"DUMBO/Vinegar Hill, Brooklyn",66,Boro Zone
+75,6,dyker_heights,"Dyker Heights, Brooklyn",67,Boro Zone
+76,4,east_chelsea,"East Chelsea, Manhattan",68,Yellow Zone
+77,3,east_concourse_concourse_village,"East Concourse/Concourse Village, Bronx",69,Boro Zone
+78,2,east_elmhurst,"East Elmhurst, Queens",70,Boro Zone
+79,6,east_flatbush_farragut,"East Flatbush/Farragut, Brooklyn",71,Boro Zone
+80,6,east_flatbush_remsen_village,"East Flatbush/Remsen Village, Brooklyn",72,Boro Zone
+81,2,east_flushing,"East Flushing, Queens",73,Boro Zone
+82,4,east_harlem_north,"East Harlem North, Manhattan",74,Boro Zone
+83,4,east_harlem_south,"East Harlem South, Manhattan",75,Boro Zone
+84,6,east_new_york,"East New York, Brooklyn",76,Boro Zone
+85,6,east_new_york_pennsylvania_avenue,"East New York/Pennsylvania Avenue, Brooklyn",77,Boro Zone
+86,3,east_tremont,"East Tremont, Bronx",78,Boro Zone
+87,4,east_village,"East Village, Manhattan",79,Yellow Zone
+88,6,east_williamsburg,"East Williamsburg, Brooklyn",80,Boro Zone
+89,3,eastchester,"Eastchester, Bronx",81,Boro Zone
+90,2,elmhurst,"Elmhurst, Queens",82,Boro Zone
+91,2,elmhurst_maspeth,"Elmhurst/Maspeth, Queens",83,Boro Zone
+92,5,eltingville_annadale_princes_bay,"Eltingville/Annadale/Prince's Bay, Staten Island",84,Boro Zone
+93,6,erasmus,"Erasmus, Brooklyn",85,Boro Zone
+94,2,far_rockaway,"Far Rockaway, Queens",86,Boro Zone
+95,4,financial_district_north,"Financial District North, Manhattan",87,Yellow Zone
+96,4,financial_district_south,"Financial District South, Manhattan",88,Yellow Zone
+97,6,flatbush_ditmas_park,"Flatbush/Ditmas Park, Brooklyn",89,Boro Zone
+98,4,flatiron,"Flatiron, Manhattan",90,Yellow Zone
+99,6,flatlands,"Flatlands, Brooklyn",91,Boro Zone
+100,2,flushing,"Flushing, Queens",92,Boro Zone
+101,2,flushing_meadows_corona_park,"Flushing Meadows-Corona Park, Queens",93,Boro Zone
+102,3,fordham_south,"Fordham South, Bronx",94,Boro Zone
+103,2,forest_hills,"Forest Hills, Queens",95,Boro Zone
+104,2,forest_park_highland_park,"Forest Park/Highland Park, Queens",96,Boro Zone
+105,6,fort_greene,"Fort Greene, Brooklyn",97,Boro Zone
+106,2,fresh_meadows,"Fresh Meadows, Queens",98,Boro Zone
+107,5,freshkills_park,"Freshkills Park, Staten Island",99,Boro Zone
+108,4,garment_district,"Garment District, Manhattan",100,Yellow Zone
+109,2,glen_oaks,"Glen Oaks, Queens",101,Boro Zone
+110,2,glendale,"Glendale, Queens",102,Boro Zone
+111,4,governors_island_ellis_island_liberty_island_103,"Governor's Island/Ellis Island/Liberty Island (103), Manhattan",103,Yellow Zone
+112,4,governors_island_ellis_island_liberty_island_104,"Governor's Island/Ellis Island/Liberty Island (104), Manhattan",104,Yellow Zone
+113,4,governors_island_ellis_island_liberty_island_105,"Governor's Island/Ellis Island/Liberty Island (105), Manhattan",105,Yellow Zone
+114,6,gowanus,"Gowanus, Brooklyn",106,Boro Zone
+115,4,gramercy,"Gramercy, Manhattan",107,Yellow Zone
+116,6,gravesend,"Gravesend, Brooklyn",108,Boro Zone
+117,5,great_kills,"Great Kills, Staten Island",109,Boro Zone
+118,5,great_kills_park,"Great Kills Park, Staten Island",110,Boro Zone
+119,6,green_wood_cemetery,"Green-Wood Cemetery, Brooklyn",111,Boro Zone
+120,6,greenpoint,"Greenpoint, Brooklyn",112,Boro Zone
+121,4,greenwich_village_north,"Greenwich Village North, Manhattan",113,Yellow Zone
+122,4,greenwich_village_south,"Greenwich Village South, Manhattan",114,Yellow Zone
+123,5,grymes_hill_clifton,"Grymes Hill/Clifton, Staten Island",115,Boro Zone
+124,4,hamilton_heights,"Hamilton Heights, Manhattan",116,Boro Zone
+125,2,hammels_arverne,"Hammels/Arverne, Queens",117,Boro Zone
+126,5,heartland_village_todt_hill,"Heartland Village/Todt Hill, Staten Island",118,Boro Zone
+127,3,highbridge,"Highbridge, Bronx",119,Boro Zone
+128,4,highbridge_park,"Highbridge Park, Manhattan",120,Boro Zone
+129,2,hillcrest_pomonok,"Hillcrest/Pomonok, Queens",121,Boro Zone
+130,2,hollis,"Hollis, Queens",122,Boro Zone
+131,6,homecrest,"Homecrest, Brooklyn",123,Boro Zone
+132,2,howard_beach,"Howard Beach, Queens",124,Boro Zone
+133,4,hudson_sq,"Hudson Sq, Manhattan",125,Yellow Zone
+134,3,hunts_point,"Hunts Point, Bronx",126,Boro Zone
+135,4,inwood,"Inwood, Manhattan",127,Boro Zone
+136,4,inwood_hill_park,"Inwood Hill Park, Manhattan",128,Boro Zone
+137,2,jackson_heights,"Jackson Heights, Queens",129,Boro Zone
+138,2,jamaica,"Jamaica, Queens",130,Boro Zone
+139,2,jamaica_estates,"Jamaica Estates, Queens",131,Boro Zone
+140,2,jfk_airport,"JFK Airport, Queens",132,Airports
+141,6,kensington,"Kensington, Brooklyn",133,Boro Zone
+142,2,kew_gardens,"Kew Gardens, Queens",134,Boro Zone
+143,2,kew_gardens_hills,"Kew Gardens Hills, Queens",135,Boro Zone
+144,3,kingsbridge_heights,"Kingsbridge Heights, Bronx",136,Boro Zone
+145,4,kips_bay,"Kips Bay, Manhattan",137,Yellow Zone
+146,2,laguardia_airport,"LaGuardia Airport, Queens",138,Airports
+147,2,laurelton,"Laurelton, Queens",139,Boro Zone
+148,4,lenox_hill_east,"Lenox Hill East, Manhattan",140,Yellow Zone
+149,4,lenox_hill_west,"Lenox Hill West, Manhattan",141,Yellow Zone
+150,4,lincoln_square_east,"Lincoln Square East, Manhattan",142,Yellow Zone
+151,4,lincoln_square_west,"Lincoln Square West, Manhattan",143,Yellow Zone
+152,4,little_italy_nolita,"Little Italy/NoLiTa, Manhattan",144,Yellow Zone
+153,2,long_island_city_hunters_point,"Long Island City/Hunters Point, Queens",145,Boro Zone
+154,2,long_island_city_queens_plaza,"Long Island City/Queens Plaza, Queens",146,Boro Zone
+155,3,longwood,"Longwood, Bronx",147,Boro Zone
+156,4,lower_east_side,"Lower East Side, Manhattan",148,Yellow Zone
+157,6,madison,"Madison, Brooklyn",149,Boro Zone
+158,6,manhattan_beach,"Manhattan Beach, Brooklyn",150,Boro Zone
+159,4,manhattan_valley,"Manhattan Valley, Manhattan",151,Yellow Zone
+160,4,manhattanville,"Manhattanville, Manhattan",152,Boro Zone
+161,4,marble_hill,"Marble Hill, Manhattan",153,Boro Zone
+162,6,marine_park_floyd_bennett_field,"Marine Park/Floyd Bennett Field, Brooklyn",154,Boro Zone
+163,6,marine_park_mill_basin,"Marine Park/Mill Basin, Brooklyn",155,Boro Zone
+164,5,mariners_harbor,"Mariners Harbor, Staten Island",156,Boro Zone
+165,2,maspeth,"Maspeth, Queens",157,Boro Zone
+166,4,meatpacking_west_village_west,"Meatpacking/West Village West, Manhattan",158,Yellow Zone
+167,3,melrose_south,"Melrose South, Bronx",159,Boro Zone
+168,2,middle_village,"Middle Village, Queens",160,Boro Zone
+169,4,midtown_center,"Midtown Center, Manhattan",161,Yellow Zone
+170,4,midtown_east,"Midtown East, Manhattan",162,Yellow Zone
+171,4,midtown_north,"Midtown North, Manhattan",163,Yellow Zone
+172,4,midtown_south,"Midtown South, Manhattan",164,Yellow Zone
+173,6,midwood,"Midwood, Brooklyn",165,Boro Zone
+174,4,morningside_heights,"Morningside Heights, Manhattan",166,Boro Zone
+175,3,morrisania_melrose,"Morrisania/Melrose, Bronx",167,Boro Zone
+176,3,mott_haven_port_morris,"Mott Haven/Port Morris, Bronx",168,Boro Zone
+177,3,mount_hope,"Mount Hope, Bronx",169,Boro Zone
+178,4,murray_hill,"Murray Hill, Manhattan",170,Yellow Zone
+179,2,murray_hill_queens,"Murray Hill-Queens, Queens",171,Boro Zone
+180,5,new_dorp_midland_beach,"New Dorp/Midland Beach, Staten Island",172,Boro Zone
+181,2,north_corona,"North Corona, Queens",173,Boro Zone
+182,3,norwood,"Norwood, Bronx",174,Boro Zone
+183,2,oakland_gardens,"Oakland Gardens, Queens",175,Boro Zone
+184,5,oakwood,"Oakwood, Staten Island",176,Boro Zone
+185,6,ocean_hill,"Ocean Hill, Brooklyn",177,Boro Zone
+186,6,ocean_parkway_south,"Ocean Parkway South, Brooklyn",178,Boro Zone
+187,2,old_astoria,"Old Astoria, Queens",179,Boro Zone
+188,2,ozone_park,"Ozone Park, Queens",180,Boro Zone
+189,6,park_slope,"Park Slope, Brooklyn",181,Boro Zone
+190,3,parkchester,"Parkchester, Bronx",182,Boro Zone
+191,3,pelham_bay,"Pelham Bay, Bronx",183,Boro Zone
+192,3,pelham_bay_park,"Pelham Bay Park, Bronx",184,Boro Zone
+193,3,pelham_parkway,"Pelham Parkway, Bronx",185,Boro Zone
+194,4,penn_station_madison_sq_west,"Penn Station/Madison Sq West, Manhattan",186,Yellow Zone
+195,5,port_richmond,"Port Richmond, Staten Island",187,Boro Zone
+196,6,prospect_lefferts_gardens,"Prospect-Lefferts Gardens, Brooklyn",188,Boro Zone
+197,6,prospect_heights,"Prospect Heights, Brooklyn",189,Boro Zone
+198,6,prospect_park,"Prospect Park, Brooklyn",190,Boro Zone
+199,2,queens_village,"Queens Village, Queens",191,Boro Zone
+200,2,queensboro_hill,"Queensboro Hill, Queens",192,Boro Zone
+201,2,queensbridge_ravenswood,"Queensbridge/Ravenswood, Queens",193,Boro Zone
+202,4,randalls_island,"Randalls Island, Manhattan",194,Yellow Zone
+203,6,red_hook,"Red Hook, Brooklyn",195,Boro Zone
+204,2,rego_park,"Rego Park, Queens",196,Boro Zone
+205,2,richmond_hill,"Richmond Hill, Queens",197,Boro Zone
+206,2,ridgewood,"Ridgewood, Queens",198,Boro Zone
+207,3,rikers_island,"Rikers Island, Bronx",199,Boro Zone
+208,3,riverdale_north_riverdale_fieldston,"Riverdale/North Riverdale/Fieldston, Bronx",200,Boro Zone
+209,2,rockaway_park,"Rockaway Park, Queens",201,Boro Zone
+210,4,roosevelt_island,"Roosevelt Island, Manhattan",202,Boro Zone
+211,2,rosedale,"Rosedale, Queens",203,Boro Zone
+212,5,rossville_woodrow,"Rossville/Woodrow, Staten Island",204,Boro Zone
+213,2,saint_albans,"Saint Albans, Queens",205,Boro Zone
+214,5,saint_george_new_brighton,"Saint George/New Brighton, Staten Island",206,Boro Zone
+215,2,saint_michaels_cemetery_woodside,"Saint Michaels Cemetery/Woodside, Queens",207,Boro Zone
+216,3,schuylerville_edgewater_park,"Schuylerville/Edgewater Park, Bronx",208,Boro Zone
+217,4,seaport,"Seaport, Manhattan",209,Yellow Zone
+218,6,sheepshead_bay,"Sheepshead Bay, Brooklyn",210,Boro Zone
+219,4,soho,"SoHo, Manhattan",211,Yellow Zone
+220,3,soundview_bruckner,"Soundview/Bruckner, Bronx",212,Boro Zone
+221,3,soundview_castle_hill,"Soundview/Castle Hill, Bronx",213,Boro Zone
+222,5,south_beach_dongan_hills,"South Beach/Dongan Hills, Staten Island",214,Boro Zone
+223,2,south_jamaica,"South Jamaica, Queens",215,Boro Zone
+224,2,south_ozone_park,"South Ozone Park, Queens",216,Boro Zone
+225,6,south_williamsburg,"South Williamsburg, Brooklyn",217,Boro Zone
+226,2,springfield_gardens_north,"Springfield Gardens North, Queens",218,Boro Zone
+227,2,springfield_gardens_south,"Springfield Gardens South, Queens",219,Boro Zone
+228,3,spuyten_duyvil_kingsbridge,"Spuyten Duyvil/Kingsbridge, Bronx",220,Boro Zone
+229,5,stapleton,"Stapleton, Staten Island",221,Boro Zone
+230,6,starrett_city,"Starrett City, Brooklyn",222,Boro Zone
+231,2,steinway,"Steinway, Queens",223,Boro Zone
+232,4,stuy_town_peter_cooper_village,"Stuy Town/Peter Cooper Village, Manhattan",224,Yellow Zone
+233,6,stuyvesant_heights,"Stuyvesant Heights, Brooklyn",225,Boro Zone
+234,2,sunnyside,"Sunnyside, Queens",226,Boro Zone
+235,6,sunset_park_east,"Sunset Park East, Brooklyn",227,Boro Zone
+236,6,sunset_park_west,"Sunset Park West, Brooklyn",228,Boro Zone
+237,4,sutton_place_turtle_bay_north,"Sutton Place/Turtle Bay North, Manhattan",229,Yellow Zone
+238,4,times_sq_theatre_district,"Times Sq/Theatre District, Manhattan",230,Yellow Zone
+239,4,tribeca_civic_center,"TriBeCa/Civic Center, Manhattan",231,Yellow Zone
+240,4,two_bridges_seward_park,"Two Bridges/Seward Park, Manhattan",232,Yellow Zone
+241,4,un_turtle_bay_south,"UN/Turtle Bay South, Manhattan",233,Yellow Zone
+242,4,union_sq,"Union Sq, Manhattan",234,Yellow Zone
+243,3,university_heights_morris_heights,"University Heights/Morris Heights, Bronx",235,Boro Zone
+244,4,upper_east_side_north,"Upper East Side North, Manhattan",236,Yellow Zone
+245,4,upper_east_side_south,"Upper East Side South, Manhattan",237,Yellow Zone
+246,4,upper_west_side_north,"Upper West Side North, Manhattan",238,Yellow Zone
+247,4,upper_west_side_south,"Upper West Side South, Manhattan",239,Yellow Zone
+248,3,van_cortlandt_park,"Van Cortlandt Park, Bronx",240,Boro Zone
+249,3,van_cortlandt_village,"Van Cortlandt Village, Bronx",241,Boro Zone
+250,3,van_nest_morris_park,"Van Nest/Morris Park, Bronx",242,Boro Zone
+251,4,washington_heights_north,"Washington Heights North, Manhattan",243,Boro Zone
+252,4,washington_heights_south,"Washington Heights South, Manhattan",244,Boro Zone
+253,5,west_brighton,"West Brighton, Staten Island",245,Boro Zone
+254,4,west_chelsea_hudson_yards,"West Chelsea/Hudson Yards, Manhattan",246,Yellow Zone
+255,3,west_concourse,"West Concourse, Bronx",247,Boro Zone
+256,3,west_farms_bronx_river,"West Farms/Bronx River, Bronx",248,Boro Zone
+257,4,west_village,"West Village, Manhattan",249,Yellow Zone
+258,3,westchester_village_unionport,"Westchester Village/Unionport, Bronx",250,Boro Zone
+259,5,westerleigh,"Westerleigh, Staten Island",251,Boro Zone
+260,2,whitestone,"Whitestone, Queens",252,Boro Zone
+261,2,willets_point,"Willets Point, Queens",253,Boro Zone
+262,3,williamsbridge_olinville,"Williamsbridge/Olinville, Bronx",254,Boro Zone
+263,6,williamsburg_north_side,"Williamsburg (North Side), Brooklyn",255,Boro Zone
+264,6,williamsburg_south_side,"Williamsburg (South Side), Brooklyn",256,Boro Zone
+265,6,windsor_terrace,"Windsor Terrace, Brooklyn",257,Boro Zone
+266,2,woodhaven,"Woodhaven, Queens",258,Boro Zone
+267,3,woodlawn_wakefield,"Woodlawn/Wakefield, Bronx",259,Boro Zone
+268,2,woodside,"Woodside, Queens",260,Boro Zone
+269,4,world_trade_center,"World Trade Center, Manhattan",261,Yellow Zone
+270,4,yorkville_east,"Yorkville East, Manhattan",262,Yellow Zone
+271,4,yorkville_west,"Yorkville West, Manhattan",263,Yellow Zone
+272,7,unknown_zone,"Unknown zone, Unknown",264,N/A
+273,8,outside_of_nyc,"Outside of NYC, Outside NYC",265,N/A

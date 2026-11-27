@@ -1,9 +1,9 @@
 description,execution_order,source_cols,pattern,replacement,target_col,overwrite_if_populated
-Rate code 1 to Standard rate,1,RatecodeID,^1$,Standard rate,rate_code,false
-Rate code 2 to JFK,2,RatecodeID,^2$,JFK,rate_code,false
-Rate code 3 to Newark,3,RatecodeID,^3$,Newark,rate_code,false
-Rate code 4 to Nassau or Westchester,4,RatecodeID,^4$,Nassau or Westchester,rate_code,false
-Rate code 5 to Negotiated fare,5,RatecodeID,^5$,Negotiated fare,rate_code,false
-Rate code 6 to Group ride,6,RatecodeID,^6$,Group ride,rate_code,false
-Rate code 99 to Unknown rate code,7,RatecodeID,^99$,Unknown rate code,rate_code,false
-Empty rate code to Not recorded,8,RatecodeID,^$,Not recorded,rate_code,false
+Rate code 1 to standard_rate,1,RatecodeID,^1$,standard_rate,rate_code,false
+Rate code 2 to jfk,2,RatecodeID,^2$,jfk,rate_code,false
+Rate code 3 to newark,3,RatecodeID,^3$,newark,rate_code,false
+Rate code 4 to nassau_or_westchester,4,RatecodeID,^4$,nassau_or_westchester,rate_code,false
+Rate code 5 to negotiated_fare,5,RatecodeID,^5$,negotiated_fare,rate_code,false
+Rate code 6 to group_ride,6,RatecodeID,^6$,group_ride,rate_code,false
+Rate code 99 to unknown_rate_code,7,RatecodeID,^99$,unknown_rate_code,rate_code,false
+Empty rate code to not_recorded,8,RatecodeID,^$,not_recorded,rate_code,false

@@ -1,14 +1,14 @@
 member_id,parent_id,member_name,description,data_type
-1,0,Trips,Number of trips (1 per row),Integer
-2,0,Passengers,"Passengers, from passenger_count",Integer
-3,0,Distance,"Trip distance in miles, from trip_distance",Decimal
-4,0,Duration minutes,"Trip duration in minutes, from duration_min (extras file)",Decimal
-5,0,Fare,"Time-and-distance fare in US dollars, from fare_amount",Decimal
-6,0,Extra,"Rush hour and overnight extras in US dollars, from extra",Decimal
-7,0,MTA tax,"MTA tax in US dollars, from mta_tax",Decimal
-8,0,Tip,"Tip in US dollars (card tips only), from tip_amount",Decimal
-9,0,Tolls,"Tolls in US dollars, from tolls_amount",Decimal
-10,0,Improvement surcharge,"Improvement surcharge in US dollars, from improvement_surcharge",Decimal
-11,0,Congestion surcharge,"Congestion surcharge in US dollars, from congestion_surcharge",Decimal
-12,0,Airport fee,"LaGuardia and JFK pickup fee in US dollars, from Airport_fee",Decimal
-13,0,Total,"Total charged to passengers in US dollars (cash tips excluded), from total_amount",Decimal
+1,0,trips,Number of trips (1 per row),Integer
+2,0,passengers,"Passengers, from passenger_count",Integer
+3,0,distance,"Trip distance in miles, from trip_distance",Decimal
+4,0,duration_minutes,"Trip duration in minutes, from duration_min (extras file)",Decimal
+5,0,fare,"Time-and-distance fare in US dollars, from fare_amount",Decimal
+6,0,extra,"Rush hour and overnight extras in US dollars, from extra",Decimal
+7,0,mta_tax,"MTA tax in US dollars, from mta_tax",Decimal
+8,0,tip,"Tip in US dollars (card tips only), from tip_amount",Decimal
+9,0,tolls,"Tolls in US dollars, from tolls_amount",Decimal
+10,0,improvement_surcharge,"Improvement surcharge in US dollars, from improvement_surcharge",Decimal
+11,0,congestion_surcharge,"Congestion surcharge in US dollars, from congestion_surcharge",Decimal
+12,0,airport_fee,"LaGuardia and JFK pickup fee in US dollars, from Airport_fee",Decimal
+13,0,total,"Total charged to passengers in US dollars (cash tips excluded), from total_amount",Decimal

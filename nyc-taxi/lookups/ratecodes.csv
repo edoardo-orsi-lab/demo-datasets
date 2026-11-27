@@ -1,9 +1,9 @@
 rate_code_id,ratecode
-1,Standard rate
-2,JFK
-3,Newark
-4,Nassau or Westchester
-5,Negotiated fare
-6,Group ride
-99,Unknown rate code
-,Not recorded
+1,standard_rate
+2,jfk
+3,newark
+4,nassau_or_westchester
+5,negotiated_fare
+6,group_ride
+99,unknown_rate_code
+,not_recorded

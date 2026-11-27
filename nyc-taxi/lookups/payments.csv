@@ -1,8 +1,8 @@
 payment_type,payment
-0,Flex fare
-1,Credit card
-2,Cash
-3,No charge
-4,Dispute
-5,Unknown payment
-6,Voided trip
+0,flex_fare
+1,credit_card
+2,cash
+3,no_charge
+4,dispute
+5,unknown_payment
+6,voided_trip

@@ -1,12 +1,12 @@
 description,execution_order,source_cols,pattern,replacement,target_col,overwrite_if_populated
-Passenger count 0 to 0 passengers,1,passenger_count,^0$,0 passengers,passengers,false
-Passenger count 1 to 1 passenger,2,passenger_count,^1$,1 passenger,passengers,false
-Passenger count 2 to 2 passengers,3,passenger_count,^2$,2 passengers,passengers,false
-Passenger count 3 to 3 passengers,4,passenger_count,^3$,3 passengers,passengers,false
-Passenger count 4 to 4 passengers,5,passenger_count,^4$,4 passengers,passengers,false
-Passenger count 5 to 5 passengers,6,passenger_count,^5$,5 passengers,passengers,false
-Passenger count 6 to 6 passengers,7,passenger_count,^6$,6 passengers,passengers,false
-Passenger count 7 to 7 passengers,8,passenger_count,^7$,7 passengers,passengers,false
-Passenger count 8 to 8 passengers,9,passenger_count,^8$,8 passengers,passengers,false
-Passenger count 9 to 9 passengers,10,passenger_count,^9$,9 passengers,passengers,false
-Empty passenger count to Not recorded,11,passenger_count,^$,Not recorded,passengers,false
+Passenger count 0 to 0_passengers,1,passenger_count,^0$,0_passengers,passengers,false
+Passenger count 1 to 1_passenger,2,passenger_count,^1$,1_passenger,passengers,false
+Passenger count 2 to 2_passengers,3,passenger_count,^2$,2_passengers,passengers,false
+Passenger count 3 to 3_passengers,4,passenger_count,^3$,3_passengers,passengers,false
+Passenger count 4 to 4_passengers,5,passenger_count,^4$,4_passengers,passengers,false
+Passenger count 5 to 5_passengers,6,passenger_count,^5$,5_passengers,passengers,false
+Passenger count 6 to 6_passengers,7,passenger_count,^6$,6_passengers,passengers,false
+Passenger count 7 to 7_passengers,8,passenger_count,^7$,7_passengers,passengers,false
+Passenger count 8 to 8_passengers,9,passenger_count,^8$,8_passengers,passengers,false
+Passenger count 9 to 9_passengers,10,passenger_count,^9$,9_passengers,passengers,false
+Empty passenger count to not_recorded,11,passenger_count,^$,not_recorded,passengers,false

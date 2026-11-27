@@ -1,9 +1,9 @@
 member_id,parent_id,member_name,description,rate_code_id
-1,0,Standard rate,Standard rate,1
-2,0,JFK,JFK,2
-3,0,Newark,Newark,3
-4,0,Nassau or Westchester,Nassau or Westchester,4
-5,0,Negotiated fare,Negotiated fare,5
-6,0,Group ride,Group ride,6
-7,0,Unknown rate code,Unknown rate code,99
-8,0,Not recorded,Not recorded,
+1,0,standard_rate,Standard rate,1
+2,0,jfk,JFK,2
+3,0,newark,Newark,3
+4,0,nassau_or_westchester,Nassau or Westchester,4
+5,0,negotiated_fare,Negotiated fare,5
+6,0,group_ride,Group ride,6
+7,0,unknown_rate_code,Unknown rate code,99
+8,0,not_recorded,Not recorded,

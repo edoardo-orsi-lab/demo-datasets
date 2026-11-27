@@ -8,6 +8,9 @@ Writes lookups/{ratecodes,drivers,calendar}.csv,
        dimensions/<dimension>_members.csv,
 then checks that every value the facts carry has a dimension member.
 
+Member names are lowercase snake_case (a-z, 0-9 and _ only, see snake()); the readable form goes in the
+description. Every lookup, rules replacement and extras label that carries a member name uses the snake_case name.
+
 Fields marked SIMULATED are synthetic (random with a fixed seed); they are not TLC data.
 Run from anywhere:  python -I nyc-taxi/scripts/build_extras.py
 Needs pyarrow, numpy and pandas. Output is byte-identical on every run (seed 42).
@@ -19,6 +22,7 @@ import csv
 import datetime as dt
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -53,6 +57,12 @@ RATECODES = [  # TLC yellow trip data dictionary
     (5, "Negotiated fare"),
     (6, "Group ride"),
     (99, "Unknown rate code"),
+]
+VENDORS = [  # readable names of lookups/vendors.csv (which holds the snake_case member names)
+    (1, "Creative Mobile Technologies"),
+    (2, "Curb Mobility"),
+    (6, "Myle Technologies"),
+    (7, "Helix"),
 ]
 NOT_RECORDED = "Not recorded"  # the member for an empty source value, in every dimension
 RATECODE_NULL = NOT_RECORDED
@@ -149,6 +159,18 @@ MEASURES = [  # (name, description, data_type)
 
 # ---------------------------------------------------------------- helpers
 
+MEMBER_NAME = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
+
+
+def snake(label: str) -> str:
+    """Member name for a readable label: accents transliterated, apostrophes dropped, lowercase,
+    every run of other characters one _, no leading or trailing _.  "JFK Airport" -> jfk_airport, "00:00" -> 00_00."""
+    s = unicodedata.normalize("NFKD", str(label)).encode("ascii", "ignore").decode("ascii")
+    s = re.sub(r"[^a-z0-9]+", "_", s.replace("'", "").lower()).strip("_")
+    assert s, f"no member name for {label!r}"
+    return s
+
+
 def write_csv(path: Path, header: list[str], rows: list[list]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
@@ -165,9 +187,10 @@ class Members:
         self.props = props or []
         self.rows: list[list] = []
 
-    def add(self, name: str, description: str, parent: int = 0, **props) -> int:
+    def add(self, label: str, description: str | None = None, parent: int = 0, **props) -> int:
+        """Member named snake(label); the description defaults to the readable label."""
         mid = len(self.rows) + 1
-        self.rows.append([mid, parent, name, description] + [props.get(p) for p in self.props])
+        self.rows.append([mid, parent, snake(label), label if description is None else description] + [props.get(p) for p in self.props])
         return mid
 
     def names(self) -> set[str]:
@@ -180,6 +203,8 @@ class Members:
     def write(self, dimension: str) -> None:
         names = [r[2] for r in self.rows]
         assert len(names) == len(set(names)), f"{dimension}: duplicate member names"
+        bad = [x for x in names if not MEMBER_NAME.match(x)]
+        assert not bad, f"{dimension}: member names not snake_case: {bad[:10]}"
         write_csv(DIMS / f"{dimension}_members.csv", ["member_id", "parent_id", "member_name", "description"] + self.props, self.rows)
 
 
@@ -274,7 +299,7 @@ def band(values: np.ndarray, edges: list[float], labels: list[str]) -> np.ndarra
 
 
 def dict_array(codes: np.ndarray, labels: list[str]) -> pa.DictionaryArray:
-    return pa.DictionaryArray.from_arrays(pa.array(codes.astype(np.int8)), pa.array(labels, pa.string()))
+    return pa.DictionaryArray.from_arrays(pa.array(codes.astype(np.int8)), pa.array([snake(x) for x in labels], pa.string()))
 
 
 # ---------------------------------------------------------------- build
@@ -305,14 +330,14 @@ def main() -> int:
     report: list[str] = []
 
     # --- ratecodes.csv
-    write_csv(LOOKUPS / "ratecodes.csv", ["rate_code_id", "ratecode"], [[c, l] for c, l in RATECODES] + [[None, RATECODE_NULL]])
+    write_csv(LOOKUPS / "ratecodes.csv", ["rate_code_id", "ratecode"], [[c, snake(l)] for c, l in RATECODES] + [[None, snake(RATECODE_NULL)]])
 
     # --- drivers.csv (SIMULATED)
     d_depot = RNG_DRIVERS.choice(len(DEPOTS), N_DRIVERS, p=DEPOT_WEIGHTS)
     d_exp = RNG_DRIVERS.choice(len(EXPERIENCE), N_DRIVERS, p=EXPERIENCE_WEIGHTS)
     d_car = RNG_DRIVERS.choice(len(CAR_TYPES), N_DRIVERS, p=[c[2] for c in CAR_TYPES])
     d_shift = RNG_DRIVERS.choice(len(SHIFTS), N_DRIVERS, p=SHIFT_WEIGHTS)
-    driver_ids = [f"D{i:05d}" for i in range(1, N_DRIVERS + 1)]
+    driver_ids = [f"d{i:05d}" for i in range(1, N_DRIVERS + 1)]
 
     # previous year's depot (SIMULATED), from its own stream so the columns above never shift
     weight_prev_year = {d: DEPOT_WEIGHTS[DEPOTS.index(d)] for d in DEPOTS_PREV_YEAR}
@@ -334,8 +359,9 @@ def main() -> int:
     write_csv(
         LOOKUPS / "drivers.csv",
         ["driver_id", "depot", "experience_band", "car_type", "car_group", "shift", "region_prev_year", "depot_prev_year"],
-        [[driver_ids[i], DEPOTS[d_depot[i]], EXPERIENCE[d_exp[i]], CAR_TYPES[d_car[i]][0], CAR_TYPES[d_car[i]][1], SHIFTS[d_shift[i]][0],
-          REGION_OF_PREV_YEAR[d_depot_prev_year[i]], d_depot_prev_year[i]] for i in range(N_DRIVERS)],
+        [[driver_ids[i]] + [snake(x) for x in (DEPOTS[d_depot[i]], EXPERIENCE[d_exp[i]], CAR_TYPES[d_car[i]][0], CAR_TYPES[d_car[i]][1],
+                                               SHIFTS[d_shift[i]][0], REGION_OF_PREV_YEAR[d_depot_prev_year[i]], d_depot_prev_year[i])]
+         for i in range(N_DRIVERS)],
     )
 
     # --- derived time fields
@@ -355,7 +381,6 @@ def main() -> int:
     for y in sorted({int(s[:4]) for s in day_strings}):
         holidays.update(us_federal_holidays(y))
     prev_anom = 0.0
-    calendar = {}
     for s in day_strings:
         d = dt.date.fromisoformat(s)
         hol = holidays.get(d)
@@ -369,9 +394,7 @@ def main() -> int:
             weather = "Cloudy"
         else:
             weather = "Clear"
-        row = [s, WEEKDAYS[d.weekday()], dtype, hol, weather, f"{temp:.1f}"]
-        cal_rows.append(row)
-        calendar[s] = row
+        cal_rows.append([snake(s), snake(WEEKDAYS[d.weekday()]), snake(dtype), hol, snake(weather), f"{temp:.1f}"])
     write_csv(LOOKUPS / "calendar.csv", ["day", "weekday", "day_type", "holiday", "weather", "temp_c"], cal_rows)
 
     # --- driver assignment (SIMULATED): a driver whose shift covers the pickup hour
@@ -442,7 +465,7 @@ def main() -> int:
         "ride_id": pa.array(ride_id, pa.int64()),
         "driver_id": pa.DictionaryArray.from_arrays(pa.array(driver_code, pa.int16()), pa.array(driver_ids)),
         "rating": rating,
-        "pickup_day": pa.DictionaryArray.from_arrays(pa.array(day_code.astype(np.int16)), pa.array(day_strings)),
+        "pickup_day": pa.DictionaryArray.from_arrays(pa.array(day_code.astype(np.int16)), pa.array([snake(d) for d in day_strings])),
         "pickup_hour": pa.array(pickup_hour, pa.int8()),
         "duration_min": pa.array(duration_min, pa.float32()),
         "distance_band": dict_array(dist_code, DISTANCE_BANDS),
@@ -488,15 +511,16 @@ def main() -> int:
             m.add(z["zone"], f"{z['zone']}, {z['Borough']}", boroughs[z["Borough"]], location_id=int(z["LocationID"]), service_zone=z["service_zone"])
         dims[dim] = m
 
-    dims["vendor"] = flat(list(vendors["vendor"]), vendor_id=list(vendors["vendor_id"]))
+    assert dict(zip(vendors["vendor_id"], vendors["vendor"])) == {c: snake(v) for c, v in VENDORS}, "VENDORS must match lookups/vendors.csv"
+    dims["vendor"] = flat([v for _, v in VENDORS], vendor_id=[c for c, _ in VENDORS])
     dims["rate_code"] = flat([l for _, l in RATECODES] + [RATECODE_NULL], rate_code_id=[c for c, _ in RATECODES] + [None])
     code = dict(zip(payments["payment"], payments["payment_type"]))
-    assert sorted(code) == sorted(x for _, _, xs in PAYMENT_GROUPS for x in xs), "payment groups must cover lookups/payments.csv exactly"
+    assert sorted(code) == sorted(snake(x) for _, _, xs in PAYMENT_GROUPS for x in xs), "payment groups must cover lookups/payments.csv exactly"
     m = Members(["payment_type"])
     for g, gdesc, leaves in PAYMENT_GROUPS:
         p = m.add(g, gdesc)
         for leaf in leaves:
-            m.add(leaf, leaf, p, payment_type=int(code[leaf]))
+            m.add(leaf, parent=p, payment_type=int(code[snake(leaf)]))
     dims["payment"] = m
     pnames = ["0 passengers", "1 passenger"] + [f"{i} passengers" for i in range(2, 10)] + [NOT_RECORDED]
     dims["passengers"] = flat(pnames, pnames[:-1] + ["Passenger count not recorded"], passenger_count=list(range(10)) + [None])
@@ -509,7 +533,7 @@ def main() -> int:
     for i in range(N_DRIVERS):
         car, shift = CAR_TYPES[d_car[i]][0], SHIFTS[d_shift[i]][0]
         m.add(driver_ids[i], f"{car}, {shift.lower()} shift, {EXPERIENCE[d_exp[i]].lower()}", depot_ids[DEPOTS[d_depot[i]]],
-              experience_band=EXPERIENCE[d_exp[i]], car_type=car, shift=shift)
+              experience_band=snake(EXPERIENCE[d_exp[i]]), car_type=snake(car), shift=snake(shift))
     dims["driver"] = m
 
     m = Members(["experience_band", "car_type", "shift"])
@@ -521,7 +545,7 @@ def main() -> int:
     for i in range(N_DRIVERS):
         car, shift = CAR_TYPES[d_car[i]][0], SHIFTS[d_shift[i]][0]
         m.add(driver_ids[i], f"{car}, {shift.lower()} shift, {EXPERIENCE[d_exp[i]].lower()}", depot_ids_prev_year[d_depot_prev_year[i]],
-              experience_band=EXPERIENCE[d_exp[i]], car_type=car, shift=shift)
+              experience_band=snake(EXPERIENCE[d_exp[i]]), car_type=snake(car), shift=snake(shift))
     dims["depot_prev_year"] = m
 
     dims["experience_band"] = flat(EXPERIENCE, [f"{e} driving a taxi" for e in EXPERIENCE])
@@ -530,7 +554,7 @@ def main() -> int:
         p = m.add(g, g)
         for t, grp, _ in CAR_TYPES:
             if grp == g:
-                m.add(t, t, p)
+                m.add(t, parent=p)
     dims["car_type"] = m
     dims["shift"] = flat([s for s, _ in SHIFTS], [f"{s} shift, {h}" for s, h in SHIFTS])
     dims["rating"] = flat(RATING_NAMES, RATING_NAMES[:-1] + ["Trip not rated"], rating=[1, 2, 3, 4, 5, None])
@@ -601,21 +625,21 @@ def main() -> int:
     check_facts("sample", pq.read_table(TRIPS_SAMPLE), pq.read_table(EXTRAS_SAMPLE))
     report.append(f"sample: {trips_sample.num_rows} rows, trips {TRIPS_SAMPLE.stat().st_size:,} bytes, extras {EXTRAS_SAMPLE.stat().st_size:,} bytes")
 
-    lk = pd.read_csv(LOOKUPS / "drivers.csv")
+    lk = pd.read_csv(LOOKUPS / "drivers.csv", dtype=str, keep_default_na=False)
     check("experience_band", lk["experience_band"].unique())
     check("car_type", lk["car_type"].unique())
     check("shift", lk["shift"].unique())
     check("depot_prev_year", lk["depot_prev_year"].unique())
     check("depot_prev_year", lk["region_prev_year"].unique())
-    stayed = lk["depot"] != "Jamaica depot"
+    stayed = lk["depot"] != snake("Jamaica depot")
     report.append(f"depot_prev_year: {(lk['depot_prev_year'] != lk['depot'])[stayed].mean():.1%} of non-Jamaica drivers at another depot; "
-                  + ", ".join(f"{r} {int((lk['region_prev_year'] == r).sum())}" for r, _ in REGIONS_PREV_YEAR) + "; "
-                  + ", ".join(f"{d} {int((lk['depot_prev_year'] == d).sum())}" for d in DEPOTS_PREV_YEAR))
-    cal = pd.read_csv(LOOKUPS / "calendar.csv")
+                  + ", ".join(f"{r} {int((lk['region_prev_year'] == snake(r)).sum())}" for r, _ in REGIONS_PREV_YEAR) + "; "
+                  + ", ".join(f"{d} {int((lk['depot_prev_year'] == snake(d)).sum())}" for d in DEPOTS_PREV_YEAR))
+    cal = pd.read_csv(LOOKUPS / "calendar.csv", dtype=str, keep_default_na=False)
     check("weather", cal["weather"].unique())
     check("day_type", cal["day_type"].unique())
     check("weekday", cal["weekday"].unique())
-    if set(cal["day"]) != dims["time"].names() - set(months):
+    if set(cal["day"]) != dims["time"].names() - {snake(x) for x in months}:
         problems.append("time: calendar days and Day members differ")
 
     for line in report:

@@ -1,8 +1,8 @@
 member_id,parent_id,member_name,description
-1,0,Monday,Monday
-2,0,Tuesday,Tuesday
-3,0,Wednesday,Wednesday
-4,0,Thursday,Thursday
-5,0,Friday,Friday
-6,0,Saturday,Saturday
-7,0,Sunday,Sunday
+1,0,monday,Monday
+2,0,tuesday,Tuesday
+3,0,wednesday,Wednesday
+4,0,thursday,Thursday
+5,0,friday,Friday
+6,0,saturday,Saturday
+7,0,sunday,Sunday

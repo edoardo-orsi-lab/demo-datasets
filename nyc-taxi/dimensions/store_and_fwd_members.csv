@@ -1,4 +1,4 @@
 member_id,parent_id,member_name,description,store_and_fwd_flag
-1,0,Stored and forwarded,"Trip held in vehicle memory, sent later (Y)",Y
-2,0,Sent live,Trip sent live (N),N
-3,0,Not recorded,Flag not recorded,
+1,0,stored_and_forwarded,"Trip held in vehicle memory, sent later (Y)",Y
+2,0,sent_live,Trip sent live (N),N
+3,0,not_recorded,Flag not recorded,

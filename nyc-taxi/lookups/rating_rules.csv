@@ -1,7 +1,7 @@
 description,execution_order,source_cols,pattern,replacement,target_col,overwrite_if_populated
-Rating 1 to 1 star,1,rating,^1$,1 star,rating,false
-Rating 2 to 2 stars,2,rating,^2$,2 stars,rating,false
-Rating 3 to 3 stars,3,rating,^3$,3 stars,rating,false
-Rating 4 to 4 stars,4,rating,^4$,4 stars,rating,false
-Rating 5 to 5 stars,5,rating,^5$,5 stars,rating,false
-Empty rating to Not recorded,6,rating,^$,Not recorded,rating,false
+Rating 1 to 1_star,1,rating,^1$,1_star,rating,false
+Rating 2 to 2_stars,2,rating,^2$,2_stars,rating,false
+Rating 3 to 3_stars,3,rating,^3$,3_stars,rating,false
+Rating 4 to 4_stars,4,rating,^4$,4_stars,rating,false
+Rating 5 to 5_stars,5,rating,^5$,5_stars,rating,false
+Empty rating to not_recorded,6,rating,^$,not_recorded,rating,false

@@ -1,5 +1,5 @@
 member_id,parent_id,member_name,description,vendor_id
-1,0,Creative Mobile Technologies,Creative Mobile Technologies,1
-2,0,Curb Mobility,Curb Mobility,2
-3,0,Myle Technologies,Myle Technologies,6
-4,0,Helix,Helix,7
+1,0,creative_mobile_technologies,Creative Mobile Technologies,1
+2,0,curb_mobility,Curb Mobility,2
+3,0,myle_technologies,Myle Technologies,6
+4,0,helix,Helix,7

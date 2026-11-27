@@ -1,7 +1,7 @@
 member_id,parent_id,member_name,description,rating
-1,0,1 star,1 star,1
-2,0,2 stars,2 stars,2
-3,0,3 stars,3 stars,3
-4,0,4 stars,4 stars,4
-5,0,5 stars,5 stars,5
-6,0,Not recorded,Trip not rated,
+1,0,1_star,1 star,1
+2,0,2_stars,2 stars,2
+3,0,3_stars,3 stars,3
+4,0,4_stars,4 stars,4
+5,0,5_stars,5 stars,5
+6,0,not_recorded,Trip not rated,
