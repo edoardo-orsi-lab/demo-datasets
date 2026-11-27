@@ -18,7 +18,6 @@ Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-rid
 | `nyc-taxi/lookups/zones.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/zones.csv |
 | `nyc-taxi/lookups/payments.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/payments.csv |
 | `nyc-taxi/lookups/payment_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/payment_rules.csv |
-| `nyc-taxi/lookups/hour_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/hour_rules.csv |
 | `nyc-taxi/lookups/vendor_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/vendor_rules.csv |
 | `nyc-taxi/lookups/rate_code_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/rate_code_rules.csv |
 | `nyc-taxi/lookups/passengers_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/passengers_rules.csv |

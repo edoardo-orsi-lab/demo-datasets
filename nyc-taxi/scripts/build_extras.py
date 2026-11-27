@@ -210,7 +210,6 @@ class Members:
 
 RULES_HEADER = ["description", "execution_order", "source_cols", "pattern", "replacement", "target_col", "overwrite_if_populated"]
 CODE_RULES = [  # (dimension, rules file, fact code column as landed, member property holding the code, label in the rule description)
-    ("hour", "hour_rules.csv", "pickup_hour", "pickup_hour", "Pickup hour"),
     ("vendor", "vendor_rules.csv", "VendorID", "vendor_id", "Vendor code"),
     ("rate_code", "rate_code_rules.csv", "RatecodeID", "rate_code_id", "Rate code"),
     ("passengers", "passengers_rules.csv", "passenger_count", "passenger_count", "Passenger count"),
@@ -241,6 +240,20 @@ def flat(names: list[str], descriptions: list[str] | None = None, **props) -> Me
     for i, n in enumerate(names):
         m.add(n, descriptions[i] if descriptions else n, **{k: v[i] for k, v in props.items()})
     return m
+
+
+def apply_time_rules(pickup: pa.ChunkedArray) -> dict[str, set[str]]:
+    """Distinct values lookups/time_rules.csv writes from tpep_pickup_datetime, per target column.
+    The rules read only the date and hour, so the distinct pickup hours give the same values as every row."""
+    rules = pd.read_csv(LOOKUPS / "time_rules.csv", dtype=str, keep_default_na=False)
+    hours = pd.Series(pd.unique(pd.Series(pickup.to_numpy()).dt.floor("h"))).dt.strftime("%Y-%m-%d %H:%M:%S")
+    out: dict[str, set[str]] = {}
+    for _, r in rules.sort_values("execution_order", key=lambda s: s.astype(int)).iterrows():
+        assert r["source_cols"].strip() == "tpep_pickup_datetime", f"time_rules.csv: unexpected source {r['source_cols']!r}"
+        pattern = re.compile(r["pattern"])
+        repl = re.sub(r"\$\{(\d+)\}", r"\\g<\1>", r["replacement"])  # \g<n>, so a digit after ${n} stays a digit
+        out.setdefault(r["target_col"], set()).update(pattern.sub(repl, s) if pattern.search(s) else "" for s in hours)
+    return out
 
 
 def apply_zone_rules(zones: pd.DataFrame) -> pd.DataFrame:
@@ -596,6 +609,9 @@ def main() -> int:
                                    if pa.types.is_dictionary(e.schema.field(c).type) else e.column(c).combine_chunks()).to_pylist()
         check("time", ecol("pickup_day"))
         check("hour", ecol("pickup_hour"), "pickup_hour")
+        by_rules = apply_time_rules(t.column("tpep_pickup_datetime"))  # the hour and day columns time_rules.csv fills
+        check("hour", list(by_rules["hour"]))  # an unmatched row gives "", which is no member
+        check("time", list(by_rules["day"]))
         check("pickup_zone", tcol("PULocationID"), "location_id")
         check("dropoff_zone", tcol("DOLocationID"), "location_id")
         check("vendor", tcol("VendorID"), "vendor_id")
