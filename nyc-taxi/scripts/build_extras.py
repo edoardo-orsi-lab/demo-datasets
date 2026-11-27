@@ -242,6 +242,11 @@ def flat(names: list[str], descriptions: list[str] | None = None, **props) -> Me
     return m
 
 
+def python_replacement(replacement: str) -> str:
+    """A rules-file replacement with ${n} backreferences in Python's \\g<n> form, so a digit after ${n} stays a digit."""
+    return re.sub(r"\$\{(\d+)\}", r"\\g<\1>", replacement)
+
+
 def apply_time_rules(pickup: pa.ChunkedArray) -> dict[str, set[str]]:
     """Distinct values lookups/time_rules.csv writes from tpep_pickup_datetime, per target column.
     The rules read only the date and hour, so the distinct pickup hours give the same values as every row."""
@@ -251,7 +256,7 @@ def apply_time_rules(pickup: pa.ChunkedArray) -> dict[str, set[str]]:
     for _, r in rules.sort_values("execution_order", key=lambda s: s.astype(int)).iterrows():
         assert r["source_cols"].strip() == "tpep_pickup_datetime", f"time_rules.csv: unexpected source {r['source_cols']!r}"
         pattern = re.compile(r["pattern"])
-        repl = re.sub(r"\$\{(\d+)\}", r"\\g<\1>", r["replacement"])  # \g<n>, so a digit after ${n} stays a digit
+        repl = python_replacement(r["replacement"])
         out.setdefault(r["target_col"], set()).update(pattern.sub(repl, s) if pattern.search(s) else "" for s in hours)
     return out
 
@@ -264,7 +269,7 @@ def apply_zone_rules(zones: pd.DataFrame) -> pd.DataFrame:
     for _, r in rules.sort_values("execution_order").iterrows():
         cols = [c.strip() for c in r["source_cols"].split(",")]
         pattern = re.compile(r["pattern"])
-        repl = re.sub(r"\$\{(\d+)\}", r"\\\1", r["replacement"])
+        repl = python_replacement(r["replacement"])
         values = []
         for _, z in out.iterrows():
             src = "".join(str(z[c]) for c in cols)
