@@ -83,7 +83,7 @@ Ready-to-load dimension tables in `dimensions/`, one CSV per dimension, `<dimens
 | `sale_year` | flat | 10: 2016 to 2025 | |
 | `sale_type` | flat | 2: Market sale (price above $100), Transfer ($0 to $100) | |
 | `tax_class` | flat | 4 | `tax_class_at_time_of_sale` (the source code) |
-| `measures` | flat | 6: Sales, Sale price, Gross square feet, Land square feet, Residential units, Commercial units | `DataType` (Integer or Decimal) |
+| `measures` | flat | 6: Sales, Sale price, Gross square feet, Land square feet, Residential units, Commercial units | `data_type` (Integer or Decimal) |
 
 `sale_year` is a flat year dimension meant for partitioning a cube; `time` holds months and days only, so the year lives in one dimension. Facts carry both the `year` and the `day` of each sale.
 

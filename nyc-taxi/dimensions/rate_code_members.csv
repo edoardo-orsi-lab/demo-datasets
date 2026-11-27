@@ -1,4 +1,4 @@
-member_id,parent_id,member_name,description,RatecodeID
+member_id,parent_id,member_name,description,rate_code_id
 1,0,Standard rate,Standard rate,1
 2,0,JFK,JFK,2
 3,0,Newark,Newark,3

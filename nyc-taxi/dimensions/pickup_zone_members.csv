@@ -1,4 +1,4 @@
-member_id,parent_id,member_name,description,LocationID,service_zone
+member_id,parent_id,member_name,description,location_id,service_zone
 1,0,EWR,EWR,,
 2,0,Queens,Queens,,
 3,0,Bronx,Bronx,,

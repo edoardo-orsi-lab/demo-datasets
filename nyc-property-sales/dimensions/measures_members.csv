@@ -1,4 +1,4 @@
-member_id,parent_id,member_name,description,DataType
+member_id,parent_id,member_name,description,data_type
 1,0,Sales,Number of sales (1 per row),Integer
 2,0,Sale price,"Sale price in US dollars, from sale_price",Decimal
 3,0,Gross square feet,"Gross floor area, from gross_square_feet",Decimal

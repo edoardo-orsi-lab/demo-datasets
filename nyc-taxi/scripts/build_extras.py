@@ -130,7 +130,7 @@ EAST_ELMHURST = 70
 YES_NO = ["Yes", "No", NOT_RECORDED]
 RATING_NAMES = ["1 star", "2 stars", "3 stars", "4 stars", "5 stars", NOT_RECORDED]
 
-MEASURES = [  # (name, description, DataType)
+MEASURES = [  # (name, description, data_type)
     ("Trips", "Number of trips (1 per row)", "Integer"),
     ("Passengers", "Passengers, from passenger_count", "Integer"),
     ("Distance", "Trip distance in miles, from trip_distance", "Decimal"),
@@ -184,19 +184,20 @@ class Members:
 
 
 RULES_HEADER = ["description", "execution_order", "source_cols", "pattern", "replacement", "target_col", "overwrite_if_populated"]
-CODE_RULES = [  # (dimension, rules file, fact code column = member property, label in the rule description)
-    ("hour", "hour_rules.csv", "pickup_hour", "Pickup hour"),
-    ("vendor", "vendor_rules.csv", "VendorID", "Vendor code"),
-    ("rate_code", "rate_code_rules.csv", "RatecodeID", "Rate code"),
-    ("passengers", "passengers_rules.csv", "passenger_count", "Passenger count"),
-    ("store_and_fwd", "store_and_fwd_rules.csv", "store_and_fwd_flag", "Store and forward flag"),
-    ("rating", "rating_rules.csv", "rating", "Rating"),
+CODE_RULES = [  # (dimension, rules file, fact code column as landed, member property holding the code, label in the rule description)
+    ("hour", "hour_rules.csv", "pickup_hour", "pickup_hour", "Pickup hour"),
+    ("vendor", "vendor_rules.csv", "VendorID", "vendor_id", "Vendor code"),
+    ("rate_code", "rate_code_rules.csv", "RatecodeID", "rate_code_id", "Rate code"),
+    ("passengers", "passengers_rules.csv", "passenger_count", "passenger_count", "Passenger count"),
+    ("store_and_fwd", "store_and_fwd_rules.csv", "store_and_fwd_flag", "store_and_fwd_flag", "Store and forward flag"),
+    ("rating", "rating_rules.csv", "rating", "rating", "Rating"),
 ]
 
 
-def write_code_rules(dimension: str, members: Members, column: str, label: str, file: str) -> int:
-    """One anchored rule per code (the member's property), then ^$ for the member with an empty code."""
-    i = 4 + members.props.index(column)
+def write_code_rules(dimension: str, members: Members, column: str, prop: str, label: str, file: str) -> int:
+    """One anchored rule per code (the member's property), then ^$ for the member with an empty code.
+    `column` is the fact column the rule reads; `prop` is the member property that holds its code."""
+    i = 4 + members.props.index(prop)
     rows, null_member = [], None
     for r in members.rows:
         if r[i] is None:
@@ -304,7 +305,7 @@ def main() -> int:
     report: list[str] = []
 
     # --- ratecodes.csv
-    write_csv(LOOKUPS / "ratecodes.csv", ["RatecodeID", "ratecode"], [[c, l] for c, l in RATECODES] + [[None, RATECODE_NULL]])
+    write_csv(LOOKUPS / "ratecodes.csv", ["rate_code_id", "ratecode"], [[c, l] for c, l in RATECODES] + [[None, RATECODE_NULL]])
 
     # --- drivers.csv (SIMULATED)
     d_depot = RNG_DRIVERS.choice(len(DEPOTS), N_DRIVERS, p=DEPOT_WEIGHTS)
@@ -479,16 +480,16 @@ def main() -> int:
     dims["hour"] = m
 
     for dim in ("pickup_zone", "dropoff_zone"):
-        m = Members(["LocationID", "service_zone"])
+        m = Members(["location_id", "service_zone"])
         boroughs = {}
         for b in zones["Borough"].drop_duplicates():
             boroughs[b] = m.add(b, b)
         for _, z in zones.iterrows():
-            m.add(z["zone"], f"{z['zone']}, {z['Borough']}", boroughs[z["Borough"]], LocationID=int(z["LocationID"]), service_zone=z["service_zone"])
+            m.add(z["zone"], f"{z['zone']}, {z['Borough']}", boroughs[z["Borough"]], location_id=int(z["LocationID"]), service_zone=z["service_zone"])
         dims[dim] = m
 
-    dims["vendor"] = flat(list(vendors["vendor"]), VendorID=list(vendors["VendorID"]))
-    dims["rate_code"] = flat([l for _, l in RATECODES] + [RATECODE_NULL], RatecodeID=[c for c, _ in RATECODES] + [None])
+    dims["vendor"] = flat(list(vendors["vendor"]), vendor_id=list(vendors["vendor_id"]))
+    dims["rate_code"] = flat([l for _, l in RATECODES] + [RATECODE_NULL], rate_code_id=[c for c, _ in RATECODES] + [None])
     code = dict(zip(payments["payment"], payments["payment_type"]))
     assert sorted(code) == sorted(x for _, _, xs in PAYMENT_GROUPS for x in xs), "payment groups must cover lookups/payments.csv exactly"
     m = Members(["payment_type"])
@@ -543,12 +544,12 @@ def main() -> int:
     dims["airport"] = flat(AIRPORTS, ["JFK Airport pickup or dropoff, or JFK rate", "LaGuardia Airport pickup or dropoff, or airport fee on an East Elmhurst pickup",
                                       "Newark Airport pickup or dropoff, or Newark rate", "No airport"])
     dims["congestion_zone"] = flat(YES_NO, ["Congestion surcharge charged (or reversed)", "No congestion surcharge", "Surcharge not recorded"])
-    dims["measures"] = flat([x[0] for x in MEASURES], [x[1] for x in MEASURES], DataType=[x[2] for x in MEASURES])
+    dims["measures"] = flat([x[0] for x in MEASURES], [x[1] for x in MEASURES], data_type=[x[2] for x in MEASURES])
 
     DIMS.mkdir(parents=True, exist_ok=True)
     for name, members in dims.items():
         members.write(name)
-    report.append("rules: " + ", ".join(f"{f} {write_code_rules(d, dims[d], c, lbl, f)}" for d, f, c, lbl in CODE_RULES))
+    report.append("rules: " + ", ".join(f"{f} {write_code_rules(d, dims[d], c, p, lbl, f)}" for d, f, c, p, lbl in CODE_RULES))
 
     # --- coverage check: every value the facts carry has a member
     problems = []
@@ -571,10 +572,10 @@ def main() -> int:
                                    if pa.types.is_dictionary(e.schema.field(c).type) else e.column(c).combine_chunks()).to_pylist()
         check("time", ecol("pickup_day"))
         check("hour", ecol("pickup_hour"), "pickup_hour")
-        check("pickup_zone", tcol("PULocationID"), "LocationID")
-        check("dropoff_zone", tcol("DOLocationID"), "LocationID")
-        check("vendor", tcol("VendorID"), "VendorID")
-        check("rate_code", tcol("RatecodeID"), "RatecodeID")
+        check("pickup_zone", tcol("PULocationID"), "location_id")
+        check("dropoff_zone", tcol("DOLocationID"), "location_id")
+        check("vendor", tcol("VendorID"), "vendor_id")
+        check("rate_code", tcol("RatecodeID"), "rate_code_id")
         check("payment", tcol("payment_type"), "payment_type")
         check("passengers", tcol("passenger_count"), "passenger_count")
         check("store_and_fwd", tcol("store_and_fwd_flag"), "store_and_fwd_flag")
