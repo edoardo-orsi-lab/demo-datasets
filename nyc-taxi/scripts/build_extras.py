@@ -38,8 +38,9 @@ LOOKUPS = ROOT / "lookups"
 DIMS = ROOT / "dimensions"
 
 # One independent random stream per simulated table, so changing one never shifts another.
-_streams = np.random.SeedSequence(SEED).spawn(4)
-RNG_DRIVERS, RNG_CALENDAR, RNG_ASSIGN, RNG_RATING = (np.random.default_rng(s) for s in _streams)
+# Spawned children depend only on their index, so appending a stream leaves the earlier ones unchanged.
+_streams = np.random.SeedSequence(SEED).spawn(5)
+RNG_DRIVERS, RNG_CALENDAR, RNG_ASSIGN, RNG_RATING, RNG_ORG_2024 = (np.random.default_rng(s) for s in _streams)
 
 # ---------------------------------------------------------------- code lists
 
@@ -63,6 +64,18 @@ DEPOTS = [
     "Jamaica depot",
 ]
 DEPOT_WEIGHTS = [0.24, 0.18, 0.14, 0.12, 0.18, 0.14]
+
+# Previous year's structure (SIMULATED): Region -> Depot. Jamaica depot did not exist yet; its drivers
+# sat at Woodside or Long Island City, and about MOVED_2024 of the other drivers were at another depot.
+REGIONS_2024 = [  # (region, depots)
+    ("Queens", ["Long Island City depot", "Maspeth depot", "Woodside depot"]),
+    ("Brooklyn", ["Red Hook depot"]),
+    ("Bronx", ["Hunts Point depot"]),
+]
+DEPOTS_2024 = [d for _, ds in REGIONS_2024 for d in ds]
+REGION_OF_2024 = {d: r for r, ds in REGIONS_2024 for d in ds}
+JAMAICA_TO_2024 = {"Woodside depot": 0.55, "Long Island City depot": 0.45}
+MOVED_2024 = 0.15
 
 EXPERIENCE = ["Under 1 year", "1-3 years", "3-10 years", "Over 10 years"]
 EXPERIENCE_WEIGHTS = [0.15, 0.25, 0.35, 0.25]
@@ -265,10 +278,29 @@ def main() -> int:
     d_car = RNG_DRIVERS.choice(len(CAR_TYPES), N_DRIVERS, p=[c[2] for c in CAR_TYPES])
     d_shift = RNG_DRIVERS.choice(len(SHIFTS), N_DRIVERS, p=SHIFT_WEIGHTS)
     driver_ids = [f"D{i:05d}" for i in range(1, N_DRIVERS + 1)]
+
+    # previous year's depot (SIMULATED), from its own stream so the columns above never shift
+    weight_2024 = {d: DEPOT_WEIGHTS[DEPOTS.index(d)] for d in DEPOTS_2024}
+    jamaica_pick = RNG_ORG_2024.choice(list(JAMAICA_TO_2024), N_DRIVERS, p=list(JAMAICA_TO_2024.values()))
+    moved_draw = RNG_ORG_2024.random(N_DRIVERS)
+    other_draw = RNG_ORG_2024.random(N_DRIVERS)
+    d_depot_2024 = []
+    for i in range(N_DRIVERS):
+        now = DEPOTS[d_depot[i]]
+        if now not in weight_2024:  # Jamaica depot
+            d_depot_2024.append(str(jamaica_pick[i]))
+        elif moved_draw[i] < MOVED_2024:
+            others = [d for d in DEPOTS_2024 if d != now]
+            cum = np.cumsum([weight_2024[d] for d in others])
+            d_depot_2024.append(others[min(int(np.searchsorted(cum / cum[-1], other_draw[i], side="right")), len(others) - 1)])
+        else:
+            d_depot_2024.append(now)
+
     write_csv(
         LOOKUPS / "drivers.csv",
-        ["driver_id", "depot", "experience_band", "car_type", "car_group", "shift"],
-        [[driver_ids[i], DEPOTS[d_depot[i]], EXPERIENCE[d_exp[i]], CAR_TYPES[d_car[i]][0], CAR_TYPES[d_car[i]][1], SHIFTS[d_shift[i]][0]] for i in range(N_DRIVERS)],
+        ["driver_id", "depot", "experience_band", "car_type", "car_group", "shift", "region_2024", "depot_2024"],
+        [[driver_ids[i], DEPOTS[d_depot[i]], EXPERIENCE[d_exp[i]], CAR_TYPES[d_car[i]][0], CAR_TYPES[d_car[i]][1], SHIFTS[d_shift[i]][0],
+          REGION_OF_2024[d_depot_2024[i]], d_depot_2024[i]] for i in range(N_DRIVERS)],
     )
 
     # --- derived time fields
@@ -438,6 +470,18 @@ def main() -> int:
               experience_band=EXPERIENCE[d_exp[i]], car_type=car, shift=shift)
     dims["driver"] = m
 
+    m = Members(["experience_band", "car_type", "shift"])
+    depot_ids_2024 = {}
+    for region, depots in REGIONS_2024:
+        rid = m.add(region, f"{region} region, previous year's structure (simulated)")
+        for dname in depots:
+            depot_ids_2024[dname] = m.add(dname, f"{dname}, previous year's structure (simulated)", rid)
+    for i in range(N_DRIVERS):
+        car, shift = CAR_TYPES[d_car[i]][0], SHIFTS[d_shift[i]][0]
+        m.add(driver_ids[i], f"{car}, {shift.lower()} shift, {EXPERIENCE[d_exp[i]].lower()}", depot_ids_2024[d_depot_2024[i]],
+              experience_band=EXPERIENCE[d_exp[i]], car_type=car, shift=shift)
+    dims["depot_2024"] = m
+
     dims["experience_band"] = flat(EXPERIENCE, [f"{e} driving a taxi" for e in EXPERIENCE])
     m = Members()
     for g in CAR_GROUPS:
@@ -493,6 +537,7 @@ def main() -> int:
         check("passengers", tcol("passenger_count"), "passenger_count")
         check("store_and_fwd", tcol("store_and_fwd_flag"), "store_and_fwd_flag")
         check("driver", ecol("driver_id"))
+        check("depot_2024", ecol("driver_id"))
         check("rating", ecol("rating"), "rating")
         for c in ("distance_band", "duration_band", "tip_band", "airport", "congestion_zone"):
             check(c, ecol(c))
@@ -517,6 +562,12 @@ def main() -> int:
     check("experience_band", lk["experience_band"].unique())
     check("car_type", lk["car_type"].unique())
     check("shift", lk["shift"].unique())
+    check("depot_2024", lk["depot_2024"].unique())
+    check("depot_2024", lk["region_2024"].unique())
+    stayed = lk["depot"] != "Jamaica depot"
+    report.append(f"depot_2024: {(lk['depot_2024'] != lk['depot'])[stayed].mean():.1%} of non-Jamaica drivers at another depot; "
+                  + ", ".join(f"{r} {int((lk['region_2024'] == r).sum())}" for r, _ in REGIONS_2024) + "; "
+                  + ", ".join(f"{d} {int((lk['depot_2024'] == d).sum())}" for d in DEPOTS_2024))
     cal = pd.read_csv(LOOKUPS / "calendar.csv")
     check("weather", cal["weather"].unique())
     check("day_type", cal["day_type"].unique())
