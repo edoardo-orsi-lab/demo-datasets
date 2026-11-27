@@ -1,10 +1,10 @@
 """Build the simulated and derived extras for the NYC taxi dataset.
 
-Reads  data/full/yellow_tripdata_2024-01_ride_id.parquet and lookups/{zones,vendors,payments,zone_rules}.csv.
+Reads  data/full/yellow_tripdata_2024_01_ride_id.parquet and lookups/{zones,vendors,payments,zone_rules}.csv.
 Writes lookups/{ratecodes,drivers,calendar}.csv,
        lookups/<dimension>_rules.csv (regex rules from a fact code column to the member name, see CODE_RULES),
        data/full/yellow_tripdata_2024_01_ride_extras.parquet,
-       data/sample/yellow_tripdata_2024-01_ride_id_sample.parquet and yellow_tripdata_2024_01_ride_extras_sample.parquet (every 300th ride),
+       data/sample/yellow_tripdata_2024_01_ride_id_sample.parquet and yellow_tripdata_2024_01_ride_extras_sample.parquet (every 300th ride),
        dimensions/<dimension>_members.csv,
 then checks that every value the facts carry has a dimension member.
 
@@ -33,10 +33,10 @@ import pyarrow.parquet as pq
 
 SEED = 42
 ROOT = Path(__file__).resolve().parent.parent
-TRIPS = ROOT / "data" / "full" / "yellow_tripdata_2024-01_ride_id.parquet"
+TRIPS = ROOT / "data" / "full" / "yellow_tripdata_2024_01_ride_id.parquet"
 EXTRAS = ROOT / "data" / "full" / "yellow_tripdata_2024_01_ride_extras.parquet"
 SAMPLE_DIR = ROOT / "data" / "sample"
-TRIPS_SAMPLE = SAMPLE_DIR / "yellow_tripdata_2024-01_ride_id_sample.parquet"
+TRIPS_SAMPLE = SAMPLE_DIR / "yellow_tripdata_2024_01_ride_id_sample.parquet"
 EXTRAS_SAMPLE = SAMPLE_DIR / "yellow_tripdata_2024_01_ride_extras_sample.parquet"
 SAMPLE_EVERY = 300  # keep ride_id % 300 == 1
 LOOKUPS = ROOT / "lookups"
