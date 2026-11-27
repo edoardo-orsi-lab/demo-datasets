@@ -9,7 +9,7 @@ Raw URL form: `https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/
 Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-ride extras file with derived and simulated fields, ready-to-load dimension tables (25 files, including an `account` dimension with the P&L, the money collected for others and the trip statistics and a single-member `measures` dimension, `value`; the cube load unpivots the account columns with `UnpivotDatasetBuilder`), and a 9,883-row sample of the trips that shares the same lookups and dimensions. Details in [nyc-taxi/README.md](nyc-taxi/README.md).
 
 - Source: [NYC Taxi & Limousine Commission (TLC) Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
-- Terms: published by the City of New York as open data; use is subject to the [NYC Open Data terms of use](https://www.nyc.gov/home/terms-of-use.page). This repository adds a row id, derived lookup tables and simulated fields; it is not affiliated with or endorsed by the TLC.
+- Terms: published by the City of New York as open data; use is subject to the [NYC Open Data terms of use](https://www.nyc.gov/home/terms-of-use.page). This repository adds a row id, renames the trip headers to snake_case, and adds derived lookup tables and simulated fields; it is not affiliated with or endorsed by the TLC.
 - Simulated fields (drivers, ratings, weather, temperature) are synthetic, generated with a fixed seed by `nyc-taxi/scripts/build_extras.py`; they are not TLC data.
 
 | File | Raw URL |
@@ -25,7 +25,8 @@ Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-rid
 | `nyc-taxi/lookups/rating_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/rating_rules.csv |
 | `nyc-taxi/lookups/vendors.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/vendors.csv |
 | `nyc-taxi/lookups/time_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/time_rules.csv |
-| `nyc-taxi/lookups/zone_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/zone_rules.csv |
+| `nyc-taxi/lookups/pickup_zone_map.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/pickup_zone_map.csv |
+| `nyc-taxi/lookups/dropoff_zone_map.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/dropoff_zone_map.csv |
 | `nyc-taxi/data/full/yellow_tripdata_2024_01_ride_extras.parquet` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/data/full/yellow_tripdata_2024_01_ride_extras.parquet |
 | `nyc-taxi/data/sample/yellow_tripdata_2024_01_ride_id_sample.parquet` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/data/sample/yellow_tripdata_2024_01_ride_id_sample.parquet |
 | `nyc-taxi/data/sample/yellow_tripdata_2024_01_ride_extras_sample.parquet` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/data/sample/yellow_tripdata_2024_01_ride_extras_sample.parquet |
