@@ -35,7 +35,7 @@ What we changed: added a `ride_id` column (int64), numbered 1..N in the original
 
 18 rows have a pickup outside January 2024: 2002-12-31 (2), 2009-01-01 (3), 2023-12-31 (10) and 2024-02-01 (3). They stay in; the calendar and the `time` dimension include those days so every row loads.
 
-Dirty rows in the source, left as they are: 60,371 trips with `trip_distance` 0 and 59 over 100 miles; 56 with the dropoff before the pickup, 814 with zero duration and 1,772 over 6 hours; 38,341 with `fare_amount` 0 or less (refunds and reversals carry negative amounts); 140,162 rows with no `passenger_count`, `RatecodeID`, `store_and_fwd_flag`, `congestion_surcharge` or `Airport_fee` (all with `payment_type` 0, Flex fare). The bands in the extras file put these rows in an explicit Invalid or Not recorded member; every dimension names its member for an empty source value Not recorded.
+Dirty rows in the source, left as they are: 60,371 trips with `trip_distance` 0 and 59 over 100 miles; 56 with the dropoff before the pickup, 814 with zero duration and 1,772 over 6 hours; 38,341 with `fare_amount` 0 or less (refunds and reversals carry negative amounts); 140,162 rows with no `passenger_count`, `RatecodeID`, `store_and_fwd_flag`, `congestion_surcharge` or `Airport_fee` (all with `payment_type` 0, Flex fare). The bands in the extras file put these rows in an explicit `invalid` or `not_recorded` member; every dimension names its member for an empty source value `not_recorded`.
 
 ## Ride extras
 
@@ -46,18 +46,18 @@ Simulated fields are synthetic: drawn at random with a fixed seed to make the de
 | Column | Type | Kind | Meaning |
 |---|---|---|---|
 | ride_id | int64 | source | Key to the trips file |
-| driver_id | dictionary string | simulated | A driver from `lookups/drivers.csv` whose shift covers the pickup hour; more experienced drivers get more trips |
+| driver_id | dictionary string | simulated | A driver (`d00001` to `d08000`) from `lookups/drivers.csv` whose shift covers the pickup hour; more experienced drivers get more trips |
 | rating | int8, null | simulated | Passenger rating 1-5, null (not rated) on about 30% of rides; skewed high, slightly better for experienced drivers and for tips over 20%, lower for card trips with no tip |
-| pickup_day | dictionary string | derived | `tpep_pickup_datetime` as YYYY-MM-DD |
+| pickup_day | dictionary string | derived | The day of `tpep_pickup_datetime` as YYYY_MM_DD (`2024_01_01`) |
 | pickup_hour | int8 | derived | Hour of `tpep_pickup_datetime`, 0-23 |
 | duration_min | float32 | derived | `tpep_dropoff_datetime` minus `tpep_pickup_datetime` in minutes, 2 decimals; negative when the dropoff is before the pickup |
-| distance_band | dictionary string | derived | From `trip_distance`: Under 1 mile, 1-2 miles, 2-5 miles, 5-10 miles, 10-20 miles, Over 20 miles; Invalid for 0 or less or over 100 miles; Not recorded for null |
-| duration_band | dictionary string | derived | From `duration_min`: Under 5 min, 5-10 min, 10-20 min, 20-30 min, 30-60 min, Over 60 min; Invalid when the dropoff is not after the pickup or the trip lasts over 6 hours |
-| tip_band | dictionary string | derived | `tip_amount` as a share of `fare_amount`: No tip, Under 10%, 10-20%, Over 20%; n/a for cash (`payment_type` 2, cash tips are not recorded); Invalid for a negative tip or a tip on a fare of 0 or less |
-| airport | dictionary string | derived | JFK, LaGuardia, Newark or None: the pickup zone if it is an airport (132 JFK, 138 LaGuardia, 1 Newark), else the dropoff zone, else `RatecodeID` 2 (JFK) or 3 (Newark); an `Airport_fee` on an East Elmhurst pickup (zone 70, next to LaGuardia) counts as LaGuardia |
-| congestion_zone | dictionary string | derived | Yes when `congestion_surcharge` is not 0 (negative values are reversals of a charge), No when 0, Not recorded when null |
+| distance_band | dictionary string | derived | From `trip_distance`: `under_1_mile`, `1_2_miles`, `2_5_miles`, `5_10_miles`, `10_20_miles`, `over_20_miles`; `invalid` for 0 or less or over 100 miles; `not_recorded` for null |
+| duration_band | dictionary string | derived | From `duration_min`: `under_5_min`, `5_10_min`, `10_20_min`, `20_30_min`, `30_60_min`, `over_60_min`; `invalid` when the dropoff is not after the pickup or the trip lasts over 6 hours |
+| tip_band | dictionary string | derived | `tip_amount` as a share of `fare_amount`: `no_tip`, `under_10` (under 10%), `10_20` (10% to 20%), `over_20` (over 20%); `n_a_for_cash` (`payment_type` 2, cash tips are not recorded); `invalid` for a negative tip or a tip on a fare of 0 or less |
+| airport | dictionary string | derived | `jfk`, `laguardia`, `newark` or `none`: the pickup zone if it is an airport (132 JFK, 138 LaGuardia, 1 Newark), else the dropoff zone, else `RatecodeID` 2 (JFK) or 3 (Newark); an `Airport_fee` on an East Elmhurst pickup (zone 70, next to LaGuardia) counts as `laguardia` |
+| congestion_zone | dictionary string | derived | `yes` when `congestion_surcharge` is not 0 (negative values are reversals of a charge), `no` when 0, `not_recorded` when null |
 
-Airport: 9,961 East Elmhurst pickups with an airport fee are set to LaGuardia; 471 other rides charged an airport fee with no airport zone or rate code (spread over many zones, pickup zone 264 Unknown the most common) stay None. Congestion zone: 28,825 rows have a negative surcharge and count as Yes.
+Airport: 9,961 East Elmhurst pickups with an airport fee are set to `laguardia`; 471 other rides charged an airport fee with no airport zone or rate code (spread over many zones, pickup zone 264 Unknown the most common) stay `none`. Congestion zone: 28,825 rows have a negative surcharge and count as `yes`.
 
 ## Sample
 
@@ -70,24 +70,26 @@ Both files have the same schema and values as the full files and the same `ride_
 
 ## Lookups
 
-All CSV, UTF-8, with a header row.
+All CSV, UTF-8, with a header row. Every lookup value and rule replacement that names a dimension member is the member name, in snake_case (see Dimensions).
 
 - `lookups/zones.csv`: TLC taxi zone lookup, unchanged apart from LF line endings. Columns `LocationID, Borough, Zone, service_zone`; 265 rows. Joins to `PULocationID` / `DOLocationID`.
-- `lookups/payments.csv`: payment type codes. Columns `payment_type, payment`; 7 rows. Joins to `payment_type`.
-- `lookups/payment_rules.csv`: the same mapping as regex rules, one row per code, writing the payment name from `payment_type` into a new `payment` column. Columns `description, execution_order, source_cols, pattern, replacement, target_col, overwrite_if_populated`; 7 rows. For a regex find-and-replace step instead of a join.
-- `lookups/hour_rules.csv`, `vendor_rules.csv`, `rate_code_rules.csv`, `passengers_rules.csv`, `store_and_fwd_rules.csv`, `rating_rules.csv`: the same kind of regex rules for the other code columns, one anchored rule per code (`^1$`) writing the member name of the matching dimension into a new column named after the dimension (`hour`, `vendor`, `rate_code`, `passengers`, `store_and_fwd`, `rating`), with `overwrite_if_populated` false. Source columns `pickup_hour` (extras file), `VendorID`, `RatecodeID`, `passenger_count`, `store_and_fwd_flag` and `rating` (extras file). Rows: 24, 4, 8, 11, 3 and 6. A column that can be null ends with a `^$` rule to Not recorded. Generated by `scripts/build_extras.py` from the dimension tables.
-- `lookups/vendors.csv`: technology vendor codes. Columns `vendor_id, vendor`; 4 rows. `vendor_id` joins to `VendorID`.
-- `lookups/ratecodes.csv`: rate codes from the TLC data dictionary. Columns `rate_code_id, ratecode`; 8 rows, the last with an empty `rate_code_id` labelled Not recorded for the 140,162 null rows. `rate_code_id` joins to `RatecodeID`.
-- `lookups/drivers.csv` (simulated): 8,000 drivers. Columns `driver_id` (D00001 to D08000), `depot` (6 depots named after NYC areas), `experience_band` (Under 1 year, 1-3 years, 3-10 years, Over 10 years), `car_type` (Sedan, Hybrid sedan, Electric sedan, SUV, Minivan, Wheelchair accessible), `car_group` (Standard, Low emission, Large, Accessible), `shift` (Day 05:00-16:59, Night 17:00-04:59), then the previous year's structure: `region_prev_year` (Queens, Brooklyn, Bronx) and `depot_prev_year` (5 depots: Jamaica depot did not exist yet, so its drivers sat at Woodside or Long Island City depot, and about 15% of the other drivers were at a different depot than today). Joins to `driver_id` in the extras file.
-- `lookups/calendar.csv`: one row per pickup day in the trips file (35 days). Columns `day, weekday, day_type` (Weekday, Weekend or Holiday), `holiday` (US federal holiday on its actual date: New Year's Day 2024-01-01 and 2009-01-01, Martin Luther King Jr. Day 2024-01-15), and simulated `weather` (Clear, Cloudy, Rain, Snow) and `temp_c`. Joins to `pickup_day` in the extras file.
-- `lookups/time_rules.csv`: regex rules that cut `tpep_pickup_datetime` into a `day` (YYYY-MM-DD) and an `hour` (HH:00).
-- `lookups/zone_rules.csv`: regex rules that give every zone a unique, readable name (the two Corona zones and the three island zones share a name in the source, so their id is appended; `N/A` values get a label).
+- `lookups/payments.csv`: payment type codes. Columns `payment_type, payment` (the member name, e.g. `credit_card`); 7 rows. Joins to `payment_type`.
+- `lookups/payment_rules.csv`: the same mapping as regex rules, one row per code, writing the payment member name from `payment_type` into a new `payment` column (`^1$` to `credit_card`). Columns `description, execution_order, source_cols, pattern, replacement, target_col, overwrite_if_populated`; 7 rows. For a regex find-and-replace step instead of a join.
+- `lookups/hour_rules.csv`, `vendor_rules.csv`, `rate_code_rules.csv`, `passengers_rules.csv`, `store_and_fwd_rules.csv`, `rating_rules.csv`: the same kind of regex rules for the other code columns, one anchored rule per code (`^1$`) writing the member name of the matching dimension (`^2$` to `jfk` in `rate_code_rules.csv`, `^0$` to `00_00` in `hour_rules.csv`) into a new column named after the dimension (`hour`, `vendor`, `rate_code`, `passengers`, `store_and_fwd`, `rating`), with `overwrite_if_populated` false. Source columns `pickup_hour` (extras file), `VendorID`, `RatecodeID`, `passenger_count`, `store_and_fwd_flag` and `rating` (extras file). Rows: 24, 4, 8, 11, 3 and 6. A column that can be null ends with a `^$` rule to `not_recorded`. Generated by `scripts/build_extras.py` from the dimension tables.
+- `lookups/vendors.csv`: technology vendor codes. Columns `vendor_id, vendor` (the member name, e.g. `curb_mobility`); 4 rows. `vendor_id` joins to `VendorID`.
+- `lookups/ratecodes.csv`: rate codes from the TLC data dictionary. Columns `rate_code_id, ratecode`; 8 rows, the last with an empty `rate_code_id` labelled `not_recorded` for the 140,162 null rows. `ratecode` is the member name (`standard_rate`). `rate_code_id` joins to `RatecodeID`.
+- `lookups/drivers.csv` (simulated): 8,000 drivers. Every value is a member name. Columns `driver_id` (`d00001` to `d08000`), `depot` (6 depots named after NYC areas, e.g. `long_island_city_depot`), `experience_band` (`under_1_year`, `1_3_years`, `3_10_years`, `over_10_years`), `car_type` (`sedan`, `hybrid_sedan`, `electric_sedan`, `suv`, `minivan`, `wheelchair_accessible`), `car_group` (`standard`, `low_emission`, `large`, `accessible`), `shift` (`day` 05:00-16:59, `night` 17:00-04:59), then the previous year's structure: `region_prev_year` (`queens`, `brooklyn`, `bronx`) and `depot_prev_year` (5 depots: Jamaica depot did not exist yet, so its drivers sat at Woodside or Long Island City depot, and about 15% of the other drivers were at a different depot than today). Joins to `driver_id` in the extras file.
+- `lookups/calendar.csv`: one row per pickup day in the trips file (35 days). Columns `day` (`2024_01_01`), `weekday` (`monday` to `sunday`), `day_type` (`weekday`, `weekend` or `holiday`), `holiday` (US federal holiday on its actual date, readable text: New Year's Day 2024-01-01 and 2009-01-01, Martin Luther King Jr. Day 2024-01-15), and simulated `weather` (`clear`, `cloudy`, `rain`, `snow`) and `temp_c`. `day`, `weekday`, `day_type` and `weather` are member names. Joins to `pickup_day` in the extras file.
+- `lookups/time_rules.csv`: regex rules that cut `tpep_pickup_datetime` into a `day` (YYYY_MM_DD, `2024_01_01`) and an `hour` (HH_00, `07_00`), the member names of the `time` and `hour` dimensions.
+- `lookups/zone_rules.csv`: regex rules that give every zone a unique, readable name (the two Corona zones and the three island zones share a name in the source, so their id is appended; `N/A` values get a label). The readable name goes in the zone member's description; the member name is its snake_case form (`Corona (56)` becomes `corona_56`, `JFK Airport` becomes `jfk_airport`).
 
 Rule tables share the columns `description, execution_order, source_cols, pattern, replacement, target_col, overwrite_if_populated`. Rules run in `execution_order`; `source_cols` lists the input columns (comma-separated, concatenated before matching); `replacement` uses `${n}` for capture groups.
 
 ## Dimensions
 
 Ready-to-load dimension tables in `dimensions/`, one CSV per dimension, `<dimension>_members.csv` (UTF-8, header row): `member_id, parent_id, member_name, description`, then any member properties. Ids are unique within the dimension and start at 1. `parent_id` is the member's parent; top-level members have parent `0`, the implicit root. Parents always come before their children.
+
+Member names are lowercase snake_case: only `a-z`, `0-9` and `_`. They come from the readable name with accents transliterated, apostrophes dropped, every run of other characters turned into one `_`, and no leading or trailing `_` (`Credit card` is `credit_card`, `00:00` is `00_00`, `2024-01-01` is `2024_01_01`). The readable form is in `description`, which says more where it can (`Fare collected from the rider` for `collected`, `Trip not rated` for the rating `not_recorded`). Member names are unique within each dimension. The levels below give the readable names.
 
 | Dimension | Levels | Members | Extra member columns |
 |---|---|---|---|
@@ -120,14 +122,14 @@ Rides are not a dimension: each fact row is one ride, counted by the Trips measu
 
 How facts join to each dimension (trips file joined to the extras file on `ride_id`):
 
-- `time`: `pickup_day` = Day member name. `hour`: `pickup_hour` = the `pickup_hour` property.
+- `time`: `pickup_day` = Day member name (`2024_01_01`). `hour`: `pickup_hour` = the `pickup_hour` property.
 - `pickup_zone`, `dropoff_zone`: `PULocationID` / `DOLocationID` = the `location_id` property. Zone names are made unique as `lookups/zone_rules.csv` defines.
 - `vendor`, `rate_code`: `VendorID` = the `vendor_id` property, `RatecodeID` = the `rate_code_id` property. `payment`, `passengers`, `store_and_fwd`, `rating`: the source column = the property of the same name. A null value maps to the member whose property is empty. `payment_type` is never null; its property is empty only on the two group members.
-- `driver`, `depot_prev_year`: `driver_id` = Driver member name (the same 8,000 names in both). `experience_band`, `car_type`, `shift`: through `lookups/drivers.csv` on `driver_id`, its column = member name.
+- `driver`, `depot_prev_year`: `driver_id` = Driver member name (the same 8,000 names, `d00001` to `d08000`, in both). `experience_band`, `car_type`, `shift`: through `lookups/drivers.csv` on `driver_id`, its column = member name.
 - `weather`, `day_type`, `weekday`: through `lookups/calendar.csv` on `pickup_day` = `day`, its column = member name.
 - `distance_band`, `duration_band`, `tip_band`, `airport`, `congestion_zone`: the extras column = member name.
 - `measures`: Trips is 1 per row; Duration minutes is `duration_min` from the extras file; every other measure is the trips column its description names.
 
 ## Rebuilding
 
-`scripts/build_extras.py` writes `lookups/ratecodes.csv`, `lookups/drivers.csv`, `lookups/calendar.csv`, the six code-column `lookups/*_rules.csv` files (not `payment_rules.csv`, `time_rules.csv` or `zone_rules.csv`), the extras file, the two sample files and every `dimensions/*_members.csv` from the trips file and the lookups, then checks that every value the facts carry has a dimension member. It needs Python 3 with pyarrow, numpy and pandas; run `python -I nyc-taxi/scripts/build_extras.py` from the repository root. The seed is fixed (42), so every run gives byte-identical files.
+`scripts/build_extras.py` writes `lookups/ratecodes.csv`, `lookups/drivers.csv`, `lookups/calendar.csv`, the six code-column `lookups/*_rules.csv` files (not `payment_rules.csv`, `time_rules.csv` or `zone_rules.csv`), the extras file, the two sample files and every `dimensions/*_members.csv` from the trips file and the lookups, then checks that every value the facts carry has a dimension member and that every member name is unique snake_case. The readable vendor and payment names (the descriptions) live in the script, which checks that their snake_case forms match `lookups/vendors.csv` and `lookups/payments.csv`. It needs Python 3 with pyarrow, numpy and pandas; run `python -I nyc-taxi/scripts/build_extras.py` from the repository root. The seed is fixed (42), so every run gives byte-identical files.
