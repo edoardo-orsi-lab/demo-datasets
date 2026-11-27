@@ -76,7 +76,7 @@ All CSV, UTF-8, with a header row.
 - `lookups/payments.csv`: payment type codes. Columns `payment_type, payment`; 7 rows. Joins to `payment_type`.
 - `lookups/vendors.csv`: technology vendor codes. Columns `VendorID, vendor`; 4 rows. Joins to `VendorID`.
 - `lookups/ratecodes.csv`: rate codes from the TLC data dictionary. Columns `RatecodeID, ratecode`; 8 rows, the last with an empty `RatecodeID` labelled Not recorded for the 140,162 null rows. Joins to `RatecodeID`.
-- `lookups/drivers.csv` (simulated): 8,000 drivers. Columns `driver_id` (D00001 to D08000), `depot` (6 depots named after NYC areas), `experience_band` (Under 1 year, 1-3 years, 3-10 years, Over 10 years), `car_type` (Sedan, Hybrid sedan, Electric sedan, SUV, Minivan, Wheelchair accessible), `car_group` (Standard, Low emission, Large, Accessible), `shift` (Day 05:00-16:59, Night 17:00-04:59), then the previous year's structure: `region_2024` (Queens, Brooklyn, Bronx) and `depot_2024` (5 depots: Jamaica depot did not exist yet, so its drivers sat at Woodside or Long Island City depot, and about 15% of the other drivers were at a different depot than today). Joins to `driver_id` in the extras file.
+- `lookups/drivers.csv` (simulated): 8,000 drivers. Columns `driver_id` (D00001 to D08000), `depot` (6 depots named after NYC areas), `experience_band` (Under 1 year, 1-3 years, 3-10 years, Over 10 years), `car_type` (Sedan, Hybrid sedan, Electric sedan, SUV, Minivan, Wheelchair accessible), `car_group` (Standard, Low emission, Large, Accessible), `shift` (Day 05:00-16:59, Night 17:00-04:59), then the previous year's structure: `region_prev_year` (Queens, Brooklyn, Bronx) and `depot_prev_year` (5 depots: Jamaica depot did not exist yet, so its drivers sat at Woodside or Long Island City depot, and about 15% of the other drivers were at a different depot than today). Joins to `driver_id` in the extras file.
 - `lookups/calendar.csv`: one row per pickup day in the trips file (35 days). Columns `day, weekday, day_type` (Weekday, Weekend or Holiday), `holiday` (US federal holiday on its actual date: New Year's Day 2024-01-01 and 2009-01-01, Martin Luther King Jr. Day 2024-01-15), and simulated `weather` (Clear, Cloudy, Rain, Snow) and `temp_c`. Joins to `pickup_day` in the extras file.
 - `lookups/time_rules.csv`: regex rules that cut `tpep_pickup_datetime` into a `day` (YYYY-MM-DD) and an `hour` (HH:00).
 - `lookups/zone_rules.csv`: regex rules that give every zone a unique, readable name (the two Corona zones and the three island zones share a name in the source, so their id is appended; `N/A` values get a label).
@@ -99,7 +99,7 @@ Ready-to-load dimension tables in `dimensions/`, one CSV per dimension, `<dimens
 | `passengers` | flat | 11: 0 passengers to 9 passengers, Unknown | `passenger_count` (empty for Unknown) |
 | `store_and_fwd` | flat | 3: Stored and forwarded, Sent live, Unknown | `store_and_fwd_flag` (Y, N, empty) |
 | `driver` | Depot → Driver (simulated) | 8,006 (6 + 8,000) | `experience_band, car_type, shift` (drivers only) |
-| `depot_2024` | Region → Depot → Driver, the previous year's structure (simulated): Queens (Long Island City, Maspeth, Woodside), Brooklyn (Red Hook), Bronx (Hunts Point) | 8,008 (3 + 5 + 8,000) | `experience_band, car_type, shift` (drivers only) |
+| `depot_prev_year` | Region → Depot → Driver, the previous year's structure (simulated): Queens (Long Island City, Maspeth, Woodside), Brooklyn (Red Hook), Bronx (Hunts Point) | 8,008 (3 + 5 + 8,000) | `experience_band, car_type, shift` (drivers only) |
 | `experience_band` | flat (simulated) | 4 | |
 | `car_type` | Group → Type (simulated) | 10 (4 + 6) | |
 | `shift` | flat (simulated) | 2: Day, Night | |
@@ -121,7 +121,7 @@ How facts join to each dimension (trips file joined to the extras file on `ride_
 - `time`: `pickup_day` = Day member name. `hour`: `pickup_hour` = the `pickup_hour` property.
 - `pickup_zone`, `dropoff_zone`: `PULocationID` / `DOLocationID` = the `LocationID` property. Zone names are made unique as `lookups/zone_rules.csv` defines.
 - `vendor`, `rate_code`, `payment`, `passengers`, `store_and_fwd`, `rating`: the source column = the property of the same name; a null value maps to the member whose property is empty.
-- `driver`, `depot_2024`: `driver_id` = Driver member name (the same 8,000 names in both). `experience_band`, `car_type`, `shift`: through `lookups/drivers.csv` on `driver_id`, its column = member name.
+- `driver`, `depot_prev_year`: `driver_id` = Driver member name (the same 8,000 names in both). `experience_band`, `car_type`, `shift`: through `lookups/drivers.csv` on `driver_id`, its column = member name.
 - `weather`, `day_type`, `weekday`: through `lookups/calendar.csv` on `pickup_day` = `day`, its column = member name.
 - `distance_band`, `duration_band`, `tip_band`, `airport`, `congestion_zone`: the extras column = member name.
 - `measures`: Trips is 1 per row; Duration minutes is `duration_min` from the extras file; every other measure is the trips column its description names.

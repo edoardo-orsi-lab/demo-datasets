@@ -1,4 +1,4 @@
-driver_id,depot,experience_band,car_type,car_group,shift,region_2024,depot_2024
+driver_id,depot,experience_band,car_type,car_group,shift,region_prev_year,depot_prev_year
 D00001,Jamaica depot,3-10 years,SUV,Large,Night,Queens,Woodside depot
 D00002,Jamaica depot,Over 10 years,Sedan,Standard,Day,Queens,Long Island City depot
 D00003,Jamaica depot,Under 1 year,Hybrid sedan,Low emission,Day,Queens,Long Island City depot

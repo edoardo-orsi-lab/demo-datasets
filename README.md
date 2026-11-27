@@ -37,7 +37,7 @@ Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-rid
 | `nyc-taxi/dimensions/passengers_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/passengers_members.csv |
 | `nyc-taxi/dimensions/store_and_fwd_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/store_and_fwd_members.csv |
 | `nyc-taxi/dimensions/driver_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/driver_members.csv |
-| `nyc-taxi/dimensions/depot_2024_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/depot_2024_members.csv |
+| `nyc-taxi/dimensions/depot_prev_year_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/depot_prev_year_members.csv |
 | `nyc-taxi/dimensions/experience_band_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/experience_band_members.csv |
 | `nyc-taxi/dimensions/car_type_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/car_type_members.csv |
 | `nyc-taxi/dimensions/shift_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/shift_members.csv |
