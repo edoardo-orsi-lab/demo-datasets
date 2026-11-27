@@ -1,8 +1,9 @@
 """Build the simulated and derived extras for the NYC taxi dataset.
 
-Reads  trips/yellow_tripdata_2024-01_ride_id.parquet and lookups/{zones,vendors,payments,zone_rules}.csv.
+Reads  data/full/yellow_tripdata_2024-01_ride_id.parquet and lookups/{zones,vendors,payments,zone_rules}.csv.
 Writes lookups/{ratecodes,drivers,calendar}.csv,
-       trips/yellow_tripdata_2024-01_ride_extras.parquet,
+       data/full/yellow_tripdata_2024-01_ride_extras.parquet,
+       data/sample/yellow_tripdata_2024-01_ride_{id,extras}_sample.parquet (every 300th ride),
        dimensions/<dimension>_members.csv,
 then checks that every value the facts carry has a dimension member.
 
@@ -27,8 +28,12 @@ import pyarrow.parquet as pq
 
 SEED = 42
 ROOT = Path(__file__).resolve().parent.parent
-TRIPS = ROOT / "trips" / "yellow_tripdata_2024-01_ride_id.parquet"
-EXTRAS = ROOT / "trips" / "yellow_tripdata_2024-01_ride_extras.parquet"
+TRIPS = ROOT / "data" / "full" / "yellow_tripdata_2024-01_ride_id.parquet"
+EXTRAS = ROOT / "data" / "full" / "yellow_tripdata_2024-01_ride_extras.parquet"
+SAMPLE_DIR = ROOT / "data" / "sample"
+TRIPS_SAMPLE = SAMPLE_DIR / "yellow_tripdata_2024-01_ride_id_sample.parquet"
+EXTRAS_SAMPLE = SAMPLE_DIR / "yellow_tripdata_2024-01_ride_extras_sample.parquet"
+SAMPLE_EVERY = 300  # keep ride_id % 300 == 1
 LOOKUPS = ROOT / "lookups"
 DIMS = ROOT / "dimensions"
 
@@ -472,21 +477,42 @@ def main() -> int:
         if missing:
             problems.append(f"{dim}: no member for {missing[:10]}")
 
-    tcol = lambda c: trips.column(c).to_pandas()  # noqa: E731
-    check("time", day_strings)
-    check("hour", np.unique(pickup_hour), "pickup_hour")
-    check("pickup_zone", np.unique(pu), "LocationID")
-    check("dropoff_zone", np.unique(do), "LocationID")
-    check("vendor", tcol("VendorID").unique(), "VendorID")
-    check("rate_code", tcol("RatecodeID").unique(), "RatecodeID")
-    check("payment", tcol("payment_type").unique(), "payment_type")
-    check("passengers", tcol("passenger_count").unique(), "passenger_count")
-    check("store_and_fwd", tcol("store_and_fwd_flag").unique(), "store_and_fwd_flag")
-    check("driver", driver_ids)
-    check("rating", np.unique(rating_val), "rating")
-    for dim, c in (("distance_band", "distance_band"), ("duration_band", "duration_band"), ("tip_band", "tip_band"),
-                   ("airport", "airport"), ("congestion_zone", "congestion_zone")):
-        check(dim, pc.unique(extras.column(c).combine_chunks().dictionary_decode()).to_pylist())
+    def check_facts(tag: str, t: pa.Table, e: pa.Table) -> None:
+        """Every value one trips table and its extras carry has a member."""
+        before = len(problems)
+        tcol = lambda c: t.column(c).to_pandas().unique()  # noqa: E731
+        ecol = lambda c: pc.unique(e.column(c).combine_chunks().cast(e.schema.field(c).type.value_type)  # noqa: E731
+                                   if pa.types.is_dictionary(e.schema.field(c).type) else e.column(c).combine_chunks()).to_pylist()
+        check("time", ecol("pickup_day"))
+        check("hour", ecol("pickup_hour"), "pickup_hour")
+        check("pickup_zone", tcol("PULocationID"), "LocationID")
+        check("dropoff_zone", tcol("DOLocationID"), "LocationID")
+        check("vendor", tcol("VendorID"), "VendorID")
+        check("rate_code", tcol("RatecodeID"), "RatecodeID")
+        check("payment", tcol("payment_type"), "payment_type")
+        check("passengers", tcol("passenger_count"), "passenger_count")
+        check("store_and_fwd", tcol("store_and_fwd_flag"), "store_and_fwd_flag")
+        check("driver", ecol("driver_id"))
+        check("rating", ecol("rating"), "rating")
+        for c in ("distance_band", "duration_band", "tip_band", "airport", "congestion_zone"):
+            check(c, ecol(c))
+        for i in range(before, len(problems)):
+            problems[i] = f"{tag}: {problems[i]}"
+
+    check_facts("full", trips, extras)
+
+    # --- sample: every SAMPLE_EVERY-th ride, same schema and values as the full files
+    keep = pa.chunked_array([pa.array((ride_id % SAMPLE_EVERY) == 1)])
+    trips_sample = trips.filter(keep)
+    extras_sample = extras.filter(keep)
+    SAMPLE_DIR.mkdir(parents=True, exist_ok=True)
+    pq.write_table(trips_sample, TRIPS_SAMPLE, compression="zstd", compression_level=9, write_statistics=True)
+    pq.write_table(extras_sample, EXTRAS_SAMPLE, compression="zstd", compression_level=9, use_dictionary=True, write_statistics=True)
+    if trips_sample.num_rows != extras_sample.num_rows or not trips_sample.column("ride_id").equals(extras_sample.column("ride_id")):
+        problems.append("sample: trips and extras rows do not line up")
+    check_facts("sample", pq.read_table(TRIPS_SAMPLE), pq.read_table(EXTRAS_SAMPLE))
+    report.append(f"sample: {trips_sample.num_rows} rows, trips {TRIPS_SAMPLE.stat().st_size:,} bytes, extras {EXTRAS_SAMPLE.stat().st_size:,} bytes")
+
     lk = pd.read_csv(LOOKUPS / "drivers.csv")
     check("experience_band", lk["experience_band"].unique())
     check("car_type", lk["car_type"].unique())
