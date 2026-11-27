@@ -6,10 +6,11 @@ Raw URL form: `https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/
 
 ## NYC taxi (`nyc-taxi/`)
 
-Yellow taxi trips for January 2024, plus small lookup and rule tables. Details in [nyc-taxi/README.md](nyc-taxi/README.md).
+Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-ride extras file with derived and simulated fields, and ready-to-load dimension tables. Details in [nyc-taxi/README.md](nyc-taxi/README.md).
 
 - Source: [NYC Taxi & Limousine Commission (TLC) Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
-- Terms: published by the City of New York as open data; use is subject to the [NYC Open Data terms of use](https://www.nyc.gov/home/terms-of-use.page). This repository adds a row id and derived lookup tables; it is not affiliated with or endorsed by the TLC.
+- Terms: published by the City of New York as open data; use is subject to the [NYC Open Data terms of use](https://www.nyc.gov/home/terms-of-use.page). This repository adds a row id, derived lookup tables and simulated fields; it is not affiliated with or endorsed by the TLC.
+- Simulated fields (drivers, ratings, weather, temperature) are synthetic, generated with a fixed seed by `nyc-taxi/scripts/build_extras.py`; they are not TLC data.
 
 | File | Raw URL |
 |---|---|
@@ -19,6 +20,34 @@ Yellow taxi trips for January 2024, plus small lookup and rule tables. Details i
 | `nyc-taxi/lookups/vendors.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/vendors.csv |
 | `nyc-taxi/lookups/time_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/time_rules.csv |
 | `nyc-taxi/lookups/zone_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/zone_rules.csv |
+| `nyc-taxi/trips/yellow_tripdata_2024-01_ride_extras.parquet` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/trips/yellow_tripdata_2024-01_ride_extras.parquet |
+| `nyc-taxi/lookups/ratecodes.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/ratecodes.csv |
+| `nyc-taxi/lookups/drivers.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/drivers.csv |
+| `nyc-taxi/lookups/calendar.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/calendar.csv |
+| `nyc-taxi/scripts/build_extras.py` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/scripts/build_extras.py |
+| `nyc-taxi/dimensions/time_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/time_members.csv |
+| `nyc-taxi/dimensions/hour_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/hour_members.csv |
+| `nyc-taxi/dimensions/pickup_zone_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/pickup_zone_members.csv |
+| `nyc-taxi/dimensions/dropoff_zone_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/dropoff_zone_members.csv |
+| `nyc-taxi/dimensions/vendor_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/vendor_members.csv |
+| `nyc-taxi/dimensions/rate_code_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/rate_code_members.csv |
+| `nyc-taxi/dimensions/payment_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/payment_members.csv |
+| `nyc-taxi/dimensions/passengers_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/passengers_members.csv |
+| `nyc-taxi/dimensions/store_and_fwd_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/store_and_fwd_members.csv |
+| `nyc-taxi/dimensions/driver_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/driver_members.csv |
+| `nyc-taxi/dimensions/experience_band_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/experience_band_members.csv |
+| `nyc-taxi/dimensions/car_type_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/car_type_members.csv |
+| `nyc-taxi/dimensions/shift_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/shift_members.csv |
+| `nyc-taxi/dimensions/rating_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/rating_members.csv |
+| `nyc-taxi/dimensions/weather_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/weather_members.csv |
+| `nyc-taxi/dimensions/day_type_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/day_type_members.csv |
+| `nyc-taxi/dimensions/weekday_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/weekday_members.csv |
+| `nyc-taxi/dimensions/distance_band_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/distance_band_members.csv |
+| `nyc-taxi/dimensions/duration_band_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/duration_band_members.csv |
+| `nyc-taxi/dimensions/tip_band_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/tip_band_members.csv |
+| `nyc-taxi/dimensions/airport_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/airport_members.csv |
+| `nyc-taxi/dimensions/congestion_zone_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/congestion_zone_members.csv |
+| `nyc-taxi/dimensions/measures_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/measures_members.csv |
 
 ## NYC property sales (`nyc-property-sales/`)
 

@@ -1,0 +1,8 @@
+member_id,parent_id,member_name,description
+1,0,Under 5 min,Under 5 min
+2,0,5-10 min,5-10 min
+3,0,10-20 min,10-20 min
+4,0,20-30 min,20-30 min
+5,0,30-60 min,30-60 min
+6,0,Over 60 min,Over 60 min
+7,0,Invalid,"Dropoff not after pickup, or over 360 minutes"

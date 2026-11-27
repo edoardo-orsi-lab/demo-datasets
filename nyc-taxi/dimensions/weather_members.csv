@@ -1,0 +1,5 @@
+member_id,parent_id,member_name,description
+1,0,Clear,Clear
+2,0,Cloudy,Cloudy
+3,0,Rain,Rain
+4,0,Snow,Snow

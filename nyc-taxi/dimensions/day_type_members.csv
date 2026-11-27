@@ -1,0 +1,4 @@
+member_id,parent_id,member_name,description
+1,0,Weekday,"Monday to Friday, not a holiday"
+2,0,Weekend,"Saturday or Sunday, not a holiday"
+3,0,Holiday,US federal holiday

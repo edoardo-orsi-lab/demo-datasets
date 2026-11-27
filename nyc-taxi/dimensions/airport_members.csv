@@ -1,0 +1,5 @@
+member_id,parent_id,member_name,description
+1,0,JFK,"JFK Airport pickup or dropoff, or JFK rate"
+2,0,LaGuardia,"LaGuardia Airport pickup or dropoff, or airport fee on an East Elmhurst pickup"
+3,0,Newark,"Newark Airport pickup or dropoff, or Newark rate"
+4,0,None,No airport

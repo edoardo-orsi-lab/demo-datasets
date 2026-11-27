@@ -1,0 +1,8 @@
+member_id,parent_id,member_name,description,payment_type
+1,0,Flex fare,Flex fare,0
+2,0,Credit card,Credit card,1
+3,0,Cash,Cash,2
+4,0,No charge,No charge,3
+5,0,Dispute,Dispute,4
+6,0,Unknown payment,Unknown payment,5
+7,0,Voided trip,Voided trip,6

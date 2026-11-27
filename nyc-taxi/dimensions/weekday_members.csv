@@ -1,0 +1,8 @@
+member_id,parent_id,member_name,description
+1,0,Monday,Monday
+2,0,Tuesday,Tuesday
+3,0,Wednesday,Wednesday
+4,0,Thursday,Thursday
+5,0,Friday,Friday
+6,0,Saturday,Saturday
+7,0,Sunday,Sunday

@@ -1,0 +1,9 @@
+member_id,parent_id,member_name,description
+1,0,Under 1 mile,Under 1 mile
+2,0,1-2 miles,1-2 miles
+3,0,2-5 miles,2-5 miles
+4,0,5-10 miles,5-10 miles
+5,0,10-20 miles,10-20 miles
+6,0,Over 20 miles,Over 20 miles
+7,0,Invalid,"Zero, negative or over 100 miles"
+8,0,Unknown,Distance not recorded
