@@ -1,0 +1,21 @@
+member_id,parent_id,member_name,description,source_column
+1,0,contribution_margin,"Contribution margin in US dollars: gross margin plus fuel, card fee and vehicle cost (rollup)",
+2,1,gross_margin,Gross margin in US dollars: revenue plus driver pay (rollup),
+3,2,revenue,"Fleet revenue in US dollars, calculated in Vortex",calculated
+4,2,driver_pay,"Driver pay in US dollars, stored as a negative amount, calculated in Vortex",calculated
+5,1,fuel,"Fuel cost in US dollars, stored as a negative amount, calculated in Vortex",calculated
+6,1,card_fee,"Card processing fee in US dollars, stored as a negative amount, calculated in Vortex",calculated
+7,1,vehicle_cost,"Vehicle cost in US dollars, stored as a negative amount, calculated in Vortex",calculated
+8,0,total,Total charged to passengers in US dollars (cash tips excluded): the sum of the eight charges below (rollup; total_amount is not loaded),
+9,8,fare,"Time-and-distance fare in US dollars, from fare_amount",fare_amount
+10,8,extra,"Rush hour and overnight extras in US dollars, from extra",extra
+11,8,mta_tax,"MTA tax in US dollars, from mta_tax",mta_tax
+12,8,tip,"Tip in US dollars (card tips only), from tip_amount",tip_amount
+13,8,tolls,"Tolls in US dollars, from tolls_amount",tolls_amount
+14,8,improvement_surcharge,"Improvement surcharge in US dollars, from improvement_surcharge",improvement_surcharge
+15,8,congestion_surcharge,"Congestion surcharge in US dollars, from congestion_surcharge",congestion_surcharge
+16,8,airport_fee,"LaGuardia and JFK pickup fee in US dollars, from Airport_fee",Airport_fee
+17,0,trips,"Number of trips, 1 per row (no source column; set at load)",calculated
+18,0,passenger_count,"Passengers, from passenger_count",passenger_count
+19,0,distance,"Trip distance in miles, from trip_distance",trip_distance
+20,0,duration_minutes,"Trip duration in minutes, from duration_min (extras file)",duration_min

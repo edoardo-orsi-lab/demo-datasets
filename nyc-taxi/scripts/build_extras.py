@@ -156,6 +156,31 @@ MEASURES = [  # (name, description, data_type)
     ("Total", "Total charged to passengers in US dollars (cash tips excluded), from total_amount", "Decimal"),
 ]
 
+CALCULATED = "calculated"  # source_column of an account computed later in Vortex, not loaded from a column
+ACCOUNTS = [  # (member name, parent name or None, description, source_column: a trips/extras column, CALCULATED, or None for a rollup)
+    ("contribution_margin", None, "Contribution margin in US dollars: gross margin plus fuel, card fee and vehicle cost (rollup)", None),
+    ("gross_margin", "contribution_margin", "Gross margin in US dollars: revenue plus driver pay (rollup)", None),
+    ("revenue", "gross_margin", "Fleet revenue in US dollars, calculated in Vortex", CALCULATED),
+    ("driver_pay", "gross_margin", "Driver pay in US dollars, stored as a negative amount, calculated in Vortex", CALCULATED),
+    ("fuel", "contribution_margin", "Fuel cost in US dollars, stored as a negative amount, calculated in Vortex", CALCULATED),
+    ("card_fee", "contribution_margin", "Card processing fee in US dollars, stored as a negative amount, calculated in Vortex", CALCULATED),
+    ("vehicle_cost", "contribution_margin", "Vehicle cost in US dollars, stored as a negative amount, calculated in Vortex", CALCULATED),
+    ("total", None, "Total charged to passengers in US dollars (cash tips excluded): the sum of the eight charges below (rollup; total_amount is not loaded)", None),
+    ("fare", "total", "Time-and-distance fare in US dollars, from fare_amount", "fare_amount"),
+    ("extra", "total", "Rush hour and overnight extras in US dollars, from extra", "extra"),
+    ("mta_tax", "total", "MTA tax in US dollars, from mta_tax", "mta_tax"),
+    ("tip", "total", "Tip in US dollars (card tips only), from tip_amount", "tip_amount"),
+    ("tolls", "total", "Tolls in US dollars, from tolls_amount", "tolls_amount"),
+    ("improvement_surcharge", "total", "Improvement surcharge in US dollars, from improvement_surcharge", "improvement_surcharge"),
+    ("congestion_surcharge", "total", "Congestion surcharge in US dollars, from congestion_surcharge", "congestion_surcharge"),
+    ("airport_fee", "total", "LaGuardia and JFK pickup fee in US dollars, from Airport_fee", "Airport_fee"),
+    ("trips", None, "Number of trips, 1 per row (no source column; set at load)", CALCULATED),
+    ("passenger_count", None, "Passengers, from passenger_count", "passenger_count"),
+    ("distance", None, "Trip distance in miles, from trip_distance", "trip_distance"),
+    ("duration_minutes", None, "Trip duration in minutes, from duration_min (extras file)", "duration_min"),
+]
+N_ACCOUNTS = 20
+
 
 # ---------------------------------------------------------------- helpers
 
@@ -586,6 +611,20 @@ def main() -> int:
     dims["airport"] = flat(AIRPORTS, ["JFK Airport pickup or dropoff, or JFK rate", "LaGuardia Airport pickup or dropoff, or airport fee on an East Elmhurst pickup",
                                       "Newark Airport pickup or dropoff, or Newark rate", "No airport"])
     dims["congestion_zone"] = flat(YES_NO, ["Congestion surcharge charged (or reversed)", "No congestion surcharge", "Surcharge not recorded"])
+    m = Members(["source_column"])
+    account_ids: dict[str, int] = {}
+    for name, parent, desc, source in ACCOUNTS:
+        assert snake(name) == name, f"account: {name!r} is not its own snake_case name"
+        assert parent is None or parent in account_ids, f"account: parent {parent!r} must come before {name!r}"
+        account_ids[name] = m.add(name, desc, account_ids[parent] if parent else 0, source_column=source)
+    assert len(m.rows) == N_ACCOUNTS and len(m.names()) == N_ACCOUNTS, f"account: expected {N_ACCOUNTS} unique members, got {len(m.rows)}"
+    parents = {p for _, p, _, _ in ACCOUNTS if p}
+    assert all((s is None) == (n in parents) for n, _, _, s in ACCOUNTS), "account: source_column must be empty on rollups only"
+    loaded = [s for _, _, _, s in ACCOUNTS if s not in (None, CALCULATED)]
+    assert "total_amount" not in loaded, "account: total is a rollup, total_amount is not loaded"
+    missing_cols = [s for s in loaded if s not in trips.column_names and s not in extras.column_names]
+    assert not missing_cols, f"account: source columns not in the trips or extras file: {missing_cols}"
+    dims["account"] = m
     dims["measures"] = flat([x[0] for x in MEASURES], [x[1] for x in MEASURES], data_type=[x[2] for x in MEASURES])
 
     DIMS.mkdir(parents=True, exist_ok=True)
