@@ -53,7 +53,8 @@ RATECODES = [  # TLC yellow trip data dictionary
     (6, "Group ride"),
     (99, "Unknown rate code"),
 ]
-RATECODE_NULL = "Not recorded"
+NOT_RECORDED = "Not recorded"  # the member for an empty source value, in every dimension
+RATECODE_NULL = NOT_RECORDED
 
 DEPOTS = [
     "Long Island City depot",
@@ -115,7 +116,7 @@ WEATHER = ["Clear", "Cloudy", "Rain", "Snow"]
 # Rough NYC monthly mean temperature in deg C, for the simulated weather.
 MONTH_MEAN_C = {1: 0.5, 2: 1.5, 3: 5.5, 4: 11.5, 5: 17.0, 6: 22.0, 7: 25.0, 8: 24.5, 9: 20.5, 10: 14.5, 11: 8.5, 12: 3.0}
 
-DISTANCE_BANDS = ["Under 1 mile", "1-2 miles", "2-5 miles", "5-10 miles", "10-20 miles", "Over 20 miles", "Invalid", "Unknown"]
+DISTANCE_BANDS = ["Under 1 mile", "1-2 miles", "2-5 miles", "5-10 miles", "10-20 miles", "Over 20 miles", "Invalid", NOT_RECORDED]
 DISTANCE_EDGES = [1, 2, 5, 10, 20]
 MAX_DISTANCE = 100.0  # miles; longer trips are recording errors
 DURATION_BANDS = ["Under 5 min", "5-10 min", "10-20 min", "20-30 min", "30-60 min", "Over 60 min", "Invalid"]
@@ -125,8 +126,8 @@ TIP_BANDS = ["No tip", "Under 10%", "10-20%", "Over 20%", "n/a for cash", "Inval
 AIRPORTS = ["JFK", "LaGuardia", "Newark", "None"]
 AIRPORT_ZONES = {132: "JFK", 138: "LaGuardia", 1: "Newark"}
 EAST_ELMHURST = 70
-YES_NO = ["Yes", "No", "Unknown"]
-RATING_NAMES = ["1 star", "2 stars", "3 stars", "4 stars", "5 stars", "Not rated"]
+YES_NO = ["Yes", "No", NOT_RECORDED]
+RATING_NAMES = ["1 star", "2 stars", "3 stars", "4 stars", "5 stars", NOT_RECORDED]
 
 MEASURES = [  # (name, description, DataType)
     ("Trips", "Number of trips (1 per row)", "Integer"),
@@ -381,7 +382,7 @@ def main() -> int:
     # --- distance and duration bands (DERIVED)
     dist_code = band(np.nan_to_num(distance), DISTANCE_EDGES, DISTANCE_BANDS).astype(np.int8)
     dist_code[(distance <= 0) | (distance > MAX_DISTANCE)] = DISTANCE_BANDS.index("Invalid")
-    dist_code[np.isnan(distance)] = DISTANCE_BANDS.index("Unknown")
+    dist_code[np.isnan(distance)] = DISTANCE_BANDS.index(NOT_RECORDED)
     dur_code = band(duration, DURATION_EDGES, DURATION_BANDS).astype(np.int8)
     dur_code[(duration <= 0) | (duration > MAX_DURATION)] = DURATION_BANDS.index("Invalid")
 
@@ -468,9 +469,9 @@ def main() -> int:
         for leaf in leaves:
             m.add(leaf, leaf, p, payment_type=int(code[leaf]))
     dims["payment"] = m
-    pnames = ["0 passengers", "1 passenger"] + [f"{i} passengers" for i in range(2, 10)] + ["Unknown"]
+    pnames = ["0 passengers", "1 passenger"] + [f"{i} passengers" for i in range(2, 10)] + [NOT_RECORDED]
     dims["passengers"] = flat(pnames, pnames[:-1] + ["Passenger count not recorded"], passenger_count=list(range(10)) + [None])
-    dims["store_and_fwd"] = flat(["Stored and forwarded", "Sent live", "Unknown"],
+    dims["store_and_fwd"] = flat(["Stored and forwarded", "Sent live", NOT_RECORDED],
                                  ["Trip held in vehicle memory, sent later (Y)", "Trip sent live (N)", "Flag not recorded"],
                                  store_and_fwd_flag=["Y", "N", None])
 

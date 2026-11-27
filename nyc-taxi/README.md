@@ -35,7 +35,7 @@ What we changed: added a `ride_id` column (int64), numbered 1..N in the original
 
 18 rows have a pickup outside January 2024: 2002-12-31 (2), 2009-01-01 (3), 2023-12-31 (10) and 2024-02-01 (3). They stay in; the calendar and the `time` dimension include those days so every row loads.
 
-Dirty rows in the source, left as they are: 60,371 trips with `trip_distance` 0 and 59 over 100 miles; 56 with the dropoff before the pickup, 814 with zero duration and 1,772 over 6 hours; 38,341 with `fare_amount` 0 or less (refunds and reversals carry negative amounts); 140,162 rows with no `passenger_count`, `RatecodeID`, `store_and_fwd_flag`, `congestion_surcharge` or `Airport_fee` (all with `payment_type` 0, Flex fare). The bands in the extras file put these rows in an explicit Invalid or Unknown member.
+Dirty rows in the source, left as they are: 60,371 trips with `trip_distance` 0 and 59 over 100 miles; 56 with the dropoff before the pickup, 814 with zero duration and 1,772 over 6 hours; 38,341 with `fare_amount` 0 or less (refunds and reversals carry negative amounts); 140,162 rows with no `passenger_count`, `RatecodeID`, `store_and_fwd_flag`, `congestion_surcharge` or `Airport_fee` (all with `payment_type` 0, Flex fare). The bands in the extras file put these rows in an explicit Invalid or Not recorded member; every dimension names its member for an empty source value Not recorded.
 
 ## Ride extras
 
@@ -51,11 +51,11 @@ Simulated fields are synthetic: drawn at random with a fixed seed to make the de
 | pickup_day | dictionary string | derived | `tpep_pickup_datetime` as YYYY-MM-DD |
 | pickup_hour | int8 | derived | Hour of `tpep_pickup_datetime`, 0-23 |
 | duration_min | float32 | derived | `tpep_dropoff_datetime` minus `tpep_pickup_datetime` in minutes, 2 decimals; negative when the dropoff is before the pickup |
-| distance_band | dictionary string | derived | From `trip_distance`: Under 1 mile, 1-2 miles, 2-5 miles, 5-10 miles, 10-20 miles, Over 20 miles; Invalid for 0 or less or over 100 miles; Unknown for null |
+| distance_band | dictionary string | derived | From `trip_distance`: Under 1 mile, 1-2 miles, 2-5 miles, 5-10 miles, 10-20 miles, Over 20 miles; Invalid for 0 or less or over 100 miles; Not recorded for null |
 | duration_band | dictionary string | derived | From `duration_min`: Under 5 min, 5-10 min, 10-20 min, 20-30 min, 30-60 min, Over 60 min; Invalid when the dropoff is not after the pickup or the trip lasts over 6 hours |
 | tip_band | dictionary string | derived | `tip_amount` as a share of `fare_amount`: No tip, Under 10%, 10-20%, Over 20%; n/a for cash (`payment_type` 2, cash tips are not recorded); Invalid for a negative tip or a tip on a fare of 0 or less |
 | airport | dictionary string | derived | JFK, LaGuardia, Newark or None: the pickup zone if it is an airport (132 JFK, 138 LaGuardia, 1 Newark), else the dropoff zone, else `RatecodeID` 2 (JFK) or 3 (Newark); an `Airport_fee` on an East Elmhurst pickup (zone 70, next to LaGuardia) counts as LaGuardia |
-| congestion_zone | dictionary string | derived | Yes when `congestion_surcharge` is not 0 (negative values are reversals of a charge), No when 0, Unknown when null |
+| congestion_zone | dictionary string | derived | Yes when `congestion_surcharge` is not 0 (negative values are reversals of a charge), No when 0, Not recorded when null |
 
 Airport: 9,961 East Elmhurst pickups with an airport fee are set to LaGuardia; 471 other rides charged an airport fee with no airport zone or rate code (spread over many zones, pickup zone 264 Unknown the most common) stay None. Congestion zone: 28,825 rows have a negative surcharge and count as Yes.
 
@@ -97,14 +97,14 @@ Ready-to-load dimension tables in `dimensions/`, one CSV per dimension, `<dimens
 | `vendor` | flat | 4 | `VendorID` |
 | `rate_code` | flat | 8: the 7 TLC codes and Not recorded | `RatecodeID` (empty for Not recorded) |
 | `payment` | Group → Payment type: Collected (Credit card, Cash, Flex fare), Not collected (No charge, Dispute, Unknown payment, Voided trip) | 9 (2 + 7) | `payment_type` (payment types only) |
-| `passengers` | flat | 11: 0 passengers to 9 passengers, Unknown | `passenger_count` (empty for Unknown) |
-| `store_and_fwd` | flat | 3: Stored and forwarded, Sent live, Unknown | `store_and_fwd_flag` (Y, N, empty) |
+| `passengers` | flat | 11: 0 passengers to 9 passengers, Not recorded | `passenger_count` (empty for Not recorded) |
+| `store_and_fwd` | flat | 3: Stored and forwarded, Sent live, Not recorded | `store_and_fwd_flag` (Y, N, empty) |
 | `driver` | Depot → Driver (simulated) | 8,006 (6 + 8,000) | `experience_band, car_type, shift` (drivers only) |
 | `depot_prev_year` | Region → Depot → Driver, the previous year's structure (simulated): Queens (Long Island City, Maspeth, Woodside), Brooklyn (Red Hook), Bronx (Hunts Point) | 8,008 (3 + 5 + 8,000) | `experience_band, car_type, shift` (drivers only) |
 | `experience_band` | flat (simulated) | 4 | |
 | `car_type` | Group → Type (simulated) | 10 (4 + 6) | |
 | `shift` | flat (simulated) | 2: Day, Night | |
-| `rating` | flat (simulated) | 6: 1 star to 5 stars, Not rated | `rating` (empty for Not rated) |
+| `rating` | flat (simulated) | 6: 1 star to 5 stars, Not recorded (trip not rated) | `rating` (empty for Not recorded) |
 | `weather` | flat (simulated) | 4: Clear, Cloudy, Rain, Snow | |
 | `day_type` | flat | 3: Weekday, Weekend, Holiday | |
 | `weekday` | flat | 7: Monday to Sunday | |
@@ -112,7 +112,7 @@ Ready-to-load dimension tables in `dimensions/`, one CSV per dimension, `<dimens
 | `duration_band` | flat | 7 | |
 | `tip_band` | flat | 6 | |
 | `airport` | flat | 4: JFK, LaGuardia, Newark, None | |
-| `congestion_zone` | flat | 3: Yes, No, Unknown | |
+| `congestion_zone` | flat | 3: Yes, No, Not recorded | |
 | `measures` | flat | 13: Trips, Passengers, Distance, Duration minutes, Fare, Extra, MTA tax, Tip, Tolls, Improvement surcharge, Congestion surcharge, Airport fee, Total | `DataType` (Integer or Decimal); the description names the source column |
 
 Rides are not a dimension: each fact row is one ride, counted by the Trips measure.

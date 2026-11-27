@@ -9,4 +9,4 @@ member_id,parent_id,member_name,description,passenger_count
 8,0,7 passengers,7 passengers,7
 9,0,8 passengers,8 passengers,8
 10,0,9 passengers,9 passengers,9
-11,0,Unknown,Passenger count not recorded,
+11,0,Not recorded,Passenger count not recorded,
