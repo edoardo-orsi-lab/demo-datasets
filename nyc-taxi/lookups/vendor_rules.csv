@@ -1,0 +1,5 @@
+description,execution_order,source_cols,pattern,replacement,target_col,overwrite_if_populated
+Vendor code 1 to Creative Mobile Technologies,1,VendorID,^1$,Creative Mobile Technologies,vendor,false
+Vendor code 2 to Curb Mobility,2,VendorID,^2$,Curb Mobility,vendor,false
+Vendor code 6 to Myle Technologies,3,VendorID,^6$,Myle Technologies,vendor,false
+Vendor code 7 to Helix,4,VendorID,^7$,Helix,vendor,false

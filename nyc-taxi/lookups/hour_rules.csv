@@ -1,0 +1,25 @@
+description,execution_order,source_cols,pattern,replacement,target_col,overwrite_if_populated
+Pickup hour 0 to 00:00,1,pickup_hour,^0$,00:00,hour,false
+Pickup hour 1 to 01:00,2,pickup_hour,^1$,01:00,hour,false
+Pickup hour 2 to 02:00,3,pickup_hour,^2$,02:00,hour,false
+Pickup hour 3 to 03:00,4,pickup_hour,^3$,03:00,hour,false
+Pickup hour 4 to 04:00,5,pickup_hour,^4$,04:00,hour,false
+Pickup hour 5 to 05:00,6,pickup_hour,^5$,05:00,hour,false
+Pickup hour 6 to 06:00,7,pickup_hour,^6$,06:00,hour,false
+Pickup hour 7 to 07:00,8,pickup_hour,^7$,07:00,hour,false
+Pickup hour 8 to 08:00,9,pickup_hour,^8$,08:00,hour,false
+Pickup hour 9 to 09:00,10,pickup_hour,^9$,09:00,hour,false
+Pickup hour 10 to 10:00,11,pickup_hour,^10$,10:00,hour,false
+Pickup hour 11 to 11:00,12,pickup_hour,^11$,11:00,hour,false
+Pickup hour 12 to 12:00,13,pickup_hour,^12$,12:00,hour,false
+Pickup hour 13 to 13:00,14,pickup_hour,^13$,13:00,hour,false
+Pickup hour 14 to 14:00,15,pickup_hour,^14$,14:00,hour,false
+Pickup hour 15 to 15:00,16,pickup_hour,^15$,15:00,hour,false
+Pickup hour 16 to 16:00,17,pickup_hour,^16$,16:00,hour,false
+Pickup hour 17 to 17:00,18,pickup_hour,^17$,17:00,hour,false
+Pickup hour 18 to 18:00,19,pickup_hour,^18$,18:00,hour,false
+Pickup hour 19 to 19:00,20,pickup_hour,^19$,19:00,hour,false
+Pickup hour 20 to 20:00,21,pickup_hour,^20$,20:00,hour,false
+Pickup hour 21 to 21:00,22,pickup_hour,^21$,21:00,hour,false
+Pickup hour 22 to 22:00,23,pickup_hour,^22$,22:00,hour,false
+Pickup hour 23 to 23:00,24,pickup_hour,^23$,23:00,hour,false

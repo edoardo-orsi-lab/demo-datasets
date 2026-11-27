@@ -2,6 +2,7 @@
 
 Reads  data/full/yellow_tripdata_2024-01_ride_id.parquet and lookups/{zones,vendors,payments,zone_rules}.csv.
 Writes lookups/{ratecodes,drivers,calendar}.csv,
+       lookups/<dimension>_rules.csv (regex rules from a fact code column to the member name, see CODE_RULES),
        data/full/yellow_tripdata_2024-01_ride_extras.parquet,
        data/sample/yellow_tripdata_2024-01_ride_{id,extras}_sample.parquet (every 300th ride),
        dimensions/<dimension>_members.csv,
@@ -180,6 +181,33 @@ class Members:
         names = [r[2] for r in self.rows]
         assert len(names) == len(set(names)), f"{dimension}: duplicate member names"
         write_csv(DIMS / f"{dimension}_members.csv", ["member_id", "parent_id", "member_name", "description"] + self.props, self.rows)
+
+
+RULES_HEADER = ["description", "execution_order", "source_cols", "pattern", "replacement", "target_col", "overwrite_if_populated"]
+CODE_RULES = [  # (dimension, rules file, fact code column = member property, label in the rule description)
+    ("hour", "hour_rules.csv", "pickup_hour", "Pickup hour"),
+    ("vendor", "vendor_rules.csv", "VendorID", "Vendor code"),
+    ("rate_code", "rate_code_rules.csv", "RatecodeID", "Rate code"),
+    ("passengers", "passengers_rules.csv", "passenger_count", "Passenger count"),
+    ("store_and_fwd", "store_and_fwd_rules.csv", "store_and_fwd_flag", "Store and forward flag"),
+    ("rating", "rating_rules.csv", "rating", "Rating"),
+]
+
+
+def write_code_rules(dimension: str, members: Members, column: str, label: str, file: str) -> int:
+    """One anchored rule per code (the member's property), then ^$ for the member with an empty code."""
+    i = 4 + members.props.index(column)
+    rows, null_member = [], None
+    for r in members.rows:
+        if r[i] is None:
+            if not any(x[1] == r[0] for x in members.rows):  # a leaf, not a group member like a daypart
+                null_member = r[2]
+        else:
+            rows.append([f"{label} {r[i]} to {r[2]}", len(rows) + 1, column, f"^{re.escape(str(r[i]))}$", r[2], dimension, "false"])
+    if null_member is not None:
+        rows.append([f"Empty {label[0].lower() + label[1:]} to {null_member}", len(rows) + 1, column, "^$", null_member, dimension, "false"])
+    write_csv(LOOKUPS / file, RULES_HEADER, rows)
+    return len(rows)
 
 
 def flat(names: list[str], descriptions: list[str] | None = None, **props) -> Members:
@@ -520,6 +548,7 @@ def main() -> int:
     DIMS.mkdir(parents=True, exist_ok=True)
     for name, members in dims.items():
         members.write(name)
+    report.append("rules: " + ", ".join(f"{f} {write_code_rules(d, dims[d], c, lbl, f)}" for d, f, c, lbl in CODE_RULES))
 
     # --- coverage check: every value the facts carry has a member
     problems = []

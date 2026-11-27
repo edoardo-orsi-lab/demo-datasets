@@ -1,0 +1,4 @@
+description,execution_order,source_cols,pattern,replacement,target_col,overwrite_if_populated
+Store and forward flag Y to Stored and forwarded,1,store_and_fwd_flag,^Y$,Stored and forwarded,store_and_fwd,false
+Store and forward flag N to Sent live,2,store_and_fwd_flag,^N$,Sent live,store_and_fwd,false
+Empty store and forward flag to Not recorded,3,store_and_fwd_flag,^$,Not recorded,store_and_fwd,false
