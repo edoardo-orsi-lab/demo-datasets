@@ -6,7 +6,7 @@ Raw URL form: `https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/
 
 ## NYC taxi (`nyc-taxi/`)
 
-Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-ride extras file with derived and simulated fields, ready-to-load dimension tables (25 files, including an `account` dimension of P&L and charge accounts and a single-member `measures` dimension, `value`; the cube load unpivots the account columns with `UnpivotDatasetBuilder`), and a 9,883-row sample of the trips that shares the same lookups and dimensions. Details in [nyc-taxi/README.md](nyc-taxi/README.md).
+Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-ride extras file with derived and simulated fields, ready-to-load dimension tables (25 files, including an `account` dimension with the P&L, the money collected for others and the trip statistics and a single-member `measures` dimension, `value`; the cube load unpivots the account columns with `UnpivotDatasetBuilder`), and a 9,883-row sample of the trips that shares the same lookups and dimensions. Details in [nyc-taxi/README.md](nyc-taxi/README.md).
 
 - Source: [NYC Taxi & Limousine Commission (TLC) Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
 - Terms: published by the City of New York as open data; use is subject to the [NYC Open Data terms of use](https://www.nyc.gov/home/terms-of-use.page). This repository adds a row id, derived lookup tables and simulated fields; it is not affiliated with or endorsed by the TLC.

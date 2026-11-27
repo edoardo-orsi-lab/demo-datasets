@@ -146,27 +146,40 @@ MEASURES = [  # (name, description, data_type); the amounts are members of the a
 
 CALCULATED = "calculated"  # source_column of an account computed later in Vortex, not loaded from a column
 ACCOUNTS = [  # (member name, parent name or None, description, source_column: a trips/extras column, CALCULATED, or None for a rollup)
-    ("contribution_margin", None, "Contribution margin in US dollars: gross margin plus fuel, card fee and vehicle cost (rollup)", None),
-    ("gross_margin", "contribution_margin", "Gross margin in US dollars: revenue plus driver pay (rollup)", None),
-    ("revenue", "gross_margin", "Fleet revenue in US dollars, calculated in Vortex", CALCULATED),
-    ("driver_pay", "gross_margin", "Driver pay in US dollars, stored as a negative amount, calculated in Vortex", CALCULATED),
-    ("fuel", "contribution_margin", "Fuel cost in US dollars, stored as a negative amount, calculated in Vortex", CALCULATED),
-    ("card_fee", "contribution_margin", "Card processing fee in US dollars, stored as a negative amount, calculated in Vortex", CALCULATED),
-    ("vehicle_cost", "contribution_margin", "Vehicle cost in US dollars, stored as a negative amount, calculated in Vortex", CALCULATED),
-    ("fare", None, "Time-and-distance fare in US dollars, from fare_amount", "fare_amount"),
-    ("extra", None, "Rush hour and overnight extras in US dollars, from extra", "extra"),
-    ("mta_tax", None, "MTA tax in US dollars, from mta_tax", "mta_tax"),
-    ("tip", None, "Tip in US dollars (card tips only), from tip_amount", "tip_amount"),
-    ("tolls", None, "Tolls in US dollars, from tolls_amount", "tolls_amount"),
-    ("improvement_surcharge", None, "Improvement surcharge in US dollars, from improvement_surcharge", "improvement_surcharge"),
-    ("congestion_surcharge", None, "Congestion surcharge in US dollars, from congestion_surcharge", "congestion_surcharge"),
-    ("airport_fee", None, "LaGuardia and JFK pickup fee in US dollars, from Airport_fee", "Airport_fee"),
+    ("contribution_margin", None, "Contribution margin in US dollars: gross margin plus operating costs (rollup)", None),
+    ("gross_margin", "contribution_margin", "Gross margin in US dollars: net revenue plus driver commission (rollup)", None),
+    ("net_revenue", "gross_margin", "Net revenue in US dollars: fare revenue plus extras revenue (rollup)", None),
+    ("fare_revenue", "net_revenue", "Fare revenue in US dollars: fare_amount times (1 + fare change), calculated in Vortex", CALCULATED),
+    ("extras_revenue", "net_revenue", "Rush hour and overnight extras in US dollars, from extra", "extra"),
+    ("driver_commission", "gross_margin", "Driver commission in US dollars, 50% of net revenue, stored as a negative amount, calculated in Vortex", CALCULATED),
+    ("operating_costs", "contribution_margin", "Operating costs in US dollars: fuel, maintenance and card fee (rollup)", None),
+    ("fuel", "operating_costs", "Fuel cost in US dollars, stored as a negative amount, calculated in Vortex", CALCULATED),
+    ("maintenance", "operating_costs", "Maintenance cost in US dollars, 0.25 per mile of trip_distance, stored as a negative amount, calculated in Vortex", CALCULATED),
+    ("card_fee", "operating_costs", "Card processing fee in US dollars, 3% of the amount charged to the card on credit-card rides "
+     "(fare revenue, extra, MTA tax, improvement, congestion and airport charges, tolls and tip), stored as a negative amount, calculated in Vortex", CALCULATED),
+    ("collected_for_others", None, "Money collected for the city, toll authorities and drivers in US dollars, not part of the margin (memo rollup)", None),
+    ("city_taxes_and_surcharges", "collected_for_others", "City taxes and surcharges in US dollars: MTA tax, improvement surcharge, congestion surcharge and airport fee (rollup)", None),
+    ("mta_tax", "city_taxes_and_surcharges", "MTA tax in US dollars, from mta_tax", "mta_tax"),
+    ("improvement_surcharge", "city_taxes_and_surcharges", "Improvement surcharge in US dollars, from improvement_surcharge", "improvement_surcharge"),
+    ("congestion_surcharge", "city_taxes_and_surcharges", "Congestion surcharge in US dollars, from congestion_surcharge", "congestion_surcharge"),
+    ("airport_fee", "city_taxes_and_surcharges", "LaGuardia and JFK pickup fee in US dollars, from Airport_fee", "Airport_fee"),
+    ("tolls", "collected_for_others", "Tolls in US dollars, from tolls_amount", "tolls_amount"),
+    ("driver_tips", "collected_for_others", "Tips in US dollars, passed on to the driver (card tips only), from tip_amount", "tip_amount"),
     ("trips", None, "Number of trips, 1 per row (no source column; set at load)", CALCULATED),
     ("passenger_count", None, "Passengers, from passenger_count", "passenger_count"),
     ("distance", None, "Trip distance in miles, from trip_distance", "trip_distance"),
     ("duration_minutes", None, "Trip duration in minutes, from duration_min (extras file)", "duration_min"),
 ]
-N_ACCOUNTS = 19
+N_ACCOUNTS = 22
+ACCOUNT_TREE = {  # rollup -> its children, in order; every other member is a top-level leaf
+    None: ["contribution_margin", "collected_for_others", "trips", "passenger_count", "distance", "duration_minutes"],
+    "contribution_margin": ["gross_margin", "operating_costs"],
+    "gross_margin": ["net_revenue", "driver_commission"],
+    "net_revenue": ["fare_revenue", "extras_revenue"],
+    "operating_costs": ["fuel", "maintenance", "card_fee"],
+    "collected_for_others": ["city_taxes_and_surcharges", "tolls", "driver_tips"],
+    "city_taxes_and_surcharges": ["mta_tax", "improvement_surcharge", "congestion_surcharge", "airport_fee"],
+}
 
 
 # ---------------------------------------------------------------- helpers
@@ -605,6 +618,10 @@ def main() -> int:
         assert parent is None or parent in account_ids, f"account: parent {parent!r} must come before {name!r}"
         account_ids[name] = m.add(name, desc, account_ids[parent] if parent else 0, source_column=source)
     assert len(m.rows) == N_ACCOUNTS and len(m.names()) == N_ACCOUNTS, f"account: expected {N_ACCOUNTS} unique members, got {len(m.rows)}"
+    tree: dict[str | None, list[str]] = {}
+    for name, parent, _, _ in ACCOUNTS:
+        tree.setdefault(parent, []).append(name)
+    assert tree == ACCOUNT_TREE, f"account: tree differs from ACCOUNT_TREE: {tree}"
     parents = {p for _, p, _, _ in ACCOUNTS if p}
     assert all((s is None) == (n in parents) for n, _, _, s in ACCOUNTS), "account: source_column must be empty on rollups only"
     loaded = [s for _, _, _, s in ACCOUNTS if s not in (None, CALCULATED)]
