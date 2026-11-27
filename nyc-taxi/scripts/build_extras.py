@@ -133,7 +133,7 @@ MAX_DISTANCE = 100.0  # miles; longer trips are recording errors
 DURATION_BANDS = ["Under 5 min", "5-10 min", "10-20 min", "20-30 min", "30-60 min", "Over 60 min", "Invalid"]
 DURATION_EDGES = [5, 10, 20, 30, 60]
 MAX_DURATION = 360.0  # minutes; longer trips are meters left running
-TIP_BANDS = ["No tip", "Under 10%", "10-20%", "Over 20%", "n/a for cash", "Invalid"]
+TIP_BANDS = ["No tip", "Under 10 pct", "10-20 pct", "Over 20 pct", "n/a for cash", "Invalid"]
 AIRPORTS = ["JFK", "LaGuardia", "Newark", "None"]
 AIRPORT_ZONES = {132: "JFK", 138: "LaGuardia", 1: "Newark"}
 EAST_ELMHURST = 70
@@ -430,15 +430,15 @@ def main() -> int:
     valid_tip = ~cash & ~np.isnan(tip) & (tip >= 0)
     tip_code[valid_tip & (tip == 0)] = TIP_BANDS.index("No tip")
     pos = valid_tip & (tip > 0) & (fare > 0)
-    tip_code[pos & (pct < 0.10)] = TIP_BANDS.index("Under 10%")
-    tip_code[pos & (pct >= 0.10) & (pct <= 0.20)] = TIP_BANDS.index("10-20%")
-    tip_code[pos & (pct > 0.20)] = TIP_BANDS.index("Over 20%")
+    tip_code[pos & (pct < 0.10)] = TIP_BANDS.index("Under 10 pct")
+    tip_code[pos & (pct >= 0.10) & (pct <= 0.20)] = TIP_BANDS.index("10-20 pct")
+    tip_code[pos & (pct > 0.20)] = TIP_BANDS.index("Over 20 pct")
     tip_code[cash] = TIP_BANDS.index("n/a for cash")
 
     # --- rating (SIMULATED): about 30% not rated, skewed high
     rated = RNG_RATING.random(n) >= 0.30
     latent = 4.35 + np.asarray(EXPERIENCE_RATING_BONUS)[d_exp[driver_code]] + RNG_RATING.normal(0, 0.9, n)
-    latent += np.where(tip_code == TIP_BANDS.index("Over 20%"), 0.30, 0.0)
+    latent += np.where(tip_code == TIP_BANDS.index("Over 20 pct"), 0.30, 0.0)
     latent += np.where(tip_code == TIP_BANDS.index("No tip"), -0.35, 0.0)
     latent -= np.where(RNG_RATING.random(n) < 0.03, 2.5, 0.0)  # the occasional bad trip
     rating_val = np.clip(np.rint(latent), 1, 5).astype(np.int8)

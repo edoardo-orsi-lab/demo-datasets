@@ -1,7 +1,7 @@
 member_id,parent_id,member_name,description
 1,0,no_tip,"Card trip, no tip"
-2,0,under_10,Tip under 10% of fare
-3,0,10_20,Tip 10% to 20% of fare
-4,0,over_20,Tip over 20% of fare
+2,0,under_10_pct,Tip under 10% of fare
+3,0,10_20_pct,Tip 10% to 20% of fare
+4,0,over_20_pct,Tip over 20% of fare
 5,0,n_a_for_cash,"Cash trip, tip not recorded"
 6,0,invalid,"Negative tip, or a tip on a zero or negative fare"
