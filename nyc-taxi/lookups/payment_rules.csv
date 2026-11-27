@@ -1,5 +1,5 @@
 description,execution_order,source_cols,pattern,replacement,target_col,overwrite_if_populated
-Payment code 0 to Flex fare,1,payment_type,^0$,flex_fare,payment,false
+Payment code 0 to Missing fields,1,payment_type,^0$,missing_fields,payment,false
 Payment code 1 to Credit card,2,payment_type,^1$,credit_card,payment,false
 Payment code 2 to Cash,3,payment_type,^2$,cash,payment,false
 Payment code 3 to No charge,4,payment_type,^3$,no_charge,payment,false

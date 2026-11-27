@@ -1,5 +1,5 @@
 payment_type,payment
-0,flex_fare
+0,missing_fields
 1,credit_card
 2,cash
 3,no_charge

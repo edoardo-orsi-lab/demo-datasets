@@ -106,9 +106,10 @@ CAR_TYPES = [  # (type, group, share)
 CAR_GROUPS = ["Standard", "Low emission", "Large", "Accessible"]
 
 PAYMENT_GROUPS = [  # (group, description, payment names from lookups/payments.csv)
-    ("Collected", "Fare collected from the rider", ["Credit card", "Cash", "Flex fare"]),
+    ("Collected", "Fare collected from the rider", ["Credit card", "Cash", "Missing fields"]),
     ("Not collected", "No fare collected from the rider", ["No charge", "Dispute", "Unknown payment", "Voided trip"]),
 ]
+PAYMENT_DESCRIPTIONS = {"Missing fields": "Missing fields (code 0)"}  # where the description is more than the readable name
 
 SHIFTS = [("Day", "05:00-16:59"), ("Night", "17:00-04:59")]
 SHIFT_WEIGHTS = [0.55, 0.45]
@@ -548,7 +549,7 @@ def main() -> int:
                   [[r[4], r[2]] for r in m.rows if r[4] is not None])
 
     assert dict(zip(vendors["vendor_id"], vendors["vendor"])) == {c: snake(v) for c, v in VENDORS}, "VENDORS must match lookups/vendors.csv"
-    dims["vendor"] = flat([v for _, v in VENDORS], vendor_id=[c for c, _ in VENDORS])
+    dims["vendor"] = flat([v for _, v in VENDORS] + [NOT_RECORDED], vendor_id=[c for c, _ in VENDORS] + [None])
     dims["rate_code"] = flat([l for _, l in RATECODES] + [RATECODE_NULL], rate_code_id=[c for c, _ in RATECODES] + [None])
     code = dict(zip(payments["payment"], payments["payment_type"]))
     assert sorted(code) == sorted(snake(x) for _, _, xs in PAYMENT_GROUPS for x in xs), "payment groups must cover lookups/payments.csv exactly"
@@ -556,7 +557,8 @@ def main() -> int:
     for g, gdesc, leaves in PAYMENT_GROUPS:
         p = m.add(g, gdesc)
         for leaf in leaves:
-            m.add(leaf, parent=p, payment_type=int(code[snake(leaf)]))
+            m.add(leaf, PAYMENT_DESCRIPTIONS.get(leaf), parent=p, payment_type=int(code[snake(leaf)]))
+    m.add(NOT_RECORDED)
     dims["payment"] = m
     pnames = ["0 passengers", "1 passenger"] + [f"{i} passengers" for i in range(2, 10)] + [NOT_RECORDED]
     dims["passengers"] = flat(pnames, pnames[:-1] + ["Passenger count not recorded"], passenger_count=list(range(10)) + [None])
