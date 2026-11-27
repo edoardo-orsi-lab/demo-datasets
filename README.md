@@ -6,7 +6,7 @@ Raw URL form: `https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/
 
 ## NYC taxi (`nyc-taxi/`)
 
-Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-ride extras file with derived and simulated fields, ready-to-load dimension tables, and a 9,883-row sample of the trips that shares the same lookups and dimensions. Details in [nyc-taxi/README.md](nyc-taxi/README.md).
+Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-ride extras file with derived and simulated fields, ready-to-load dimension tables (25 files, including an `account` dimension of P&L and charge accounts and a single-member `measures` dimension, `value`; the cube load unpivots the account columns with `UnpivotDatasetBuilder`), and a 9,883-row sample of the trips that shares the same lookups and dimensions. Details in [nyc-taxi/README.md](nyc-taxi/README.md).
 
 - Source: [NYC Taxi & Limousine Commission (TLC) Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
 - Terms: published by the City of New York as open data; use is subject to the [NYC Open Data terms of use](https://www.nyc.gov/home/terms-of-use.page). This repository adds a row id, derived lookup tables and simulated fields; it is not affiliated with or endorsed by the TLC.
@@ -56,6 +56,7 @@ Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-rid
 | `nyc-taxi/dimensions/tip_band_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/tip_band_members.csv |
 | `nyc-taxi/dimensions/airport_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/airport_members.csv |
 | `nyc-taxi/dimensions/congestion_zone_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/congestion_zone_members.csv |
+| `nyc-taxi/dimensions/account_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/account_members.csv |
 | `nyc-taxi/dimensions/measures_members.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/dimensions/measures_members.csv |
 
 ## NYC property sales (`nyc-property-sales/`)

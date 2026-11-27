@@ -87,7 +87,7 @@ Rule tables share the columns `description, execution_order, source_cols, patter
 
 ## Dimensions
 
-Ready-to-load dimension tables in `dimensions/`, one CSV per dimension, `<dimension>_members.csv` (UTF-8, header row): `member_id, parent_id, member_name, description`, then any member properties. Ids are unique within the dimension and start at 1. `parent_id` is the member's parent; top-level members have parent `0`, the implicit root. Parents always come before their children.
+Ready-to-load dimension tables in `dimensions/`, one CSV per dimension (25 files), `<dimension>_members.csv` (UTF-8, header row): `member_id, parent_id, member_name, description`, then any member properties. Ids are unique within the dimension and start at 1. `parent_id` is the member's parent; top-level members have parent `0`, the implicit root. Parents always come before their children.
 
 Member names are lowercase snake_case: only `a-z`, `0-9` and `_`. They come from the readable name with accents transliterated, apostrophes dropped, every run of other characters turned into one `_`, and no leading or trailing `_` (`Credit card` is `credit_card`, `00:00` is `00_00`, `2024-01-01` is `2024_01_01`). The readable form is in `description`, which says more where it can (`Fare collected from the rider` for `collected`, `Trip not rated` for the rating `not_recorded`). Member names are unique within each dimension. The levels below give the readable names.
 
@@ -116,9 +116,12 @@ Member names are lowercase snake_case: only `a-z`, `0-9` and `_`. They come from
 | `tip_band` | flat | 6 | |
 | `airport` | flat | 4: JFK, LaGuardia, Newark, None | |
 | `congestion_zone` | flat | 3: Yes, No, Not recorded | |
-| `measures` | flat | 13: Trips, Passengers, Distance, Duration minutes, Fare, Extra, MTA tax, Tip, Tolls, Improvement surcharge, Congestion surcharge, Airport fee, Total | `data_type` (Integer or Decimal); the description names the source column |
+| `account` | Contribution margin → Gross margin (Revenue, Driver pay), Fuel, Card fee, Vehicle cost; Total → Fare, Extra, MTA tax, Tip, Tolls, Improvement surcharge, Congestion surcharge, Airport fee; Trips, Passenger count, Distance, Duration minutes at top level | 20 (3 + 17) | `source_column`: the trips or extras column the amount comes from, `calculated` for Trips and the P&L lines computed in Vortex, empty for the rollups |
+| `measures` | flat | 1: value (the amount for the account member) | `data_type` (Decimal) |
 
-Rides are not a dimension: each fact row is one ride, counted by the Trips measure.
+Rides are not a dimension: each fact row is one ride, counted by the Trips account.
+
+The account dimension holds both the P&L (Revenue, Driver pay, Fuel, Card fee and Vehicle cost are calculated in Vortex; costs are stored as negative amounts, so each rollup is a plain sum) and the passenger charges. Total is a rollup of its eight charges, so the raw `total_amount` column is not loaded as an account.
 
 How facts join to each dimension (trips file joined to the extras file on `ride_id`):
 
@@ -128,8 +131,8 @@ How facts join to each dimension (trips file joined to the extras file on `ride_
 - `driver`, `depot_prev_year`: `driver_id` = Driver member name (the same 8,000 names, `d00001` to `d08000`, in both). `experience_band`, `car_type`, `shift`: through `lookups/drivers.csv` on `driver_id`, its column = member name.
 - `weather`, `day_type`, `weekday`: through `lookups/calendar.csv` on `pickup_day` = `day`, its column = member name.
 - `distance_band`, `duration_band`, `tip_band`, `airport`, `congestion_zone`: the extras column = member name.
-- `measures`: Trips is 1 per row; Duration minutes is `duration_min` from the extras file; every other measure is the trips column its description names.
+- `account`, `measures`: the cube load unpivots the account columns with `UnpivotDatasetBuilder`: `value_columns` = the account amount columns (the `source_column` of every loaded account: `fare_amount, extra, mta_tax, tip_amount, tolls_amount, improvement_surcharge, congestion_surcharge, Airport_fee, passenger_count, trip_distance`, and `duration_min` from the extras file), `name_columns = ["account"]`, `value_column = "value"`. Each fact row becomes one row per account, with the source column renamed to its account member name before or after the unpivot, and the amount in the `value` measure. Trips is 1 per row, added as a column before the unpivot.
 
 ## Rebuilding
 
-`scripts/build_extras.py` writes `lookups/rate_codes.csv`, `lookups/drivers.csv`, `lookups/calendar.csv`, the five code-column `lookups/*_rules.csv` files (not `payment_rules.csv`, `time_rules.csv` or `zone_rules.csv`), the extras file, the two sample files and every `dimensions/*_members.csv` from the trips file and the lookups, then checks that every value the facts carry has a dimension member and that every member name is unique snake_case. The readable vendor and payment names (the descriptions) live in the script, which checks that their snake_case forms match `lookups/vendors.csv` and `lookups/payments.csv`. It needs Python 3 with pyarrow, numpy and pandas; run `python -I nyc-taxi/scripts/build_extras.py` from the repository root. The seed is fixed (42), so every run gives byte-identical files.
+`scripts/build_extras.py` writes `lookups/rate_codes.csv`, `lookups/drivers.csv`, `lookups/calendar.csv`, the five code-column `lookups/*_rules.csv` files (not `payment_rules.csv`, `time_rules.csv` or `zone_rules.csv`), the extras file, the two sample files and every `dimensions/*_members.csv` from the trips file and the lookups, then checks that every value the facts carry has a dimension member and that every member name is unique snake_case; the `account` dimension must have exactly 20 members, and every loaded `source_column` must be a column of the trips or extras file. The readable vendor and payment names (the descriptions) live in the script, which checks that their snake_case forms match `lookups/vendors.csv` and `lookups/payments.csv`. It needs Python 3 with pyarrow, numpy and pandas; run `python -I nyc-taxi/scripts/build_extras.py` from the repository root. The seed is fixed (42), so every run gives byte-identical files.
