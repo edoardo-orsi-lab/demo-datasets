@@ -140,20 +140,8 @@ EAST_ELMHURST = 70
 YES_NO = ["Yes", "No", NOT_RECORDED]
 RATING_NAMES = ["1 star", "2 stars", "3 stars", "4 stars", "5 stars", NOT_RECORDED]
 
-MEASURES = [  # (name, description, data_type)
-    ("Trips", "Number of trips (1 per row)", "Integer"),
-    ("Passengers", "Passengers, from passenger_count", "Integer"),
-    ("Distance", "Trip distance in miles, from trip_distance", "Decimal"),
-    ("Duration minutes", "Trip duration in minutes, from duration_min (extras file)", "Decimal"),
-    ("Fare", "Time-and-distance fare in US dollars, from fare_amount", "Decimal"),
-    ("Extra", "Rush hour and overnight extras in US dollars, from extra", "Decimal"),
-    ("MTA tax", "MTA tax in US dollars, from mta_tax", "Decimal"),
-    ("Tip", "Tip in US dollars (card tips only), from tip_amount", "Decimal"),
-    ("Tolls", "Tolls in US dollars, from tolls_amount", "Decimal"),
-    ("Improvement surcharge", "Improvement surcharge in US dollars, from improvement_surcharge", "Decimal"),
-    ("Congestion surcharge", "Congestion surcharge in US dollars, from congestion_surcharge", "Decimal"),
-    ("Airport fee", "LaGuardia and JFK pickup fee in US dollars, from Airport_fee", "Decimal"),
-    ("Total", "Total charged to passengers in US dollars (cash tips excluded), from total_amount", "Decimal"),
+MEASURES = [  # (name, description, data_type); the amounts are members of the account dimension
+    ("value", "Amount for the account member", "Decimal"),
 ]
 
 CALCULATED = "calculated"  # source_column of an account computed later in Vortex, not loaded from a column
