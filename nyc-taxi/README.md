@@ -96,7 +96,7 @@ Ready-to-load dimension tables in `dimensions/`, one CSV per dimension, `<dimens
 | `dropoff_zone` | Borough → Zone | 273 (8 + 265) | `LocationID, service_zone` (zones only) |
 | `vendor` | flat | 4 | `VendorID` |
 | `rate_code` | flat | 8: the 7 TLC codes and Not recorded | `RatecodeID` (empty for Not recorded) |
-| `payment` | flat | 7 | `payment_type` |
+| `payment` | Group → Payment type: Collected (Credit card, Cash, Flex fare), Not collected (No charge, Dispute, Unknown payment, Voided trip) | 9 (2 + 7) | `payment_type` (payment types only) |
 | `passengers` | flat | 11: 0 passengers to 9 passengers, Unknown | `passenger_count` (empty for Unknown) |
 | `store_and_fwd` | flat | 3: Stored and forwarded, Sent live, Unknown | `store_and_fwd_flag` (Y, N, empty) |
 | `driver` | Depot → Driver (simulated) | 8,006 (6 + 8,000) | `experience_band, car_type, shift` (drivers only) |
@@ -121,7 +121,7 @@ How facts join to each dimension (trips file joined to the extras file on `ride_
 
 - `time`: `pickup_day` = Day member name. `hour`: `pickup_hour` = the `pickup_hour` property.
 - `pickup_zone`, `dropoff_zone`: `PULocationID` / `DOLocationID` = the `LocationID` property. Zone names are made unique as `lookups/zone_rules.csv` defines.
-- `vendor`, `rate_code`, `payment`, `passengers`, `store_and_fwd`, `rating`: the source column = the property of the same name; a null value maps to the member whose property is empty.
+- `vendor`, `rate_code`, `payment`, `passengers`, `store_and_fwd`, `rating`: the source column = the property of the same name; a null value maps to the member whose property is empty. `payment_type` is never null; its property is empty only on the two group members.
 - `driver`, `depot_prev_year`: `driver_id` = Driver member name (the same 8,000 names in both). `experience_band`, `car_type`, `shift`: through `lookups/drivers.csv` on `driver_id`, its column = member name.
 - `weather`, `day_type`, `weekday`: through `lookups/calendar.csv` on `pickup_day` = `day`, its column = member name.
 - `distance_band`, `duration_band`, `tip_band`, `airport`, `congestion_zone`: the extras column = member name.

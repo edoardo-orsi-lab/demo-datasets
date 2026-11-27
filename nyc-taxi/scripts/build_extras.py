@@ -92,6 +92,11 @@ CAR_TYPES = [  # (type, group, share)
 ]
 CAR_GROUPS = ["Standard", "Low emission", "Large", "Accessible"]
 
+PAYMENT_GROUPS = [  # (group, description, payment names from lookups/payments.csv)
+    ("Collected", "Fare collected from the rider", ["Credit card", "Cash", "Flex fare"]),
+    ("Not collected", "No fare collected from the rider", ["No charge", "Dispute", "Unknown payment", "Voided trip"]),
+]
+
 SHIFTS = [("Day", "05:00-16:59"), ("Night", "17:00-04:59")]
 SHIFT_WEIGHTS = [0.55, 0.45]
 N_DRIVERS = 8000
@@ -455,7 +460,14 @@ def main() -> int:
 
     dims["vendor"] = flat(list(vendors["vendor"]), VendorID=list(vendors["VendorID"]))
     dims["rate_code"] = flat([l for _, l in RATECODES] + [RATECODE_NULL], RatecodeID=[c for c, _ in RATECODES] + [None])
-    dims["payment"] = flat(list(payments["payment"]), payment_type=list(payments["payment_type"]))
+    code = dict(zip(payments["payment"], payments["payment_type"]))
+    assert sorted(code) == sorted(x for _, _, xs in PAYMENT_GROUPS for x in xs), "payment groups must cover lookups/payments.csv exactly"
+    m = Members(["payment_type"])
+    for g, gdesc, leaves in PAYMENT_GROUPS:
+        p = m.add(g, gdesc)
+        for leaf in leaves:
+            m.add(leaf, leaf, p, payment_type=int(code[leaf]))
+    dims["payment"] = m
     pnames = ["0 passengers", "1 passenger"] + [f"{i} passengers" for i in range(2, 10)] + ["Unknown"]
     dims["passengers"] = flat(pnames, pnames[:-1] + ["Passenger count not recorded"], passenger_count=list(range(10)) + [None])
     dims["store_and_fwd"] = flat(["Stored and forwarded", "Sent live", "Unknown"],
