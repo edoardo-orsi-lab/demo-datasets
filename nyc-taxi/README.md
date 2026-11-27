@@ -39,7 +39,7 @@ Dirty rows in the source, left as they are: 60,371 trips with `trip_distance` 0 
 
 ## Ride extras
 
-`data/full/yellow_tripdata_2024-01_ride_extras.parquet`: 2,964,624 rows, about 18 MB. One row per ride, in the same order as the trips file; join on `ride_id`. Built by `scripts/build_extras.py` (see Rebuilding).
+`data/full/yellow_tripdata_2024_01_ride_extras.parquet`: 2,964,624 rows, about 18 MB. One row per ride, in the same order as the trips file; join on `ride_id`. Built by `scripts/build_extras.py` (see Rebuilding).
 
 Simulated fields are synthetic: drawn at random with a fixed seed to make the demo richer. They are not TLC data and say nothing about real drivers, ratings or weather.
 
@@ -64,7 +64,7 @@ Airport: 9,961 East Elmhurst pickups with an airport fee are set to LaGuardia; 4
 `data/sample/` holds a small cut of both trip files for quick tests: every 300th ride (`ride_id % 300 == 1`), 9,883 rows.
 
 - `data/sample/yellow_tripdata_2024-01_ride_id_sample.parquet`: about 270 KB.
-- `data/sample/yellow_tripdata_2024-01_ride_extras_sample.parquet`: about 100 KB.
+- `data/sample/yellow_tripdata_2024_01_ride_extras_sample.parquet`: about 100 KB.
 
 Both files have the same schema and values as the full files and the same `ride_id`s in the same order. The sample shares the lookups and dimension tables with the full data, so it loads against the same dimensions. It covers 31 days (all of January 2024, none of the 4 out-of-period days), 160 pickup zones, 210 dropoff zones and 5,650 drivers.
 

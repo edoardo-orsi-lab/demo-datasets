@@ -27,9 +27,9 @@ Yellow taxi trips for January 2024, plus small lookup and rule tables, a per-rid
 | `nyc-taxi/lookups/vendors.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/vendors.csv |
 | `nyc-taxi/lookups/time_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/time_rules.csv |
 | `nyc-taxi/lookups/zone_rules.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/zone_rules.csv |
-| `nyc-taxi/data/full/yellow_tripdata_2024-01_ride_extras.parquet` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/data/full/yellow_tripdata_2024-01_ride_extras.parquet |
+| `nyc-taxi/data/full/yellow_tripdata_2024_01_ride_extras.parquet` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/data/full/yellow_tripdata_2024_01_ride_extras.parquet |
 | `nyc-taxi/data/sample/yellow_tripdata_2024-01_ride_id_sample.parquet` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/data/sample/yellow_tripdata_2024-01_ride_id_sample.parquet |
-| `nyc-taxi/data/sample/yellow_tripdata_2024-01_ride_extras_sample.parquet` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/data/sample/yellow_tripdata_2024-01_ride_extras_sample.parquet |
+| `nyc-taxi/data/sample/yellow_tripdata_2024_01_ride_extras_sample.parquet` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/data/sample/yellow_tripdata_2024_01_ride_extras_sample.parquet |
 | `nyc-taxi/lookups/ratecodes.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/ratecodes.csv |
 | `nyc-taxi/lookups/drivers.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/drivers.csv |
 | `nyc-taxi/lookups/calendar.csv` | https://raw.githubusercontent.com/edoardo-orsi-lab/demo-datasets/main/nyc-taxi/lookups/calendar.csv |
