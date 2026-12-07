@@ -1,0 +1,4 @@
+description,execution_order,source_cols,pattern,replacement,target_col,overwrite_if_populated
+Borough Unknown to Not recorded,1,borough,^Unknown$,Not recorded,borough_mapped,false
+Borough EWR to Newark Airport,2,borough,^EWR$,Newark Airport,borough_mapped,false
+Borough N/A to Outside NYC,3,borough,^N/A$,Outside NYC,borough_mapped,false
