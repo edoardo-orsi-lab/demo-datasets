@@ -46,16 +46,16 @@ Simulated fields are synthetic: drawn at random with a fixed seed to make the de
 | Column | Type | Kind | Meaning |
 |---|---|---|---|
 | ride_id | int64 | source | Key to the trips file |
-| driver_id | dictionary string | simulated | A driver (`d00001` to `d08000`) from `lookups/drivers.csv` whose shift covers the pickup hour; more experienced drivers get more trips |
+| driver_id | string | simulated | A driver (`d00001` to `d08000`) from `lookups/drivers.csv` whose shift covers the pickup hour; more experienced drivers get more trips |
 | rating | int8, null | simulated | Passenger rating 1-5, null (not rated) on about 30% of rides; skewed high, slightly better for experienced drivers and for tips over 20%, lower for card trips with no tip |
-| pickup_day | dictionary string | derived | The day of `pickup_datetime` as YYYY_MM_DD (`2024_01_01`) |
+| pickup_day | string | derived | The day of `pickup_datetime` as YYYY_MM_DD (`2024_01_01`) |
 | pickup_hour | int8 | derived | Hour of `pickup_datetime`, 0-23 |
 | duration_minutes | float32 | derived | `dropoff_datetime` minus `pickup_datetime` in minutes, 2 decimals; negative when the dropoff is before the pickup |
-| distance_band | dictionary string | derived | From `distance`: `under_1_mile`, `1_2_miles`, `2_5_miles`, `5_10_miles`, `10_20_miles`, `over_20_miles`; `invalid` for 0 or less or over 100 miles; `not_recorded` for null |
-| duration_band | dictionary string | derived | From `duration_minutes`: `under_5_min`, `5_10_min`, `10_20_min`, `20_30_min`, `30_60_min`, `over_60_min`; `invalid` when the dropoff is not after the pickup or the trip lasts over 6 hours |
-| tip_band | dictionary string | derived | `driver_tips` as a share of `fare_amount`: `no_tip`, `under_10_pct` (under 10%), `10_20_pct` (10% to 20%), `over_20_pct` (over 20%); `n_a_for_cash` (`payment_type` 2, cash tips are not recorded); `invalid` for a negative tip or a tip on a fare of 0 or less |
-| airport | dictionary string | derived | `jfk`, `laguardia`, `newark` or `none`: the pickup zone if it is an airport (132 JFK, 138 LaGuardia, 1 Newark), else the dropoff zone, else `rate_code_id` 2 (JFK) or 3 (Newark); an `airport_fee` on an East Elmhurst pickup (zone 70, next to LaGuardia) counts as `laguardia` |
-| congestion_zone | dictionary string | derived | `yes` when `congestion_surcharge` is not 0 (negative values are reversals of a charge), `no` when 0, `not_recorded` when null |
+| distance_band | string | derived | From `distance`: `under_1_mile`, `1_2_miles`, `2_5_miles`, `5_10_miles`, `10_20_miles`, `over_20_miles`; `invalid` for 0 or less or over 100 miles; `not_recorded` for null |
+| duration_band | string | derived | From `duration_minutes`: `under_5_min`, `5_10_min`, `10_20_min`, `20_30_min`, `30_60_min`, `over_60_min`; `invalid` when the dropoff is not after the pickup or the trip lasts over 6 hours |
+| tip_band | string | derived | `driver_tips` as a share of `fare_amount`: `no_tip`, `under_10_pct` (under 10%), `10_20_pct` (10% to 20%), `over_20_pct` (over 20%); `n_a_for_cash` (`payment_type` 2, cash tips are not recorded); `invalid` for a negative tip or a tip on a fare of 0 or less |
+| airport | string | derived | `jfk`, `laguardia`, `newark` or `none`: the pickup zone if it is an airport (132 JFK, 138 LaGuardia, 1 Newark), else the dropoff zone, else `rate_code_id` 2 (JFK) or 3 (Newark); an `airport_fee` on an East Elmhurst pickup (zone 70, next to LaGuardia) counts as `laguardia` |
+| congestion_zone | string | derived | `yes` when `congestion_surcharge` is not 0 (negative values are reversals of a charge), `no` when 0, `not_recorded` when null |
 
 Airport: 9,961 East Elmhurst pickups with an airport fee are set to `laguardia`; 471 other rides charged an airport fee with no airport zone or rate code (spread over many zones, pickup zone 264 Unknown the most common) stay `none`. Congestion zone: 28,825 rows have a negative surcharge and count as `yes`.
 

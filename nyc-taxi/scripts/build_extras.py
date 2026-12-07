@@ -332,8 +332,10 @@ def band(values: np.ndarray, edges: list[float], labels: list[str]) -> np.ndarra
     return np.searchsorted(np.asarray(edges, dtype=float), values, side="right")
 
 
-def dict_array(codes: np.ndarray, labels: list[str]) -> pa.DictionaryArray:
-    return pa.DictionaryArray.from_arrays(pa.array(codes.astype(np.int8)), pa.array([snake(x) for x in labels], pa.string()))
+def text_array(codes: np.ndarray, labels: list[str]) -> pa.StringArray:
+    """labels[code] for each row as a plain string column, never an Arrow dictionary:
+    the Vortex mapping can't read dictionary columns ("... is a DataWrapperColumn, which is not supported")."""
+    return pa.array(labels, pa.string()).take(pa.array(codes))
 
 
 # ---------------------------------------------------------------- build
@@ -494,19 +496,19 @@ def main() -> int:
     cong_code = np.where(np.isnan(congestion), 2, np.where(congestion != 0, 0, 1)).astype(np.int8)
     report.append(f"congestion_surcharge < 0 (reversals, counted as Yes): {int((congestion < 0).sum())}")
 
-    # --- extras parquet
+    # --- extras parquet (text columns are plain strings: the Vortex mapping can't read dictionary columns)
     extras = pa.table({
         "ride_id": pa.array(ride_id, pa.int64()),
-        "driver_id": pa.DictionaryArray.from_arrays(pa.array(driver_code, pa.int16()), pa.array(driver_ids)),
+        "driver_id": text_array(driver_code, driver_ids),
         "rating": rating,
-        "pickup_day": pa.DictionaryArray.from_arrays(pa.array(day_code.astype(np.int16)), pa.array([snake(d) for d in day_strings])),
+        "pickup_day": text_array(day_code, [snake(d) for d in day_strings]),
         "pickup_hour": pa.array(pickup_hour, pa.int8()),
         "duration_minutes": pa.array(duration_min, pa.float32()),
-        "distance_band": dict_array(dist_code, DISTANCE_BANDS),
-        "duration_band": dict_array(dur_code, DURATION_BANDS),
-        "tip_band": dict_array(tip_code, TIP_BANDS),
-        "airport": dict_array(airport_code, AIRPORTS),
-        "congestion_zone": dict_array(cong_code, YES_NO),
+        "distance_band": text_array(dist_code, [snake(x) for x in DISTANCE_BANDS]),
+        "duration_band": text_array(dur_code, [snake(x) for x in DURATION_BANDS]),
+        "tip_band": text_array(tip_code, [snake(x) for x in TIP_BANDS]),
+        "airport": text_array(airport_code, [snake(x) for x in AIRPORTS]),
+        "congestion_zone": text_array(cong_code, [snake(x) for x in YES_NO]),
     })
     pq.write_table(extras, EXTRAS, compression="zstd", compression_level=9, use_dictionary=True, write_statistics=True)
 
