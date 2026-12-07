@@ -2,3 +2,8 @@ description,execution_order,source_cols,pattern,replacement,target_col,overwrite
 Borough Unknown to Not recorded,1,borough,^Unknown$,Not recorded,borough_mapped,false
 Borough EWR to Newark Airport,2,borough,^EWR$,Newark Airport,borough_mapped,false
 Borough N/A to Outside NYC,3,borough,^N/A$,Outside NYC,borough_mapped,false
+Borough Manhattan kept,4,borough,^Manhattan$,Manhattan,borough_mapped,false
+Borough Queens kept,5,borough,^Queens$,Queens,borough_mapped,false
+Borough Bronx kept,6,borough,^Bronx$,Bronx,borough_mapped,false
+Borough Brooklyn kept,7,borough,^Brooklyn$,Brooklyn,borough_mapped,false
+Borough Staten Island kept,8,borough,^Staten Island$,Staten Island,borough_mapped,false
