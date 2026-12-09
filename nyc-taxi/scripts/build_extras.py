@@ -298,6 +298,18 @@ def unique_zone_names(zones: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+ZONE_DISPLAY_BOROUGHS = {"Unknown": "Not recorded", "EWR": "Newark Airport"}
+
+
+def zones_display(unique_zones: pd.DataFrame) -> pd.DataFrame:
+    """The output of unique_zone_names with display borough names, for zones_display.csv only."""
+    out = unique_zones.copy()
+    out["borough"] = out["borough"].replace(ZONE_DISPLAY_BOROUGHS)
+    out = out.sort_values("location_id").reset_index(drop=True)
+    assert out["location_id"].is_unique, "location_id must be unique"
+    return out
+
+
 def nth_weekday(year: int, month: int, weekday: int, n: int) -> dt.date:
     d = dt.date(year, month, 1)
     d += dt.timedelta(days=(weekday - d.weekday()) % 7)
@@ -364,6 +376,10 @@ def main() -> int:
     payments = pd.read_csv(LOOKUPS / "payments.csv")
 
     report: list[str] = []
+
+    # --- zones_display.csv: zones.csv with display names for pages (the dimensions keep `zones` as is)
+    write_csv(LOOKUPS / "zones_display.csv", ["location_id", "borough", "zone", "service_zone"],
+              zones_display(zones)[["location_id", "borough", "zone", "service_zone"]].values.tolist())
 
     # --- rate_codes.csv
     write_csv(LOOKUPS / "rate_codes.csv", ["rate_code_id", "rate_code"], [[c, snake(l)] for c, l in RATECODES] + [[None, snake(RATECODE_NULL)]])
