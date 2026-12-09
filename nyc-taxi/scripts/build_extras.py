@@ -248,12 +248,15 @@ CODE_RULES = [  # (dimension, rules file, fact code column as landed, member pro
 def write_code_rules(dimension: str, members: Members, column: str, prop: str, label: str, file: str) -> int:
     """One anchored rule per code (the member's property). The regex leaves "" for a missing code (it never
     matches a null); a formula action after the mapping fills the not_recorded member.
-    `column` is the fact column the rule reads; `prop` is the member property that holds its code."""
+    `column` is the fact column the rule reads; `prop` is the member property that holds its code.
+    The rule writes a new column named after the dimension, or `<dimension>_name` when that name is the
+    source column itself (rating), so the rule never overwrites the code it reads."""
     i = 4 + members.props.index(prop)
+    target = f"{dimension}_name" if dimension == column else dimension
     rows = []
     for r in members.rows:
         if r[i] is not None:
-            rows.append([f"{label} {r[i]} to {r[2]}", len(rows) + 1, column, f"^{re.escape(str(r[i]))}$", r[2], dimension, "false"])
+            rows.append([f"{label} {r[i]} to {r[2]}", len(rows) + 1, column, f"^{re.escape(str(r[i]))}$", r[2], target, "false"])
     write_csv(LOOKUPS / file, RULES_HEADER, rows)
     return len(rows)
 
